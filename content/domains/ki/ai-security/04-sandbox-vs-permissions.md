@@ -4,13 +4,15 @@ level: L3
 summary: Welche Schicht was abdeckt, wie Hooks als harte Leitplanke funktionieren, wann Managed Settings und Container nötig sind und wie du pro Situation das passende Schutzprofil wählst.
 competencies: [ki-sec-05, ki-sec-06, ki-sec-07, ki-sec-02]
 volatility: hoch
-last_verified: 2026-11-26
+last_verified: 2026-11-30
 sources:
   - Skill ai-security-privacy (SKILL.md, references/schichten.md, references/fallstricke.md), Stand 24.11.2026
   - Harness.docx (Teil D Hooks)
   - VSCode Terminal Docker.docx (Teil D Isolationsleiter)
   - https://code.claude.com/docs/en/hooks
   - https://code.claude.com/docs/en/devcontainer
+  - https://code.claude.com/docs/en/hooks.md (geprüft 30.11.2026)
+  - https://code.claude.com/docs/en/permission-modes.md (Startmodus headless, geprüft 30.11.2026)
 prompts: [mehr, beispiele, kundengespraech, finde-den-fehler, elevator-pitch, pruef-mich]
 prompt_context: "Schutzschichten von Claude Code kombinieren: Permission-Regeln vs. Bash-Sandbox vs. Hooks (Exit 2, onFailure block) vs. Managed Settings vs. Devcontainer; Profile lesen/mittel/streng/isoliert; headless claude -p"
 ---
@@ -82,7 +84,7 @@ Die Regeln, die du kennen musst:
 
 - **Exit 2 blockiert**, die Meldung auf stderr geht an Claude zurück.
 - **Jeder andere Exit-Code – auch 1 – blockiert nicht.** Ein Sicherheits-Hook, der mit `exit 1` endet, erzwingt nichts.
-- **`"onFailure": "block"`** (ab v2.1.295) sorgt dafür, dass auch Absturz, Timeout oder kaputtes JSON blockieren. Ohne das Feld läuft der Befehl bei einem kaputten Hook einfach durch.
+- **`"onFailure": "block"`** (ab v2.1.295, für `command`- und `http`-Hooks) sorgt dafür, dass auch Startfehler, Timeout, kaputtes JSON oder ein Exit-Code ausser 0 und 2 blockieren. Ohne das Feld (Default `"continue"`) läuft der Befehl bei einem kaputten Hook einfach durch. Keine Wirkung hat das Feld bei `Stop`, `SubagentStop`, `TaskCompleted`, `TeammateIdle` und asynchronen Hooks (Stand 30.11.2026).
 - Hooks greifen auch bei **Subagents** und – ein Deny aus einem PreToolUse-Hook – selbst im **Bypass-Modus**.
 
 :::falle Hooks sind Leitplanken, keine Wände
@@ -155,7 +157,7 @@ Bei `claude -p` (headless), im Agent SDK, in Cron-Jobs und CI gibt es **keinen V
 
 - Im fremden Repo `--setting-sources user` oder `--bare` verwenden.
 - **Achtung:** `--bare` lädt auch deine eigenen Hooks nicht – die Grenzen müssen dann in Regeln und Sandbox stecken, mitgegeben per `--settings`.
-- Den Modus **ausdrücklich** setzen, z. B. `--permission-mode dontAsk` mit engen `--allowedTools`. Der Standardmodus hat sich zwischen Versionen geändert.
+- Den Modus **ausdrücklich** setzen, z. B. `--permission-mode dontAsk` mit engen `--allowedTools`. Der Standardmodus hat sich zwischen Versionen geändert: Seit v2.1.302 starten `claude -p` und das Agent SDK ohne gesetzten Modus in Manual (`default`), in einigen Versionen davor bei Drittanbieter-Providern im Auto Mode (Stand 30.11.2026).
 - Ein Budget setzen (`--max-budget-usd`) und den Lauf ins Profil **isoliert** legen.
 
 :::berater So berätst du einen CISO

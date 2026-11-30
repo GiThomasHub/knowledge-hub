@@ -4,12 +4,14 @@ level: L2
 summary: Wie allow, ask und deny ausgewertet werden, wo welche Regel wirkt, welche Modi es gibt und warum du den Auto Mode bewusst sperren solltest.
 competencies: [ki-sec-03, ki-sec-01]
 volatility: hoch
-last_verified: 2026-11-26
+last_verified: 2026-11-30
 sources:
   - Skill ai-security-privacy, references/schichten.md (geprüft gegen code.claude.com/docs am 23.11.2026)
   - Skill ai-security-privacy, references/fallstricke.md
   - https://code.claude.com/docs/en/permissions
   - https://code.claude.com/docs/en/permission-modes
+  - https://code.claude.com/docs/en/permissions.md (geprüft 30.11.2026)
+  - https://code.claude.com/docs/en/permission-modes.md (geprüft 30.11.2026)
   - claude_code_masterclass.docx (Kapitel 5)
 prompts: [mehr, beispiele, finde-den-fehler, pruef-mich, was-ist-neu]
 prompt_context: "Claude Code permissions in settings.json: allow/ask/deny, Pfad-Syntax, Permission-Modi (default, acceptEdits, plan, auto, dontAsk, bypassPermissions), Settings-Ebenen"
@@ -71,7 +73,7 @@ Daraus folgen drei Regeln, die du dir merken solltest:
 
 1. **Ein breites Deny lässt sich nicht durch ein engeres Allow aufbrechen.** `deny: ["Read(./secrets/**)"]` plus `allow: ["Read(./secrets/public.txt)"]` – die Datei bleibt gesperrt.
 2. **Deny aus jeder Ebene gilt.** Ein Deny in deinen User-Settings kann kein Projekt aufheben.
-3. **Deny und explizite Ask-Regeln gelten in jedem Modus**, auch im Bypass-Modus.
+3. **Deny und explizite Ask-Regeln gelten in jedem Modus**, auch im Bypass-Modus. Umgekehrt haben **Allow-Regeln im Bypass-Modus keine Wirkung** – dort ist ohnehin alles erlaubt, was nicht verboten ist (Stand 30.11.2026).
 
 :::gem Ein nacktes Deny entfernt das Werkzeug ganz
 `"deny": ["WebFetch"]` ohne Klammer nimmt das Werkzeug komplett aus Claudes Kontext. Claude weiss dann gar nicht mehr, dass es existiert – das spart Token und verhindert Versuche. Dasselbe gilt für `"mcp__*"`, um alle MCP-Werkzeuge auszuschalten.
@@ -96,7 +98,8 @@ Weitere Details, die in Audits immer wieder auffallen:
 
 - **`Read`-Deny sperrt auch Edit und Write** auf denselben Pfad – aber nicht `NotebookEdit`. Für Pfade, die niemand ändern darf, zusätzlich `Edit(pfad)` sperren.
 - **`Write(pfad)` matcht nie.** Für Schreibsperren immer `Edit(pfad)` verwenden.
-- **`Read`-Denies wirken auf erkannte Shell-Lesebefehle** wie `cat`, `head`, `sed` – aber nicht auf `grep -r muster .` oder ein Python-Skript, das Dateien öffnet. Dafür braucht es die Sandbox.
+- **Ein nackter Dateiname gilt in jeder Tiefe:** `Read(.env)` entspricht `Read(**/.env)`.
+- **`Read`- und `Edit`-Denies wirken auf erkannte Shell-Dateibefehle** wie `cat`, `head`, `tail`, `sed`, `tee` und auf Ziele von Umleitungen (`>`) – aber nicht auf `grep -r muster .` oder ein Python-Skript, das Dateien öffnet. Dafür braucht es die Sandbox.
 
 ## Warum Bash-Regeln keine Grenze sind
 
@@ -121,8 +124,8 @@ Der Modus legt fest, was ohne Rückfrage läuft, wenn keine Regel greift. Du wec
 
 | Modus | Verhalten | Wofür |
 |---|---|---|
-| `default` (Manual) | fragt bei Änderungen und Befehlen | sicherer Alltag, fremde Projekte |
-| `acceptEdits` | Datei-Änderungen ohne Rückfrage, Befehle fragen | eigenes Projekt, du reviewst den Diff |
+| `default` (Manual, auch als `manual` schreibbar) | fragt bei Änderungen und Befehlen | sicherer Alltag, fremde Projekte |
+| `acceptEdits` | Datei-Änderungen ohne Rückfrage, dazu einfache Dateibefehle (`mkdir`, `touch`, `rm`, `mv`, `cp`, `sed`) im Arbeitsordner; übrige Befehle fragen | eigenes Projekt, du reviewst den Diff |
 | `plan` | nur lesen und planen, nichts ändern | verstehen, Plan erstellen |
 | `auto` | ein Klassifikator entscheidet statt du | vertraute Routine – mit Risiko |
 | `dontAsk` | was nicht erlaubt ist, wird verweigert statt gefragt | unbeaufsichtigte Läufe, CI |
@@ -130,9 +133,9 @@ Der Modus legt fest, was ohne Rückfrage läuft, wenn keine Regel greift. Du wec
 
 ### Der Auto Mode – bequem, aber eine Entscheidung
 
-Seit Claude Code v2.1.283 (Stand November 2026) starten Terminal und VS Code im **Auto Mode**, wenn nichts anderes eingestellt ist. Ein Klassifikator-Modell prüft jeden Schritt und blockiert, was riskant aussieht. Das ist komfortabel – aber eine Prompt Injection, die der Klassifikator durchlässt, läuft ohne deine Freigabe.
+Seit Claude Code v2.1.283 (Stand 30.11.2026) starten interaktive Sitzungen im Terminal und in VS Code auf allen Plänen und Providern im **Auto Mode**, wenn nichts anderes eingestellt ist. Ausnahmen: `claude -p` und das Agent SDK starten ohne gesetzten Modus seit v2.1.302 in Manual (`default`), ebenso jede Sitzung, in der `disableAutoMode` gesetzt ist. Ein Klassifikator-Modell prüft jeden Schritt und blockiert, was riskant aussieht. Das ist komfortabel – aber eine Prompt Injection, die der Klassifikator durchlässt, läuft ohne deine Freigabe.
 
-Sperren lässt sich der Modus so (in User- oder Managed Settings):
+Sperren lässt sich der Modus so (in User- oder Managed Settings; `disableAutoMode` nimmt Auto auch aus dem `Shift+Tab`-Zyklus):
 
 ```json
 {
@@ -145,7 +148,7 @@ Sperren lässt sich der Modus so (in User- oder Managed Settings):
 ```
 
 :::gem VS Code merkt sich den letzten Modus
-In der VS-Code-Erweiterung gilt für jede neue Konversation zuerst `claudeCode.initialPermissionMode`, danach der **zuletzt im Indikator gewählte Modus**. Wer einmal Auto gewählt hat, bleibt dort. VS Code liest den Startmodus nie aus Projekt-Settings. Deshalb `claudeCode.initialPermissionMode` in den VS-Code-Einstellungen explizit setzen, z. B. auf `acceptEdits`.
+In der VS-Code-Erweiterung gilt für jede neue Konversation zuerst `claudeCode.initialPermissionMode`, danach der **zuletzt im Indikator gewählte Modus** (sofern Manual, «Edit automatically» oder Auto – Plan und Bypass gelten nur für die eine Konversation). Wer einmal Auto gewählt hat, bleibt dort. `initialPermissionMode` akzeptiert selbst kein `auto`. VS Code liest den Startmodus nie aus Projekt-Settings. Deshalb `claudeCode.initialPermissionMode` in den VS-Code-Einstellungen explizit setzen, z. B. auf `acceptEdits`.
 :::
 
 ### Geschützte Pfade
