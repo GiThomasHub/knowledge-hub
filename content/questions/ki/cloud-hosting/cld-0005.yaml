@@ -13,9 +13,9 @@ options:
 - Die Antwortzeit steigt so stark, dass das Modell nach kurzer Zeit abstürzt
 answer:
 - 1
-explanation: 'Ollama hat standardmässig keine Anmeldung. Über den Tunnel kann jeder mit der URL das Modell nutzen – auf Kosten der eigenen Hardware und mit möglichem Zugriff auf weitere Endpunkte. Abhilfe: Anmeldung oder Zugriffsschutz davor und Tunnel nach der Demo beenden. Die anderen Optionen beschreiben keine realen Hauptrisiken.'
+explanation: 'Ollama hat standardmässig keine Anmeldung. Über den Tunnel kann jeder mit der URL das Modell nutzen – auf Kosten der eigenen Hardware. Abhilfe: Anmeldung oder Zugriffsschutz davor und Tunnel nach der Demo beenden. Die Verbindung durch den Tunnel ist verschlüsselt, das Modell bleibt auf dem eigenen Rechner, und eine hohe Last ist eine Folge der offenen Adresse, nicht das eigentliche Risiko.'
 source: cloud-hosting/tunnel-lokal-online#wann-welcher-weg
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

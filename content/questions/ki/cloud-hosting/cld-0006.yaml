@@ -12,7 +12,7 @@ answer:
 - 0
 explanation: Richtig. Quick Tunnels brauchen kein Konto, vergeben zufällige Adressen, haben Grenzen wie 200 gleichzeitige Anfragen und keine Verfügbarkeitsgarantie. Für Dauerbetrieb gibt es benannte Tunnel mit eigener Domain.
 source: cloud-hosting/tunnel-lokal-online#cloudflare-tunnel
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

@@ -10,11 +10,11 @@ options:
 - from position
 - where betrag_chf > 0
 - group by kunde_id
-- order by 2 desc
+- order by sum(betrag_chf) desc
 - limit 10
 explanation: Die Schreibreihenfolge ist SELECT, FROM, WHERE, GROUP BY, ORDER BY, LIMIT. Ausgewertet wird teilweise anders (FROM und WHERE vor SELECT), geschrieben aber immer so.
 source: datenbanken/sql-grundlagen#abfragen-mit-select
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

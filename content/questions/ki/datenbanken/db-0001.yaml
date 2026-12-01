@@ -14,7 +14,7 @@ answer:
 - 3
 explanation: Eine Datenbank lässt viele gleichzeitig lesen und schreiben, prüft Regeln wie Fremdschlüssel bei jeder Änderung und führt zusammengehörende Änderungen als Transaktion aus. Formeln und Diagramme sind keine Datenbankstärke, Speicherplatz ist nicht der Kern, und auch eine Datenbank verschlüsselt nicht automatisch jede Spalte.
 source: datenbanken/was-eine-datenbank-ist#warum-nicht-einfach-eine-datei
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

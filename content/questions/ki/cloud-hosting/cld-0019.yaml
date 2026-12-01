@@ -15,7 +15,7 @@ answer:
 - 3
 explanation: Für ein Vereinsangebot mit Login und Lernstand reicht statisches Hosting plus Backend-as-a-Service mit RLS – gratis bis günstig und ohne Betrieb. Kubernetes oder ein eigener Server überfordern den Verein, und der Laptop mit Tunnel ist kein dauerhafter Betrieb.
 source: cloud-hosting/hosting-beraten#drei-praxisfaelle
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

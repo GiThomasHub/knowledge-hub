@@ -14,7 +14,7 @@ answer:
 - 1
 explanation: Ein Fremdschlüssel kunde_id mit references kunde(id) lässt die Datenbank jede Änderung prüfen. Die Kopie des Namens verletzt die Normalisierung und verhindert nichts, ein Index beschleunigt nur, und ein Primärschlüssel identifiziert die eigene Zeile, nicht die Beziehung.
 source: datenbanken/sql-grundlagen#das-datenmodell-tabellen-und-schluessel
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

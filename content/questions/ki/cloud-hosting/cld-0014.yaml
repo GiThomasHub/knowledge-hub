@@ -8,16 +8,16 @@ question: Welche Schritte gehören zu einem robusten Webhook-Endpunkt, hinter de
 options:
 - Die Signatur der Zustellung mit dem gemeinsamen Geheimnis prüfen
 - Den Agenten vollständig laufen lassen, bevor überhaupt geantwortet wird
-- Den Auftrag in eine Warteschlange legen und sofort mit 200 antworten
 - Auf jede Prüfung verzichten, weil die URL ohnehin geheim ist
+- Den Auftrag in eine Warteschlange legen und sofort mit 200 antworten
 - Ein Budget pro Lauf und pro Tag sowie ein Rate Limit setzen
 answer:
 - 0
-- 2
+- 3
 - 4
 explanation: Signatur prüfen, Auftrag einreihen und sofort antworten sowie ein Budget pro Lauf und Tag machen den Endpunkt robust. Die ganze Arbeit vor der Antwort zu erledigen führt zu Zeitüberschreitungen und Duplikaten, und ein Endpunkt ohne Prüfung lässt jeden mit der URL Läufe auslösen.
-source: cloud-hosting/trigger-und-events
-status: draft
+source: cloud-hosting/trigger-und-events#der-robuste-webhook-in-fuenf-schritten
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

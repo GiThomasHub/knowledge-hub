@@ -12,9 +12,9 @@ options:
 - AWS eu-north-1 und Google Cloud europe-west4
 answer:
 - 2
-explanation: Die Zürcher Regionen heissen bei AWS eu-central-2 und bei Google Cloud europe-west6. eu-central-1 ist Frankfurt, europe-west3 ebenfalls Frankfurt; eu-west-3 ist Paris und europe-west1 Belgien.
+explanation: Die Zürcher Regionen heissen bei AWS eu-central-2 und bei Google Cloud europe-west6. eu-central-1 ist Frankfurt, europe-west3 ebenfalls Frankfurt; eu-west-3 ist Paris und europe-west1 Belgien; eu-north-1 liegt in Stockholm, europe-west4 in den Niederlanden.
 source: cloud-hosting/aws-und-google-cloud#wie-die-anbieter-aufgebaut-sind
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

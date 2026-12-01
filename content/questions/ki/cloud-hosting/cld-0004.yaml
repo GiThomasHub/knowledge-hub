@@ -14,7 +14,7 @@ answer:
 - 3
 explanation: Das Tunnel-Programm baut von innen eine ausgehende Verbindung zum Anbieter auf; der leitet Anfragen an die öffentliche Adresse durch diese Verbindung weiter. Es öffnet keinen Port im Router, kopiert die App nicht in die Cloud und ändert keine DNS-Einträge des Rechners.
 source: cloud-hosting/tunnel-lokal-online#warum-localhost-nicht-reicht
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

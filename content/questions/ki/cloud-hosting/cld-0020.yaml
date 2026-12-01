@@ -15,7 +15,7 @@ rubric:
 - Berücksichtigt Ausstieg und Betrieb
 explanation: Eine gute Antwort geht die sechs Fragen durch, wählt ein Backend als Container in der Region Zürich mit Secrets im Secret Manager, sichert den Webhook mit Signatur und Warteschlange ab, setzt Kostenbremsen und hält mit Container und PostgreSQL den Ausstieg offen. Datenstandort und Vertrag werden ausdrücklich geprüft.
 source: cloud-hosting/hosting-beraten
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

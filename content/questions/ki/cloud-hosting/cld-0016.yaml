@@ -10,9 +10,9 @@ options:
 - Falsch
 answer:
 - 1
-explanation: Falsch. Ein Budget meldet das Überschreiten einer Schwelle, begrenzt die Ausgaben aber standardmässig nicht. Echte Bremsen sind Limits wie --max-instances, Ausgabenlimits bei KI-APIs und enge IAM-Rechte.
+explanation: Falsch. Ein Budget-Alarm meldet das Überschreiten einer Schwelle, begrenzt die Ausgaben aber nicht. Eine Ausnahme sind Spend-Cap-Budgets, die für ausgewählte Dienste neue Nutzung pausieren; sie müssen bewusst eingerichtet werden. Verlässliche Bremsen sind zudem Limits wie --max-instances, Ausgabenlimits bei KI-APIs und enge IAM-Rechte.
 source: cloud-hosting/aws-und-google-cloud#was-gratis-ist-stand-01-12-2026
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session
