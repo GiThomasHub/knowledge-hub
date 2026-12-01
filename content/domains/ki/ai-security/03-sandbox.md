@@ -4,10 +4,12 @@ level: L2
 summary: Was die Sandbox von Claude Code umschliesst, welche Defaults gefährlich offen sind, wie du sie fail-closed einrichtest und mit Gegenproben prüfst.
 competencies: [ki-sec-04, ki-sec-02]
 volatility: hoch
-last_verified: 2026-11-26
+last_verified: 2026-11-30
 sources:
   - Skill ai-security-privacy, references/schichten.md (Abschnitt Bash-Sandbox, geprüft 23.11.2026)
   - https://code.claude.com/docs/en/sandboxing
+  - https://code.claude.com/docs/en/sandboxing.md (geprüft 30.11.2026)
+  - https://code.claude.com/docs/en/permission-modes.md (Abschnitt blockReadsOutsideWorkingDirectories, geprüft 30.11.2026)
   - VSCode Terminal Docker.docx (Teil D.4)
 prompts: [mehr, einfach, finde-den-fehler, pruef-mich, was-ist-neu]
 prompt_context: "Claude Code Bash-Sandbox (bubblewrap unter Linux/WSL2): failIfUnavailable, allowUnsandboxedCommands, denyRead, Netz-Allowlist, strictAllowlist, credentials"
@@ -19,7 +21,7 @@ Die Sandbox umschliesst **Shell-Befehle samt allen Kindprozessen** auf Betriebss
 
 ## Was die Sandbox ist
 
-Unter Linux und WSL 2 nutzt Claude Code das Werkzeug **bubblewrap** (`bwrap`). Es startet jeden Shell-Befehl in einem abgeschotteten Bereich: Das Dateisystem ist weitgehend schreibgeschützt, Netzwerkverkehr läuft nur über einen lokalen Proxy mit Erlaubnisliste.
+Unter Linux und WSL 2 nutzt Claude Code das Werkzeug **bubblewrap** (`bwrap`), unter macOS Seatbelt. Unter **nativem Windows läuft keine Sandbox** – Befehle laufen dort ungeschützt; wer sie braucht, startet Claude Code in einer WSL-2-Distribution (Stand 30.11.2026). Es startet jeden Shell-Befehl in einem abgeschotteten Bereich: Das Dateisystem ist weitgehend schreibgeschützt, Netzwerkverkehr läuft nur über einen lokalen Proxy mit Erlaubnisliste.
 
 :::bildlich Der Glaskasten im Werkraum
 Permission-Regeln sind wie ein Schild an der Werkzeugwand: «Die Säge nicht benutzen.» Wer die Säge aus dem Nebenraum holt, hält sich formell an das Schild. Die Sandbox ist ein **Glaskasten**, in dem der Handwerker arbeitet: Egal welches Werkzeug er nimmt – er kommt nur an das, was im Kasten liegt, und telefonieren kann er nur über die Zentrale, die nur bestimmte Nummern durchstellt.
@@ -105,7 +107,11 @@ Das Muster «alles zu, Projekt auf» – **nur in den Projekt-Settings**, weil `
 
 Der engere Pfad gewinnt: Das Projekt ist lesbar, der Rest des Home-Ordners nicht. In den User-Settings würde `.` auf `~/.claude` zeigen – dort deshalb absolute Pfade verwenden, z. B. `"denyRead": ["~/.ssh", "~/.aws", "/mnt"]`.
 
-Ergänzend gibt es seit v2.1.257 `permissions.blockReadsOutsideWorkingDirectories: true`: Datei-Tools und Lesebefehle verweigern dann Lesen ausserhalb der Arbeitsordner in jedem Modus.
+Ergänzend gibt es seit v2.1.257 `permissions.blockReadsOutsideWorkingDirectories: true`: Lesen ausserhalb der Arbeitsordner löst dann **immer eine Rückfrage** aus – auch im Auto- und Bypass-Modus, auch bei erkannten Lesebefehlen in der Shell und bei Befehlen, die der Parser nicht nachverfolgen kann. Innerhalb einer aktiven, erzwingenden Sandbox greift die Einstellung nicht; dort gelten `denyRead`/`allowRead` (Stand 30.11.2026).
+
+:::falle Zwei Pfad-Konventionen
+In der Sandbox gelten **normale** Pfade: `/tmp/build` ist absolut, `~/.kube` relativ zum Home. In Permission-Regeln (`Read(...)`, `Edit(...)`) bedeutet ein einzelner Slash dagegen «relativ zur Settings-Datei», absolut ist dort erst `//pfad`. Wer Regeln zwischen den beiden Blöcken kopiert, sperrt leicht den falschen Ordner.
+:::
 
 ### 4. Netz und Secrets begrenzen
 
