@@ -1,0 +1,20 @@
+id: sec-0030
+topic: ai-security
+competencies:
+- ki-sec-09
+level: L2
+type: single
+question: Was tut ein Angreifer-Framework wie `exploit_agent`, das die Google Threat Intelligence Group im November 2026 beschreibt?
+options:
+- Es vergleicht den Code vor und nach einer Patch-Ankündigung, leitet daraus Schwachstellen ab, entwirft Exploits und führt sie automatisch aus.
+- Es errät Passwörter durch systematisches Durchprobieren von Wörterbüchern, ohne den Code der Zielsysteme zu betrachten.
+- Es verschlüsselt Dateien und fordert Lösegeld, sobald ein Patch veröffentlicht wird.
+- Es fälscht Zertifikate, damit gepatchte Systeme dem Angreifer vertrauen.
+answer:
+- 0
+explanation: Das Framework automatisiert Patch-Diffing und Exploit-Entwicklung ohne menschliches Zutun. Passwort-Raten, Ransomware und Zertifikatsfälschung sind andere Angriffsarten und nicht das, was GTIG dort beschreibt.
+source: ai-security/ki-beschleunigte-angriffe#wie-ein-n-day-entsteht
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session
