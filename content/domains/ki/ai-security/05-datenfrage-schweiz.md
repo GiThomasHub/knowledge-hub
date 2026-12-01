@@ -4,12 +4,14 @@ level: L4
 summary: Welche Daten an ein LLM dürfen, was das revDSG, der USA-Transfer und Berufsgeheimnisse bedeuten und wie du eine Geschäftsleitung zu Restrisiken und Betriebsmodell berätst.
 competencies: [ki-sec-08, ki-ber-05]
 volatility: hoch
-last_verified: 2026-11-26
+last_verified: 2026-12-01
 sources:
   - Skill ai-security-privacy, references/schweiz.md (Stand 23.11.2026, keine Rechtsberatung)
   - https://www.edoeb.admin.ch
   - https://www.dataprivacyframework.gov (Teilnehmerliste selbst prüfen)
   - https://code.claude.com/docs/en/data-usage
+  - https://code.claude.com/docs/en/permission-modes.md (blockReadsOutsideWorkingDirectories, geprüft 30.11.2026)
+  - https://code.claude.com/docs/en/settings-reference.md (geprüft 01.12.2026)
   - FINMA-Aufsichtsmitteilung 08/2024
   - claude_financial_services_masterclass.docx (Kapitel 8 Compliance)
 prompts: [kundengespraech, elevator-pitch, mehr, pruef-mich, was-ist-neu]
@@ -95,7 +97,7 @@ Die **FINMA-Aufsichtsmitteilung 08/2024** erwartet von Beaufsichtigten, dass KI 
 Die Entscheidung «Diese Daten darf das Modell nicht sehen» muss technisch durchgesetzt werden:
 
 - Ordner mit Personen- oder Geheimnisdaten per `Read(//pfad/**)` und `Edit(//pfad/**)` sperren, zusätzlich Sandbox-`denyRead` – besser: gar nicht erst im Arbeitsordner ablegen.
-- `blockReadsOutsideWorkingDirectories: true`, damit Claude nur das Projekt sieht.
+- `permissions.blockReadsOutsideWorkingDirectories: true` (ab v2.1.257): Die Datei-Tools verweigern dann Lesen ausserhalb des Projekts in jedem Modus; erkannte Lesebefehle in der Shell lösen eine Rückfrage aus. Für Ordner mit Geheimnissen genügt das nicht allein – dort bleiben `Read`-Deny-Regeln und die Sandbox-`denyRead`-Liste die harte Sperre (Stand 01.12.2026).
 - Den `ide`-MCP-Server sperren, wenn im Editor sensible Dateien offen sein könnten (er gibt Auswahl und offene Dateien weiter).
 - Telemetrie reduzieren: `DISABLE_TELEMETRY=1`, `DISABLE_ERROR_REPORTING=1`.
 - Eigene Apps: Logs und Traces ohne Personendaten speichern.

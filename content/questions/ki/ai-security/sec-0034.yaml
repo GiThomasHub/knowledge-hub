@@ -1,0 +1,23 @@
+id: sec-0034
+topic: ai-security
+competencies:
+- ki-sec-10
+level: L3
+type: multi
+question: Welche Massnahmen begrenzen laut der Anthropic-Plattformdokumentation (Stand 01.12.2026) den Schaden, wenn ein API-Schlüssel gestohlen wird? (Mehrere richtig)
+options:
+- Ein Ablaufdatum beim Erstellen des Schlüssels setzen
+- Schlüssel pro Anwendung in einem eigenen Workspace mit Ausgabenlimit führen
+- Den Schlüssel in der README des Repos dokumentieren, damit das Team ihn findet
+- Eine IP-Allowlist verwenden (Beta)
+- Die Rolle «Workspace Limited Developer» als alleinige Sicherheitskontrolle einsetzen
+answer:
+- 0
+- 1
+- 3
+explanation: Ablaufdatum, Workspace mit Ausgabenlimit und IP-Allowlist begrenzen die Wirkung eines geleakten Schlüssels. Ein Schlüssel in der README ist selbst ein Leck. Die Workspace-Rolle ist laut Doku keine Sicherheitskontrolle.
+source: ai-security/llmjacking#schaden-begrenzen-kontrollen-der-anthropic-plattform
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

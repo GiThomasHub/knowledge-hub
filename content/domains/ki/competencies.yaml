@@ -281,6 +281,16 @@
   level: L4
   can_do: Klärt die Datenfrage (revDSG, USA-Transfer, Kontotyp, Berufsgeheimnis) und berät zu Restrisiken.
   min_questions: 2
+- id: ki-sec-09
+  topic: ai-security
+  level: L3
+  can_do: Erklärt, wie KI-Agenten Patches auswerten und das Fenster bis zur Ausnutzung verkürzen, und richtet ein Patch-Regime (24 Stunden für kritische, exponierte Systeme) darauf aus.
+  min_questions: 3
+- id: ki-sec-10
+  topic: ai-security
+  level: L3
+  can_do: Erklärt LLMjacking und begrenzt den Schaden gestohlener API-Schlüssel mit Ablaufdatum, Workspaces, Ausgabenlimits und Rotation.
+  min_questions: 3
 - id: ki-scd-01
   topic: secure-coding
   level: L1
@@ -500,4 +510,9 @@
   topic: ki-beratung
   level: L4
   can_do: 'Führt den Change: Champions, Schulung, Akzeptanz und Erfolgsmessung.'
+  min_questions: 2
+- id: ki-ber-07
+  topic: ki-beratung
+  level: L4
+  can_do: Baut ein Agenten-Inventar (Owner, Werkzeuge, Rechte, Schlüssel, Stopp-Mechanismus) auf und leitet daraus Freigabe, Überwachung und Stilllegung ab.
   min_questions: 2

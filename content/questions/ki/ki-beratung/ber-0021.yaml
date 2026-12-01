@@ -1,0 +1,24 @@
+id: ber-0021
+topic: ki-beratung
+competencies:
+- ki-ber-07
+level: L3
+type: multi
+question: Welche Angaben gehören in ein Agenten-Inventar? (Mehrere richtig)
+options:
+- Der verantwortliche Owner
+- Die Werkzeuge und MCP-Server, die der Agent aufrufen darf
+- Wer den Agenten wie schnell abschalten kann
+- Der Lieblingskaffee des Projektleiters
+- Welcher Schlüssel oder Service-Account verwendet wird und wann er abläuft
+answer:
+- 0
+- 1
+- 2
+- 4
+explanation: Owner, Werkzeuge, Stopp-Mechanismus und Schlüssel sind Kern des Inventars; sie machen Freigabe, Rechtevergabe und Reaktion bei Vorfällen möglich. Der Kaffee hat keinen Bezug zur Steuerung des Agenten.
+source: ki-beratung/agenten-inventar-und-governance#was-ins-inventar-gehoert
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

@@ -1,0 +1,21 @@
+id: sec-0035
+topic: ai-security
+competencies:
+- ki-sec-10
+level: L3
+type: scenario
+situation: Eine Entwicklerin hat versehentlich einen API-Schlüssel in ein Repo committet und den Commit einen Tag später wieder gelöscht. Das Repo war in dieser Zeit für die ganze Firma sichtbar.
+question: Wie gehst du vor?
+options:
+- Nichts weiter, der Commit wurde ja gelöscht.
+- Schlüssel als kompromittiert behandeln, rotieren und die Nutzung prüfen.
+- Die Entwicklerin verwarnen und das Repo weiter verwenden.
+- Das Repo löschen und den gleichen Schlüssel behalten.
+answer:
+- 1
+explanation: Ein Schlüssel, der einmal im Repo stand, gilt als kompromittiert, auch nach dem Löschen des Commits. Rotation, Prüfung der Nutzung und ein Limit begrenzen den Schaden. Eine Verwarnung oder das Löschen des Repos beseitigt das Risiko nicht.
+source: ai-security/llmjacking#ein-vorgehen-in-vier-schritten
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

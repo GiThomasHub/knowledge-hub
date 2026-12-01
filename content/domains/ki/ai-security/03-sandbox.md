@@ -4,11 +4,12 @@ level: L2
 summary: Was die Sandbox von Claude Code umschliesst, welche Defaults gefährlich offen sind, wie du sie fail-closed einrichtest und mit Gegenproben prüfst.
 competencies: [ki-sec-04, ki-sec-02]
 volatility: hoch
-last_verified: 2026-11-30
+last_verified: 2026-12-01
 sources:
   - Skill ai-security-privacy, references/schichten.md (Abschnitt Bash-Sandbox, geprüft 23.11.2026)
   - https://code.claude.com/docs/en/sandboxing
-  - https://code.claude.com/docs/en/sandboxing.md (geprüft 30.11.2026)
+  - https://code.claude.com/docs/en/sandboxing.md (geprüft 30.11. und 01.12.2026)
+  - https://code.claude.com/docs/en/settings-reference.md (credentials, blockReadsOutsideWorkingDirectories, geprüft 01.12.2026)
   - https://code.claude.com/docs/en/permission-modes.md (Abschnitt blockReadsOutsideWorkingDirectories, geprüft 30.11.2026)
   - VSCode Terminal Docker.docx (Teil D.4)
 prompts: [mehr, einfach, finde-den-fehler, pruef-mich, was-ist-neu]
@@ -107,7 +108,7 @@ Das Muster «alles zu, Projekt auf» – **nur in den Projekt-Settings**, weil `
 
 Der engere Pfad gewinnt: Das Projekt ist lesbar, der Rest des Home-Ordners nicht. In den User-Settings würde `.` auf `~/.claude` zeigen – dort deshalb absolute Pfade verwenden, z. B. `"denyRead": ["~/.ssh", "~/.aws", "/mnt"]`.
 
-Ergänzend gibt es seit v2.1.257 `permissions.blockReadsOutsideWorkingDirectories: true`: Lesen ausserhalb der Arbeitsordner löst dann **immer eine Rückfrage** aus – auch im Auto- und Bypass-Modus, auch bei erkannten Lesebefehlen in der Shell und bei Befehlen, die der Parser nicht nachverfolgen kann. Innerhalb einer aktiven, erzwingenden Sandbox greift die Einstellung nicht; dort gelten `denyRead`/`allowRead` (Stand 30.11.2026).
+Ergänzend gibt es seit v2.1.257 `permissions.blockReadsOutsideWorkingDirectories: true`: Die **Datei-Tools verweigern** dann das Lesen ausserhalb der Arbeitsordner, in jedem Modus. Bei **erkannten Lesebefehlen in der Shell** und bei Befehlen, die der Parser nicht nachverfolgen kann, kommt dagegen eine **Rückfrage** – auch im Auto- und Bypass-Modus. Innerhalb einer aktiven, erzwingenden Sandbox greift die Shell-Prüfung nicht; dort gelten `denyRead`/`allowRead` (Stand 01.12.2026).
 
 :::falle Zwei Pfad-Konventionen
 In der Sandbox gelten **normale** Pfade: `/tmp/build` ist absolut, `~/.kube` relativ zum Home. In Permission-Regeln (`Read(...)`, `Edit(...)`) bedeutet ein einzelner Slash dagegen «relativ zur Settings-Datei», absolut ist dort erst `//pfad`. Wer Regeln zwischen den beiden Blöcken kopiert, sperrt leicht den falschen Ordner.
@@ -133,7 +134,7 @@ In der Sandbox gelten **normale** Pfade: `/tmp/build` ist absolut, `~/.kube` rel
 - `credentials.envVars` mit `mode: "deny"` entfernt die Variable vor jedem Befehl.
 
 :::falle Wo ein Schlüssel wirkt, ist entscheidend
-`strictAllowlist` und `sandbox.credentials` werden in **Projekt-Settings ignoriert** (Schutz davor, dass ein Repo sie aufweicht oder umleitet). Sie wirken nur in `~/.claude/settings.json`, in Managed Settings oder per `--settings`. Wer sie ins Repo schreibt, hat eine Konfiguration ohne Wirkung.
+`strictAllowlist` wird in **Projekt-Settings ignoriert** und wirkt nur in `~/.claude/settings.json`, in Managed Settings oder per `--settings`. Bei `sandbox.credentials` ist es differenzierter: Ein `deny` für Umgebungsvariablen wirkt in jeder Settings-Datei, denn ein Deny kann nur einschränken und lässt sich von keiner anderen Ebene aufheben. Die **umleitenden Teile** (`mask`-Einträge, `allowPlaintextInject`, `awsPairs`, `sigv4`) gelten dagegen nur aus User-Settings, Managed Settings und `--settings` – ein Repo soll sie nicht setzen können (Stand 01.12.2026).
 :::
 
 :::gem Breite Domains sind Ausgänge
@@ -168,7 +169,7 @@ Die häufigste Fehleinschätzung: «Wir haben die Sandbox aktiviert, also ist al
 - Installieren: `bubblewrap socat`, optional `@anthropic-ai/sandbox-runtime` (seccomp).
 - **Fail-closed:** `failIfUnavailable: true`, `allowUnsandboxedCommands: false`.
 - Lesen: `denyRead ["~/"]` + `allowRead ["."]` **nur im Projekt**; User-Settings: absolute Pfade.
-- `strictAllowlist` und `credentials` wirken **nicht** in Projektdateien.
+- `strictAllowlist` und umleitende `credentials`-Teile (mask, awsPairs, sigv4) wirken **nicht** in Projektdateien; ein `credentials`-**Deny** für Variablen wirkt überall.
 - Domains eng halten. Prüfen mit Gegenproben **durch Claude**.
 :::
 

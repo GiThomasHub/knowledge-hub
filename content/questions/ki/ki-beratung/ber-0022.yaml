@@ -1,0 +1,20 @@
+id: ber-0022
+topic: ki-beratung
+competencies:
+- ki-ber-07
+level: L4
+type: case
+question: 'Ein Schweizer Versicherer hat in mehreren Abteilungen KI-Agenten im Einsatz (Schadenbearbeitung, interne Recherche, Entwicklung). Niemand hat einen Überblick. Die Geschäftsleitung fragt: «Brauchen wir ein Register, und wie fangen wir an?» Skizziere deine Antwort in Stichworten.'
+model_answer: '1) **Warum:** Ohne Überblick keine Verantwortung, keine Rechtevergabe nach dem Minimalprinzip, keine Reaktion bei Vorfällen; für Beaufsichtigte erwartet die FINMA-Aufsichtsmitteilung 08/2024 klare Zuständigkeiten und ein Inventar der KI-Anwendungen. 2) **Einstieg mit der Frage:** «Wenn nachts ein Agent etwas Falsches tut – wer wird angerufen, wie stoppt man ihn?» 3) **Pilotliste** der Agenten mit Schreibrechten oder Personendaten, danach ausbauen. 4) **Felder:** Zweck, Owner, Datenklasse, Werkzeuge/MCP, Rechte, Schlüssel (Service-Account statt persönlicher Schlüssel), Betriebsart, Stopp-Mechanismus, Review, Vorfälle. 5) **Prozesse:** Freigabe nach Risiko, kurzlebige Zugangsdaten, Überwachung pro Agent, Stilllegung mit Review-Frist. 6) **Pflege** an bestehende Prozesse hängen und Schatten-Agenten aktiv suchen (Abgleich mit Schlüssel- und Kostenübersichten).'
+rubric:
+- Begründet das Register mit Verantwortung, Minimalprinzip und Reaktion auf Vorfälle
+- Nennt die Erwartung der FINMA (Inventar, Zuständigkeiten) für Beaufsichtigte
+- Schlägt einen pragmatischen Einstieg vor (Pilotliste mit den riskantesten Agenten)
+- Benennt die wichtigen Felder (Owner, Werkzeuge, Rechte, Schlüssel, Stopp-Mechanismus)
+- Verknüpft das Inventar mit Freigabe, Überwachung und Stilllegung und denkt an Schatten-Agenten
+explanation: Auf Senior-Stufe führst du von der konkreten Frage («Wer stoppt den Agenten?») zu einem schlanken Inventar mit Prozessen, statt ein grosses Register als Selbstzweck vorzuschlagen.
+source: ki-beratung/agenten-inventar-und-governance#vom-inventar-zur-governance
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

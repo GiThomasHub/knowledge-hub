@@ -4,7 +4,7 @@ level: L3
 summary: Welche Schicht was abdeckt, wie Hooks als harte Leitplanke funktionieren, wann Managed Settings und Container nötig sind und wie du pro Situation das passende Schutzprofil wählst.
 competencies: [ki-sec-05, ki-sec-06, ki-sec-07, ki-sec-02]
 volatility: hoch
-last_verified: 2026-11-30
+last_verified: 2026-12-01
 sources:
   - Skill ai-security-privacy (SKILL.md, references/schichten.md, references/fallstricke.md), Stand 24.11.2026
   - Harness.docx (Teil D Hooks)
@@ -12,6 +12,7 @@ sources:
   - https://code.claude.com/docs/en/hooks
   - https://code.claude.com/docs/en/devcontainer
   - https://code.claude.com/docs/en/hooks.md (geprüft 30.11.2026)
+  - https://code.claude.com/docs/en/cli-reference.md (--restricted, geprüft 01.12.2026)
   - https://code.claude.com/docs/en/permission-modes.md (Startmodus headless, geprüft 30.11.2026)
 prompts: [mehr, beispiele, kundengespraech, finde-den-fehler, elevator-pitch, pruef-mich]
 prompt_context: "Schutzschichten von Claude Code kombinieren: Permission-Regeln vs. Bash-Sandbox vs. Hooks (Exit 2, onFailure block) vs. Managed Settings vs. Devcontainer; Profile lesen/mittel/streng/isoliert; headless claude -p"
@@ -85,7 +86,7 @@ Die Regeln, die du kennen musst:
 - **Exit 2 blockiert**, die Meldung auf stderr geht an Claude zurück.
 - **Jeder andere Exit-Code – auch 1 – blockiert nicht.** Ein Sicherheits-Hook, der mit `exit 1` endet, erzwingt nichts.
 - **`"onFailure": "block"`** (ab v2.1.295, für `command`- und `http`-Hooks) sorgt dafür, dass auch Startfehler, Timeout, kaputtes JSON oder ein Exit-Code ausser 0 und 2 blockieren. Ohne das Feld (Default `"continue"`) läuft der Befehl bei einem kaputten Hook einfach durch. Keine Wirkung hat das Feld bei `Stop`, `SubagentStop`, `TaskCompleted`, `TeammateIdle` und asynchronen Hooks (Stand 30.11.2026).
-- Hooks greifen auch bei **Subagents** und – ein Deny aus einem PreToolUse-Hook – selbst im **Bypass-Modus**.
+- Hooks greifen auch bei **Subagents**. Ein blockierender PreToolUse-Hook bleibt blockierend, auch wenn er zusätzlich `allow` zurückgibt. Ob Hooks im Bypass-Modus laufen, nennt die Doku nicht ausdrücklich – verlass dich dort auf **Deny-Regeln**, die in jedem Modus gelten (Stand 01.12.2026).
 
 :::falle Hooks sind Leitplanken, keine Wände
 Ein Hook prüft Text. `eval`, Variablen oder Base64 umgehen jedes Textmuster. Und Hooks laufen **ausserhalb der Sandbox mit vollen Rechten** – Hook-Code aus einem fremden Repo ist fremder Code mit deinen Rechten. Harte Grenzen gehören in Regeln, Sandbox und Container; Hooks sind die zusätzliche Leitplanke.
@@ -131,7 +132,7 @@ In der Praxis wählst du nicht Schicht für Schicht, sondern ein Profil. Die Beg
 
 | Profil | Wann | Kern |
 |---|---|---|
-| **lesen** | Code erklären, Review, fremdes Repo anschauen | `claude --restricted --setting-sources user` – keine Shell, kein WebFetch, Repo-Settings ignoriert |
+| **lesen** | Code erklären, Review, fremdes Repo anschauen | `claude --restricted` (ab v2.1.248) – entfernt WebFetch und die eingebauten Werkzeuge, die Befehle oder Code ausführen; Datei-Tools bleiben auf die Arbeitsordner beschränkt; lädt nur Managed Settings und `--settings`; Bypass wird verweigert |
 | **mittel** | eigene Projekte, Alltag | Auto/Bypass gesperrt, Sandbox fail-closed, Deny für Secrets, `strictAllowlist`, Hooks mit `onFailure: block` |
 | **streng** | Kunden-, Personen- oder Geheimnisdaten | mittel + Managed Settings, Lesesperre fürs Home, WebFetch/MCP gesperrt, eigene WSL-Distro, kommerzielles Konto |
 | **isoliert** | fremder Code, unbekannte Pakete, unbeaufsichtigt, Bypass | ganzer Prozess im Devcontainer mit Firewall oder in einer VM |

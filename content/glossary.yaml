@@ -490,3 +490,23 @@
   definition: Nutzung von KI-Werkzeugen ohne Wissen oder Freigabe der Organisation, etwa private Konten für Firmendaten.
   aliases: [Shadow AI]
   lesson: ki-beratung/governance-und-regulierung
+- term: Google Threat Intelligence Group
+  definition: Bedrohungsanalyse-Team von Google, das Angriffe beobachtet und öffentlich berichtet, etwa über Angreifer, die KI-Agenten einsetzen.
+  aliases: [GTIG]
+  lesson: ai-security/ki-beschleunigte-angriffe
+- term: n-Day-Lücke
+  definition: Eine bereits bekannte und gepatchte Schwachstelle, die auf manchen Systemen noch nicht behoben ist. Im Unterschied zur Zero-Day-Lücke gibt es schon einen Patch, den Angreifer auswerten können.
+  aliases: [n-Day, N-Day]
+  lesson: ai-security/ki-beschleunigte-angriffe#wie-ein-n-day-entsteht
+- term: Patch-Diffing
+  definition: Der Vergleich von altem und neuem Code, um aus einem Patch die behobene Schwachstelle abzuleiten. KI-Agenten automatisieren dies und bauen daraus Exploits.
+  aliases: [Patch Diffing]
+  lesson: ai-security/ki-beschleunigte-angriffe#wie-ein-n-day-entsteht
+- term: LLMjacking
+  definition: Missbrauch gestohlener Zugangsdaten zu LLM-Diensten. Angreifer nutzen oder verkaufen den Zugang, die Kosten trägt der Kontoinhaber.
+  aliases: [LLM-Jacking]
+  lesson: ai-security/llmjacking
+- term: Agenten-Inventar
+  definition: Register der eingesetzten KI-Agenten mit Owner, Zweck, Werkzeugen, Rechten, Schlüsseln und Stopp-Mechanismus. Grundlage für Freigabe, Überwachung und Stilllegung.
+  aliases: [Agentenregister, Agent Registry]
+  lesson: ki-beratung/agenten-inventar-und-governance
