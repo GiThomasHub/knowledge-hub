@@ -26,9 +26,10 @@ content/          Inhalte (Markdown + YAML) – hier wird gearbeitet
   changelog/      «Was ist neu»
 schema/           JSON-Schemas, gegen die der Build prüft
 scripts/build.py  Validierung, Rendering, Suchindex, Abdeckung → dist/
+scripts/new_topic.py  Gerüst für ein neues Thema (Ordner, Kompetenzen, Reihenfolge)
 src/              App (HTML/CSS/JS ohne Framework)
 supabase/         Datenbankschema mit Row Level Security
-docs/             Wochen-Tasks
+docs/             Wochen-Tasks, Ablauf für neue Themen
 ```
 
 ## Lokal
@@ -45,11 +46,11 @@ python -m http.server -d dist 8000        # http://localhost:8000
 Repo → **Settings → Pages → Source: GitHub Actions**. Danach veröffentlicht jeder Push auf `main` automatisch (Workflow `deploy.yml`).
 
 ### Sync über Geräte (Supabase)
-1. Projekt auf supabase.com anlegen (Region EU, z. B. Frankfurt oder Zürich, falls verfügbar).
+1. Projekt auf supabase.com anlegen (bestimmte Region wählen, z. B. «Central Europe (Zurich)» oder «Central EU (Frankfurt)»; die allgemeine Gruppe «Europe» kann auch London oder Zürich sein).
 2. SQL Editor → Inhalt von `supabase/migrations/20261126000000_progress.sql` ausführen.
 3. Authentication → Providers → **Email** aktiv (Magic Link).
 4. Authentication → URL Configuration: **Site URL** und **Redirect URLs** auf die Pages-Adresse setzen (z. B. `https://githomashub.github.io/knowledge-hub/`).
-5. Project Settings → API: **Project URL** und **anon public key** in `src/config.js` eintragen und committen. Der anon key ist öffentlich gedacht; den Zugriff schützt Row Level Security (jede Person sieht nur ihren eigenen Fortschritt).
+5. Project Settings → API Keys: **Project URL** und **Publishable key** (`sb_publishable_…`, Nachfolger des anon key, der laut Supabase bis Ende 2026 abgelöst wird) in `src/config.js` eintragen und committen. Den **Secret key** nie ins Frontend. Der Publishable key ist öffentlich gedacht; den Zugriff schützt Row Level Security (jede Person sieht nur ihren eigenen Fortschritt).
 
 Gespeichert werden nur E-Mail-Adresse und Lernstand. Ohne Konfiguration bleibt der Fortschritt lokal im Browser (Export/Import als JSON möglich).
 
@@ -63,6 +64,7 @@ Gespeichert werden nur E-Mail-Adresse und Lernstand. Ohne Konfiguration bleibt d
   3. Gut → `status: draft` auf `reviewed` setzen. Fraglich → korrigieren oder auf `draft` lassen.
   4. `python scripts/build.py --check` ausführen, dann per Branch und Draft-PR einreichen.
   5. Alternativ Claude in einer interaktiven Sitzung ausdrücklich mit dem Review beauftragen («Review der offenen Fragen»). Claude erstellt und reviewt in **getrennten Schritten** und macht das Review **selbst** (keine Subagents): jede Frage gegen ihre Lektion lesen, formale Werte prüfen (Positionen, Länge der richtigen Option, Wahr/Falsch), schwache Optionen verbessern, `reviewed` nur bei guten Fragen setzen und die Änderungen im PR begründen.
+- **Neue Themen:** Vorschlag als Issue «Themenvorschlag», Gerüst mit `scripts/new_topic.py`, Ablauf in [docs/neues-thema.md](docs/neues-thema.md).
 - Regeln für Claude: [CLAUDE.md](CLAUDE.md) · Schreibanleitung: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Herkunft

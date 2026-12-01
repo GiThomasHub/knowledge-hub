@@ -23,7 +23,7 @@ Du pflegst den Knowledge Hub im Repo GiThomasHub/knowledge-hub.
    b) UPDATES: neue Versionen, geänderte Defaults, veraltete Befehle, geänderter Rechtsstatus.
    c) NEUES: wichtige neue Funktionen oder Best Practices zum Thema, die ein Senior Consultant kennen muss.
    Korrigiere a) und b) direkt in der Lektion (mit Quelle in sources und Stand-Datum im Text), ergänze c) knapp im passenden Abschnitt, setze last_verified auf heute.
-4. NEUE THEMEN: Suche nach Entwicklungen der letzten Wochen im Bereich KI-Engineering, Agenten, Sicherheit und Regulierung (Schweiz/EU), die in der Kompetenzmatrix fehlen. Schlage höchstens 3 neue Kompetenzen oder Themen vor – NICHT einbauen, nur im PR-Text unter «Vorschläge» mit Begründung und Quelle.
+4. NEUE THEMEN: Suche nach Entwicklungen der letzten Wochen im Bereich KI-Engineering, Agenten, Sicherheit und Regulierung (Schweiz/EU), die in der Kompetenzmatrix fehlen. Schlage höchstens 3 neue Kompetenzen oder Themen vor – NICHT einbauen, sondern im PR-Text unter «Vorschläge» mit Begründung und Quelle UND je als Issue mit der Vorlage «Themenvorschlag» (Label themenvorschlag; vorher prüfen, ob es das Issue schon gibt).
 5. Schreibe einen Changelog-Eintrag content/changelog/<heute>-review.md (kind: korrektur oder update).
 6. Validiere erneut. Erstelle Branch weekly/review-<heute>, committe, pushe und eröffne einen DRAFT-PR mit:
    Zusammenfassung · Liste der Änderungen je Lektion mit Quelle · «zu prüfen» (unsichere Punkte) · «Vorschläge» (neue Themen/Kompetenzen).

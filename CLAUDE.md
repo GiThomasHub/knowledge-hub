@@ -28,6 +28,12 @@ Sprache: Deutsch, Schweizer Schreibweise (ss statt ß), Datumsformat im Text TT.
 - `schema/*.schema.json` – verbindliche Schemas; `scripts/build.py` prüft sie
 - `src/` – App (Vanilla JS, kein Build-Tool), `dist/` wird erzeugt und nie committed
 
+## Neue Themen
+
+- Ablauf: `docs/neues-thema.md`. Zuerst prüfen, ob es ein neues Thema oder eine Ergänzung ist (Kompetenzmatrix und Glossar durchsuchen).
+- Gerüst: `python scripts/new_topic.py <id> --title … --prefix … --kompetenz "L1|…" …` – legt Ordner, `_topic.yaml`, Kompetenzen und Reihenfolge an.
+- In interaktiven Sitzungen nur auf ausdrücklichen Auftrag; Wochen-Tasks legen Vorschläge als Issue «Themenvorschlag» an.
+
 ## Lektionen schreiben
 
 Vollständige Anleitung: `CONTRIBUTING.md`. Kurzfassung:
