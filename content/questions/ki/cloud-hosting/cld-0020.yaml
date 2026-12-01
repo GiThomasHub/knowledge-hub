@@ -1,0 +1,21 @@
+id: cld-0020
+topic: cloud-hosting
+competencies:
+- ki-cld-07
+level: L4
+type: case
+situation: Ein Versicherungsbroker will einen KI-Assistenten, der Schadenmeldungen aus einem Online-Formular entgegennimmt, zusammenfasst und an die zuständige Person weiterleitet. Die Meldungen enthalten Personendaten. Das Formular-Tool kann Webhooks senden.
+question: Erarbeite eine Hosting-Empfehlung mit Begründung, Datenstandort, Absicherung, Kosten und Ausstieg.
+model_answer: 'Backend als Container auf Cloud Run (oder bei einem Schweizer Anbieter) in der Region Zürich, Datenbank PostgreSQL in Region Zürich; Vertrag und Datenfrage (revDSG, US-Anbieter) prüfen. Webhook mit Signaturprüfung, sofortiger Antwort und Warteschlange, idempotente Verarbeitung, Dead-Letter-Queue mit Alarm. Secrets im Secret Manager, CI mit Workload Identity Federation, max. Instanzen und Budget pro Tag. Kosten: Infrastruktur gering, KI-Aufrufe separat schätzen. Ausstieg: Container und PostgreSQL portabel.'
+rubric:
+- Klärt Datenstandort und Datenfrage für Personendaten
+- Wählt eine passende Betriebsform mit Begründung
+- Sichert den Webhook mit Signatur, Warteschlange und Idempotenz ab
+- Nennt Kostenbremsen und Secret-Handling
+- Berücksichtigt Ausstieg und Betrieb
+explanation: Eine gute Antwort geht die sechs Fragen durch, wählt ein Backend als Container in der Region Zürich mit Secrets im Secret Manager, sichert den Webhook mit Signatur und Warteschlange ab, setzt Kostenbremsen und hält mit Container und PostgreSQL den Ausstieg offen. Datenstandort und Vertrag werden ausdrücklich geprüft.
+source: cloud-hosting/hosting-beraten
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

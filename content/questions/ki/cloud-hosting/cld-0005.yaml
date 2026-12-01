@@ -1,0 +1,21 @@
+id: cld-0005
+topic: cloud-hosting
+competencies:
+- ki-cld-02
+level: L2
+type: scenario
+situation: Ein Berater zeigt einem Kunden sein lokales Sprachmodell (Ollama) und macht es dafür mit einem Quick Tunnel öffentlich erreichbar. Nach der Demo lässt er den Tunnel über das Wochenende laufen.
+question: Was ist das grösste Risiko?
+options:
+- Der Tunnel verschlüsselt nicht, darum sieht der Provider alle Prompts im Klartext
+- Jeder mit der Adresse kann das Modell ohne Anmeldung nutzen und den PC belasten
+- Das Modell wird beim Tunnelanbieter zwischengespeichert und dort weiterverwendet
+- Die Antwortzeit steigt so stark, dass das Modell nach kurzer Zeit abstürzt
+answer:
+- 1
+explanation: 'Ollama hat standardmässig keine Anmeldung. Über den Tunnel kann jeder mit der URL das Modell nutzen – auf Kosten der eigenen Hardware und mit möglichem Zugriff auf weitere Endpunkte. Abhilfe: Anmeldung oder Zugriffsschutz davor und Tunnel nach der Demo beenden. Die anderen Optionen beschreiben keine realen Hauptrisiken.'
+source: cloud-hosting/tunnel-lokal-online#wann-welcher-weg
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

@@ -1,0 +1,47 @@
+name: Themenvorschlag
+description: Neues Thema oder neue Kompetenz für den Knowledge Hub vorschlagen
+title: "Thema: "
+labels: ["themenvorschlag"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ein Vorschlag genügt als Stichwort. Claude oder ein Mensch arbeitet ihn später nach `docs/neues-thema.md` aus.
+  - type: input
+    id: thema
+    attributes:
+      label: Thema
+      description: Kurzer Name, z. B. «Observability» oder «Datenbanken»
+    validations:
+      required: true
+  - type: textarea
+    id: warum
+    attributes:
+      label: Warum braucht ein Senior Consultant das?
+      description: Ein bis drei Sätze. Wo kommt es im Kundengespräch oder Projekt vor?
+    validations:
+      required: true
+  - type: textarea
+    id: inhalte
+    attributes:
+      label: Was soll abgedeckt sein?
+      description: Stichworte, Werkzeuge, Fragen, die du beantwortet haben möchtest
+      placeholder: |
+        - wie es funktioniert
+        - welche Lösungen es gibt (Web und Code)
+        - Vor- und Nachteile
+  - type: textarea
+    id: quellen
+    attributes:
+      label: Quellen (optional)
+      description: Offizielle Doku, Artikel, Masterclass-Dokumente
+  - type: dropdown
+    id: abgrenzung
+    attributes:
+      label: Neues Thema oder Ergänzung?
+      options:
+        - Neues Thema
+        - Ergänzung eines bestehenden Themas
+        - Weiss nicht – bitte prüfen
+    validations:
+      required: true

@@ -1,0 +1,21 @@
+id: cld-0008
+topic: cloud-hosting
+competencies:
+- ki-cld-03
+level: L2
+type: scenario
+situation: Eine Lern-App auf GitHub Pages nutzt Supabase. Ein Tester stellt fest, dass er mit seinem Konto die Notizen aller anderen Nutzer abrufen kann. Die Tabelle notes hat keine Row Level Security.
+question: Was ist die richtige Reaktion?
+options:
+- Den Publishable Key aus dem Frontend entfernen und durch den Secret Key ersetzen
+- Den Publishable Key in eine andere Datei auslagern, damit er schwerer zu finden ist
+- RLS auf der Tabelle einschalten, enge Policies schreiben und mit Testkonto prüfen
+- Die Tabelle umbenennen, damit Angreifer den bisherigen Namen nicht mehr kennen
+answer:
+- 2
+explanation: Ohne RLS ist die Tabelle mit dem öffentlichen Publishable Key für alle lesbar. RLS einschalten, enge Policies schreiben und mit einem zweiten Konto testen schliesst die Lücke. Den Publishable Key zu verstecken ist bei einer statischen App unmöglich, und ein Secret Key im Browser würde alles verschlimmern.
+source: cloud-hosting/supabase-und-firebase#supabase-schluessel-und-row-level-security
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

@@ -1,0 +1,20 @@
+id: db-0018
+topic: datenbanken
+competencies:
+- ki-db-06
+level: L3
+type: single
+question: Was ist der Hauptvorteil, Embeddings mit pgvector in der bestehenden PostgreSQL-Datenbank zu speichern?
+options:
+- pgvector erzeugt die Embeddings selbst, ein Embedding-Modell ist unnötig
+- pgvector ist bei jeder Datenmenge schneller als jede Vektordatenbank
+- pgvector macht Reranking überflüssig, weil es die Treffer schon sortiert
+- Filter, Rechte und Transaktionen gelten für Vektoren wie für alle Daten
+answer:
+- 3
+explanation: Filter auf Metadaten, Rechte und Transaktionen gelten für die Vektoren genauso wie für alle anderen Daten, und die Volltextsuche ergibt eine Hybrid-Suche in einer Datenbank. pgvector erzeugt keine Embeddings, ist nicht immer schneller als jede Spezial-Datenbank und ersetzt das Reranking nicht.
+source: datenbanken/datenbanken-fuer-ki#rolle-1-vektorspeicher-mit-pgvector
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

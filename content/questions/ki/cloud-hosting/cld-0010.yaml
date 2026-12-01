@@ -1,0 +1,19 @@
+id: cld-0010
+topic: cloud-hosting
+competencies:
+- ki-cld-04
+level: L2
+type: order
+question: Bringe die Stationen vom Code zum laufenden Cloud-Dienst in die richtige Reihenfolge.
+options:
+- Dockerfile und .dockerignore schreiben
+- Image bauen (docker build)
+- Image mit Versions-Tag in die Registry laden
+- Auf der Plattform deployen
+- Dienst über die URL aufrufen
+explanation: Zuerst entsteht der Bauplan, dann das Image, das mit Tag in die Registry kommt; aus der Registry deployt die Plattform, und erst dann ist der Dienst über eine URL erreichbar.
+source: cloud-hosting/image-und-deployment#die-fuenf-stationen
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

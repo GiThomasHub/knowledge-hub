@@ -1,0 +1,20 @@
+id: cld-0015
+topic: cloud-hosting
+competencies:
+- ki-cld-05
+level: L3
+type: single
+question: Nutzer laden PDFs hoch, die ein Modell in einigen Minuten zusammenfasst. Welche Auslöse-Architektur passt?
+options:
+- HTTP-Anfrage, die offen bleibt, bis die Zusammenfassung fertig ist
+- Ein stündlicher Zeitplan, der alle neuen PDFs gesammelt abarbeitet
+- Speicher-Ereignis, Warteschlange und Worker, Ergebnis in der Datenbank
+- Ein Tunnel zum Laptop, auf dem das Modell jede Datei sofort bearbeitet
+answer:
+- 2
+explanation: Ein Speicher-Ereignis legt einen Auftrag in die Warteschlange, ein Worker verarbeitet ihn mit Wiederholung bei Fehlern, die App zeigt das Ergebnis. Eine offene HTTP-Verbindung über Minuten bricht ab, ein Zeitplan verzögert unnötig, und ein Tunnel zum Laptop ist kein Betrieb.
+source: cloud-hosting/trigger-und-events#welcher-ausloeser-wofuer
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

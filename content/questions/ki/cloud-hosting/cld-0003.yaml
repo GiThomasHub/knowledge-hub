@@ -1,0 +1,23 @@
+id: cld-0003
+topic: cloud-hosting
+competencies:
+- ki-cld-01
+level: L1
+type: multi
+question: Welche Aussagen zu GitHub Pages stimmen (Stand 01.12.2026)? (mehrere richtig)
+options:
+- Es liefert statische Dateien wie HTML, CSS und JavaScript aus
+- Es führt Python-Code auf dem Server aus, wenn eine app.py vorhanden ist
+- Eine veröffentlichte Seite darf höchstens 1 GB gross sein
+- Es ist für Passwörter und Zahlungsdaten ausdrücklich vorgesehen
+- Es ist nicht als Gratis-Hosting für kommerzielle SaaS gedacht
+answer:
+- 0
+- 2
+- 4
+explanation: GitHub Pages liefert statische Seiten aus, eine veröffentlichte Seite darf höchstens 1 GB gross sein, und das Angebot ist nicht als Gratis-Hosting für kommerzielle SaaS gedacht. Server-Code wie Python läuft dort nicht, und ein Login mit Passwort-Übermittlung gehört laut GitHub nicht auf Pages.
+source: cloud-hosting/hosting-landkarte#github-pages-was-es-kann-und-was-nicht
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

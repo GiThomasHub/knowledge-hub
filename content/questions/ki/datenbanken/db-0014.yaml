@@ -1,0 +1,21 @@
+id: db-0014
+topic: datenbanken
+competencies:
+- ki-db-05
+level: L3
+type: scenario
+situation: Eine App mit PostgreSQL lädt die Startseite langsam, weil bei jedem Aufruf dieselbe aufwendige Abfrage läuft. Ein Entwickler schlägt Redis vor.
+question: Welche Rolle sollte Redis bzw. Valkey hier übernehmen?
+options:
+- Es ersetzt PostgreSQL ganz, weil es alle Daten im Arbeitsspeicher hält
+- Es dient als Ziel für die nächtlichen Backups der PostgreSQL-Datenbank
+- Es übernimmt die monatlichen Auswertungen, weil es schneller rechnet
+- Es hält häufig gelesene Ergebnisse als Cache neben PostgreSQL bereit
+answer:
+- 3
+explanation: Redis/Valkey hält im Arbeitsspeicher Kopien für schnelle Antworten; die Wahrheit bleibt in PostgreSQL. Fällt der Cache aus, wird die App langsamer, verliert aber keine Daten. Als Ersatz für PostgreSQL, als Backup-Ziel oder für Auswertungen ist Redis nicht gedacht.
+source: datenbanken/welche-datenbank
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

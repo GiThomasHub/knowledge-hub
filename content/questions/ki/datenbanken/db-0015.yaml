@@ -1,0 +1,18 @@
+id: db-0015
+topic: datenbanken
+competencies:
+- ki-db-05
+level: L3
+type: true_false
+question: Wenn das Datenmodell noch unklar ist, ist eine Dokument-Datenbank ohne Schema die sicherere Wahl, weil dann keine Regeln geprüft werden müssen.
+options:
+- Richtig
+- Falsch
+answer:
+- 1
+explanation: Falsch. Ohne Schema in der Datenbank wandern die Regeln in den Code – verstreut und ungeprüft. PostgreSQL mit einer JSONB-Spalte für die wirklich flexiblen Teile verbindet feste Regeln mit Flexibilität.
+source: datenbanken/welche-datenbank
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

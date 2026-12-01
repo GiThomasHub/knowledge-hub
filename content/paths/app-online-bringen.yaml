@@ -1,0 +1,19 @@
+id: app-online-bringen
+title: Eine App online bringen – Datenbank, Hosting, Trigger
+description: Vom lokalen Prototyp zur erreichbaren App mit Datenbank, Login und sicheren Auslösern – inklusive Supabase, Firebase, Cloud Run, Tunnel und Kosten in CHF.
+duration: 2 Wochen, ca. 30 Minuten pro Tag
+steps:
+  - datenbanken/was-eine-datenbank-ist
+  - datenbanken/sql-grundlagen
+  - datenbanken/index-transaktion-migration
+  - datenbanken/zugriff-web-und-code
+  - container/grundbausteine
+  - cloud-hosting/hosting-landkarte
+  - cloud-hosting/tunnel-lokal-online
+  - cloud-hosting/supabase-und-firebase
+  - cloud-hosting/image-und-deployment
+  - cloud-hosting/trigger-und-events
+  - cloud-hosting/aws-und-google-cloud
+  - datenbanken/welche-datenbank
+  - datenbanken/datenbanken-fuer-ki
+  - cloud-hosting/hosting-beraten

@@ -1,0 +1,18 @@
+id: db-0002
+topic: datenbanken
+competencies:
+- ki-db-01
+level: L1
+type: true_false
+question: NoSQL-Datenbanken sind die modernere Nachfolge von SQL-Datenbanken und für neue Projekte grundsätzlich die bessere Wahl.
+options:
+- Richtig
+- Falsch
+answer:
+- 1
+explanation: Falsch. NoSQL ist ein Sammelbegriff für andere Datenmodelle (Dokument, Key-Value, Graph) und meint heute meist «not only SQL». Für typische Geschäftsdaten mit vielen Beziehungen ist eine relationale Datenbank oft einfacher und sicherer.
+source: datenbanken/was-eine-datenbank-ist#sql-und-nosql
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

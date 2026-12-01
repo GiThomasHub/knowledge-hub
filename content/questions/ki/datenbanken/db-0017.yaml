@@ -1,0 +1,21 @@
+id: db-0017
+topic: datenbanken
+competencies:
+- ki-db-06
+level: L3
+type: scenario
+situation: Ein Team bindet die Produktionsdatenbank per MCP-Server an einen Coding-Agenten an, mit dem Verbindungsstring des Superusers. Der Agent liest auch Freitextfelder aus Kundenanfragen.
+question: Welches Risiko ist hier am grössten?
+options:
+- Die Tokenkosten steigen, weil der Agent das ganze Schema in den Kontext lädt
+- Ein manipulierter Datensatz bringt den allmächtigen Agenten zu Löschbefehlen
+- Die Antworten werden langsamer, weil der MCP-Server über das Netz verbindet
+- Der Agent wandelt numerische Spalten beim Lesen versehentlich in Text um
+answer:
+- 1
+explanation: Mit Superuser-Rechten kann der Agent alles, und Inhalte aus der Datenbank können Anweisungen enthalten (Prompt Injection). Richtig wäre eine eigene Rolle mit minimalen Rechten, kein Zugriff auf Produktion und Bestätigung jeder Schreibaktion. Kosten, Antwortzeit und Datentypen sind hier zweitrangig.
+source: datenbanken/datenbanken-fuer-ki#rolle-3-agenten-mit-datenbankzugriff
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

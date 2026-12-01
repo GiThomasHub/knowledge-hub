@@ -1,0 +1,20 @@
+id: cld-0001
+topic: cloud-hosting
+competencies:
+- ki-cld-01
+level: L1
+type: single
+question: Ein Team will eine Projektdokumentation aus Markdown veröffentlichen – ohne Login, ohne Datenbank. Welche Hosting-Art passt am besten?
+options:
+- Ein eigener virtueller Server mit Webserver und automatischen Updates
+- Eine Container-Plattform mit automatisch skalierendem Backend-Image
+- Statisches Hosting, etwa GitHub Pages, mit Veröffentlichung per Git
+- Ein Backend-as-a-Service mit Datenbank und Login für jede Seite
+answer:
+- 2
+explanation: 'Reine Inhalte ohne Server-Logik sind ein Fall für statisches Hosting wie GitHub Pages oder Cloudflare Pages: günstig oder gratis und ohne Betrieb. Ein eigener Server, eine Container-Plattform oder ein Backend-as-a-Service bringen hier nur Aufwand ohne Nutzen.'
+source: cloud-hosting/hosting-landkarte#die-fuenf-hosting-arten
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

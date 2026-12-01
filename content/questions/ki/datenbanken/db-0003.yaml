@@ -1,0 +1,23 @@
+id: db-0003
+topic: datenbanken
+competencies:
+- ki-db-01
+level: L1
+type: multi
+question: Welche Zuordnungen von Datenbankart und typischem Einsatz stimmen? (mehrere richtig)
+options:
+- Graph-Datenbank für Beziehungsnetze, etwa bei der Betrugserkennung
+- Analytische Datenbank für viele kleine Bestellungen eines Webshops
+- Key-Value-Speicher wie Redis als schneller Cache für Sitzungen
+- Dokument-Datenbank als Spezialist für Messreihen von Sensoren
+- Vektor-Datenbank für die semantische Suche in eigenen Dokumenten
+answer:
+- 0
+- 2
+- 4
+explanation: Key-Value-Speicher wie Redis eignen sich für Cache und Sitzungen, Graph-Datenbanken für Beziehungsnetze, Vektor-Datenbanken für semantische Suche. Analytische Datenbanken sind für grosse Auswertungen gebaut, nicht für viele kleine Bestellungen einer App; Dokument-Datenbanken sind nicht auf Zeitreihen von Sensoren spezialisiert.
+source: datenbanken/was-eine-datenbank-ist#die-familien-im-ueberblick
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

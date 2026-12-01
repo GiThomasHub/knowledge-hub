@@ -516,3 +516,73 @@
   level: L4
   can_do: Baut ein Agenten-Inventar (Owner, Werkzeuge, Rechte, Schlüssel, Stopp-Mechanismus) auf und leitet daraus Freigabe, Überwachung und Stilllegung ab.
   min_questions: 2
+- id: ki-db-01
+  topic: datenbanken
+  level: L1
+  can_do: Erklärt, was eine Datenbank leistet, und unterscheidet relationale, Dokument-, Key-Value-, Graph-, analytische und Vektor-Datenbanken mit je einem Beispiel.
+  min_questions: 3
+- id: ki-db-02
+  topic: datenbanken
+  level: L2
+  can_do: Entwirft einfache Tabellen mit Primär- und Fremdschlüsseln und schreibt SQL mit SELECT, WHERE, JOIN und GROUP BY.
+  min_questions: 3
+- id: ki-db-03
+  topic: datenbanken
+  level: L2
+  can_do: Setzt Index, Transaktion, Constraints, Migrationen und getestete Backups gezielt ein.
+  min_questions: 3
+- id: ki-db-04
+  topic: datenbanken
+  level: L2
+  can_do: Arbeitet mit Datenbanken über Weboberfläche, Client-Tool und Code und behandelt Verbindungsdaten als Secret.
+  min_questions: 3
+- id: ki-db-05
+  topic: datenbanken
+  level: L3
+  can_do: Wählt begründet zwischen PostgreSQL, SQLite, MySQL, MongoDB, Redis/Valkey, DuckDB und Cloud-Datenbanken.
+  min_questions: 3
+- id: ki-db-06
+  topic: datenbanken
+  level: L3
+  can_do: Setzt Datenbanken für KI ein (pgvector, Text-to-SQL, Agenten-Zugriff per MCP) und begrenzt deren Rechte.
+  min_questions: 3
+- id: ki-db-07
+  topic: datenbanken
+  level: L4
+  can_do: Berät zur Datenbankstrategie – verwaltet oder selbst betrieben, Datenstandort, Wiederherstellung, Lizenz, Kosten und Ausstieg.
+  min_questions: 2
+- id: ki-cld-01
+  topic: cloud-hosting
+  level: L1
+  can_do: Unterscheidet statisches Hosting, Serverless, Container-Plattform, eigenen Server und Backend-as-a-Service und ordnet ein Projekt zu.
+  min_questions: 3
+- id: ki-cld-02
+  topic: cloud-hosting
+  level: L2
+  can_do: Macht einen lokalen Dienst mit einem Tunnel (ngrok, Cloudflare Tunnel) erreichbar und kennt dessen Grenzen und Risiken.
+  min_questions: 3
+- id: ki-cld-03
+  topic: cloud-hosting
+  level: L2
+  can_do: Richtet Supabase oder Firebase für eine App ein – Auth, Datenbank, Row Level Security bzw. Security Rules und die richtigen Schlüssel.
+  min_questions: 3
+- id: ki-cld-04
+  topic: cloud-hosting
+  level: L2
+  can_do: Baut ein Container-Image für den Betrieb, legt es in eine Registry und deployt es mit Region, Limits und Secrets.
+  min_questions: 3
+- id: ki-cld-05
+  topic: cloud-hosting
+  level: L3
+  can_do: Wählt den passenden Auslöser (HTTP, Zeitplan, Webhook, Warteschlange, Datenbank-Ereignis) und sichert ihn mit Signatur, Idempotenz und Wiederholung ab.
+  min_questions: 3
+- id: ki-cld-06
+  topic: cloud-hosting
+  level: L3
+  can_do: Richtet ein AWS- oder Google-Cloud-Projekt sicher ein (Region, IAM, Budget-Alarm, Secret Manager, keine Langzeitschlüssel).
+  min_questions: 3
+- id: ki-cld-07
+  topic: cloud-hosting
+  level: L4
+  can_do: Empfiehlt eine Hosting-Architektur nach Kosten, Datenstandort, Betrieb und Ausstiegsfähigkeit.
+  min_questions: 2

@@ -510,3 +510,69 @@
   definition: Register der eingesetzten KI-Agenten mit Owner, Zweck, Werkzeugen, Rechten, Schlüsseln und Stopp-Mechanismus. Grundlage für Freigabe, Überwachung und Stilllegung.
   aliases: [Agentenregister, Agent Registry]
   lesson: ki-beratung/agenten-inventar-und-governance
+- term: SQL
+  aliases: [Structured Query Language]
+  definition: Standardisierte Abfragesprache relationaler Datenbanken – mit SELECT lesen, mit INSERT, UPDATE und DELETE ändern, mit JOIN Tabellen verknüpfen.
+  lesson: datenbanken/sql-grundlagen
+- term: NoSQL
+  definition: Sammelbegriff für Datenbanken, die nicht (nur) mit Tabellen und SQL arbeiten, etwa Dokument-, Key-Value- und Graph-Datenbanken. Heute meist als «not only SQL» verstanden.
+  lesson: datenbanken/was-eine-datenbank-ist#sql-und-nosql
+- term: Primärschlüssel
+  aliases: [Primary Key, PK]
+  definition: Spalte, die jede Zeile einer Tabelle eindeutig identifiziert, meist eine fortlaufende Nummer oder UUID.
+  lesson: datenbanken/sql-grundlagen#das-datenmodell-tabellen-und-schluessel
+- term: Fremdschlüssel
+  aliases: [Foreign Key, FK]
+  definition: Spalte, die auf den Primärschlüssel einer anderen Tabelle verweist. Die Datenbank verhindert damit Verweise auf nicht existierende Zeilen.
+  lesson: datenbanken/sql-grundlagen#das-datenmodell-tabellen-und-schluessel
+- term: Datenbank-Index
+  definition: Zusätzliche Struktur, die Suchen in einer Tabelle stark beschleunigt – wie das Stichwortverzeichnis eines Buchs. Macht das Schreiben etwas langsamer.
+  lesson: datenbanken/index-transaktion-migration#index-schneller-finden
+- term: Transaktion
+  aliases: [ACID]
+  definition: Gruppe von Datenbankänderungen, die ganz oder gar nicht ausgeführt wird. ACID steht für Atomicity, Consistency, Isolation und Durability.
+  lesson: datenbanken/index-transaktion-migration#transaktion-ganz-oder-gar-nicht
+- term: Migration
+  aliases: [Datenbank-Migration, Schema-Migration]
+  definition: Versionierte Datei, die das Schema einer Datenbank von einem Zustand in den nächsten bringt. Liegt im Repo und wird in derselben Reihenfolge auf allen Umgebungen angewendet.
+  lesson: datenbanken/index-transaktion-migration#migrationen-schemaaenderungen-als-code
+- term: Connection Pooling
+  aliases: [Pooler, PgBouncer, Supavisor]
+  definition: Ein Vermittler teilt wenige echte Datenbankverbindungen auf viele Anfragen auf. Wichtig für Serverless-Funktionen, die sonst die Verbindungsgrenze sprengen.
+  lesson: datenbanken/zugriff-web-und-code#connection-pooling
+- term: Text-to-SQL
+  definition: Ein Sprachmodell übersetzt eine Frage in natürlicher Sprache in eine SQL-Abfrage. Sicher nur mit eigener Leserolle, Views, Zeit- und Zeilenlimit.
+  lesson: datenbanken/datenbanken-fuer-ki#rolle-2-text-to-sql
+- term: pgvector
+  definition: PostgreSQL-Erweiterung, die Embeddings als Vektoren speichert und nach Ähnlichkeit durchsucht – Vektorsuche in derselben Datenbank wie die übrigen Daten.
+  lesson: datenbanken/datenbanken-fuer-ki#rolle-1-vektorspeicher-mit-pgvector
+- term: Scale-to-Zero
+  definition: Ein Dienst fährt ohne Anfragen auf null laufende Instanzen herunter und kostet dann keine Rechenzeit. Der erste Aufruf danach braucht einen Kaltstart.
+  lesson: cloud-hosting/image-und-deployment#deployment-auf-cloud-run
+- term: Row Level Security
+  aliases: [RLS]
+  definition: Regeln in PostgreSQL, die pro Zeile festlegen, wer sie lesen oder ändern darf. Bei Supabase die zentrale Schutzschicht, wenn der Browser direkt auf die Datenbank zugreift.
+  lesson: cloud-hosting/supabase-und-firebase#supabase-schluessel-und-row-level-security
+- term: Serverless
+  aliases: [Serverless-Funktion, Function as a Service, FaaS]
+  definition: Betriebsform, bei der der Anbieter Server verwaltet und Code nur bei Bedarf ausführt; abgerechnet wird pro Aufruf und Rechenzeit. Beispiele sind AWS Lambda, Cloud Run und Cloudflare Workers.
+  lesson: cloud-hosting/hosting-landkarte#die-fuenf-hosting-arten
+- term: Backend-as-a-Service
+  aliases: [BaaS]
+  definition: Fertiges Backend aus Datenbank, Login, Dateispeicher und Funktionen, das Apps direkt nutzen, etwa Supabase oder Firebase.
+  lesson: cloud-hosting/supabase-und-firebase
+- term: Registry
+  aliases: [Container Registry, Artifact Registry, ECR]
+  definition: Ablage für Container-Images mit Namen und Versions-Tags, aus der Plattformen Images zum Starten abrufen.
+  lesson: cloud-hosting/image-und-deployment#die-fuenf-stationen
+- term: Webhook
+  definition: Ein fremder Dienst ruft bei einem Ereignis eine URL von dir auf, etwa bei einer Zahlung oder einem neuen Pull Request. Sicher nur mit Signaturprüfung und idempotenter Verarbeitung.
+  lesson: cloud-hosting/trigger-und-events#der-robuste-webhook-in-fuenf-schritten
+- term: Warteschlange
+  aliases: [Queue, Message Queue, Pub/Sub, SQS]
+  definition: Puffer für Aufträge, die ein Worker später abarbeitet. Entkoppelt schnelle Annahme von langsamer Verarbeitung und wiederholt fehlgeschlagene Aufträge.
+  lesson: cloud-hosting/trigger-und-events#die-sechs-ausloeser
+- term: Tunnel
+  aliases: [ngrok, Cloudflare Tunnel]
+  definition: Programm, das eine ausgehende Verbindung zu einem Anbieter aufbaut und so einen lokalen Dienst unter einer öffentlichen Adresse erreichbar macht. Für Tests und Demos.
+  lesson: cloud-hosting/tunnel-lokal-online

@@ -1,0 +1,20 @@
+id: cld-0004
+topic: cloud-hosting
+competencies:
+- ki-cld-02
+level: L2
+type: single
+question: Wie macht ein Tunnel wie ngrok oder Cloudflare Tunnel einen Dienst auf localhost erreichbar?
+options:
+- Er öffnet automatisch einen Port im Router und leitet ihn an den PC weiter
+- Er kopiert die laufende App in die Cloud des Anbieters und startet sie dort
+- Er trägt die eigene IP-Adresse als öffentlichen DNS-Namen des Rechners ein
+- Er baut von innen eine Verbindung zum Anbieter auf, der Anfragen weiterleitet
+answer:
+- 3
+explanation: Das Tunnel-Programm baut von innen eine ausgehende Verbindung zum Anbieter auf; der leitet Anfragen an die öffentliche Adresse durch diese Verbindung weiter. Es öffnet keinen Port im Router, kopiert die App nicht in die Cloud und ändert keine DNS-Einträge des Rechners.
+source: cloud-hosting/tunnel-lokal-online#warum-localhost-nicht-reicht
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session
