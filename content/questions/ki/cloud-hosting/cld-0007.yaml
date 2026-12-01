@@ -14,7 +14,7 @@ answer:
 - 0
 explanation: Der Secret Key (sb_secret_…, früher service_role) nutzt die Rolle service_role und umgeht RLS. Der Publishable Key darf im Browser stehen, weil RLS ihn begrenzt. Projekt-URL und Projekt-ID sind keine Zugriffsschlüssel.
 source: cloud-hosting/supabase-und-firebase#supabase-schluessel-und-row-level-security
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

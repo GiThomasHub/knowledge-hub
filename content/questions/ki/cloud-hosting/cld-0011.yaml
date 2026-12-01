@@ -15,7 +15,7 @@ answer:
 - 3
 explanation: Lauscht die App auf 127.0.0.1, ist sie nur innerhalb des Containers erreichbar. Sie muss auf 0.0.0.0 und dem Port aus der Variable PORT lauschen. Eine fehlende Region, ein zu kleines Image oder ein fehlender Tag führen zu anderen Fehlermeldungen.
 source: cloud-hosting/image-und-deployment#ein-dockerfile-fuer-den-betrieb
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

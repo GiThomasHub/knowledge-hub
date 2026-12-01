@@ -15,7 +15,7 @@ answer:
 - 0
 explanation: Höchstens 15 Minuten Datenverlust ist ein RPO; dafür braucht es Point-in-Time-Recovery statt nur nächtlicher Dumps. Zwei Stunden Wiederherstellungszeit ist das RTO und verlangt einen geübten Ablauf. Die Begriffe sind in den anderen Optionen vertauscht oder mit unpassenden Massnahmen verbunden.
 source: datenbanken/datenbank-strategie#wiederherstellung-rpo-und-rto
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

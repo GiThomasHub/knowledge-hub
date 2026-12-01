@@ -14,7 +14,7 @@ answer:
 - 3
 explanation: Filter auf Metadaten, Rechte und Transaktionen gelten für die Vektoren genauso wie für alle anderen Daten, und die Volltextsuche ergibt eine Hybrid-Suche in einer Datenbank. pgvector erzeugt keine Embeddings, ist nicht immer schneller als jede Spezial-Datenbank und ersetzt das Reranking nicht.
 source: datenbanken/datenbanken-fuer-ki#rolle-1-vektorspeicher-mit-pgvector
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

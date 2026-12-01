@@ -13,7 +13,7 @@ options:
 - Dienst über die URL aufrufen
 explanation: Zuerst entsteht der Bauplan, dann das Image, das mit Tag in die Registry kommt; aus der Registry deployt die Plattform, und erst dann ist der Dienst über eine URL erreichbar.
 source: cloud-hosting/image-und-deployment#die-fuenf-stationen
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

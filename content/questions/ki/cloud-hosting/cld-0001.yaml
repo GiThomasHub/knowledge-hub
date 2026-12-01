@@ -14,7 +14,7 @@ answer:
 - 2
 explanation: 'Reine Inhalte ohne Server-Logik sind ein Fall für statisches Hosting wie GitHub Pages oder Cloudflare Pages: günstig oder gratis und ohne Betrieb. Ein eigener Server, eine Container-Plattform oder ein Backend-as-a-Service bringen hier nur Aufwand ohne Nutzen.'
 source: cloud-hosting/hosting-landkarte#die-fuenf-hosting-arten
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

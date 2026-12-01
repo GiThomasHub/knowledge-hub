@@ -13,6 +13,7 @@ sources:
   - https://cloud.google.com/free (Gratisguthaben für Neukunden)
   - https://cloud.google.com/run/pricing (Region Zürich europe-west6, Gratiskontingent)
   - https://cloud.google.com/billing/docs/how-to/budgets (Budget-Alarme begrenzen Ausgaben nicht automatisch)
+  - https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps (Spend-Cap-Budgets pausieren ausgewählte Dienste, geprüft 01.12.2026)
   - https://cloud.google.com/iam/docs/using-iam-securely
   - Lektion ai-security/llmjacking
 prompts: [mehr, beispiele, pruef-mich, kundengespraech]
@@ -58,7 +59,7 @@ Das **Konto bzw. Projekt** ist eine gemietete **Liegenschaft** mit eigener Strom
 - **Google Cloud:** Neukunden erhalten ein Startguthaben (laut Google **USD 300**); dauerhafte Kontingente gibt es z. B. bei Cloud Run (**2 Millionen Anfragen pro Monat**).
 
 :::falle Der Budget-Alarm ist keine Bremse
-Ein Budget in Google Cloud oder AWS **meldet** das Überschreiten einer Schwelle per E-Mail – es **stoppt** die Ausgaben standardmässig nicht. Ein geleakter Schlüssel oder eine Endlosschleife kann über Nacht Tausende Franken kosten. Echte Bremsen sind: **Kontingente und Limits** pro Dienst (z. B. `--max-instances`), **Ausgabenlimits** bei KI-APIs, enge **IAM-Rechte** und automatische Abschaltung, wo der Anbieter sie anbietet und sie bewusst eingerichtet wurde.
+Ein Budget in Google Cloud oder AWS **meldet** das Überschreiten einer Schwelle per E-Mail – es **stoppt** die Ausgaben standardmässig nicht. Ein geleakter Schlüssel oder eine Endlosschleife kann über Nacht Tausende Franken kosten. Echte Bremsen sind: **Kontingente und Limits** pro Dienst (z. B. `--max-instances`), **Ausgabenlimits** bei KI-APIs, enge **IAM-Rechte** und automatische Abschaltung, wo der Anbieter sie anbietet und sie bewusst eingerichtet wurde. Google Cloud bietet dafür **Spend-Cap-Budgets** an: Sie pausieren neue Nutzung, sobald der Betrag erreicht ist – Stand 01.12.2026 aber nur für **Gemini API, Vertex AI (Agent Platform), Cloud Run und Cloud Run functions**, je Projekt und Dienst, nur monatlich und mit Verzögerung: Die Kosten erscheinen oft erst nach bis zu einem Tag, für Überschreitungen bleibst du verantwortlich. Ein bestehendes Alarm-Budget lässt sich nicht umwandeln, es muss neu angelegt werden. Alles andere (etwa Datenbanken oder Speicher) ist damit nicht gedeckt.
 :::
 
 ## Sicherer Start in zehn Schritten

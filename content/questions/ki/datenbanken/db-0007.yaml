@@ -12,9 +12,9 @@ options:
 - Die Tabelle lässt sich danach nur noch über diesen Index abfragen
 answer:
 - 2
-explanation: Ein Index muss bei jedem INSERT, UPDATE und DELETE nachgeführt werden; das Schreiben wird etwas langsamer und braucht Speicher. Lesen wird schneller, nicht langsamer. Ein Index sperrt keine Abfragen dauerhaft und ersetzt keine Constraints.
+explanation: Ein Index muss bei jedem INSERT, UPDATE und DELETE nachgeführt werden; das Schreiben wird etwas langsamer und braucht Speicher. Lesen wird schneller, nicht langsamer. Die Regeln der Tabelle gelten weiter, und die Tabelle lässt sich auch ohne den Index abfragen.
 source: datenbanken/index-transaktion-migration#index-schneller-finden
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session
