@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Du willst zwei Claude-Code-Sessions parallel an zwei Features desselben Repos arbeiten lassen. Was ist das passende Werkzeug?
 options:
-- Zwei Terminals im selben Projektordner
-- git worktree mit eigenem Branch pro Session
-- git stash zwischen den beiden Sessions
 - Das Repo ein zweites Mal forken
+- Zwei Terminals im selben Projektordner, beide auf demselben Branch
+- git stash zwischen den beiden Sessions
+- git worktree mit eigenem Branch pro Session
 answer:
-- 1
+- 3
 explanation: Ein Worktree ist ein zweiter Ordner desselben Repos auf einem anderen Branch – ohne zweites Klonen und ohne gegenseitiges Überschreiben. Im selben Ordner überschreiben sich die Sessions, stash ist zum Beiseitelegen, nicht für paralleles Arbeiten, und ein Fork ist für fremde Repos gedacht.
 source: git-github/branch-pr-review#parallele-claude-sessions-worktrees
 status: reviewed

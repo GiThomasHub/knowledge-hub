@@ -7,10 +7,10 @@ type: scenario
 situation: In der Prompt-Bibliothek eines Kunden findest du viele Produktions-Prompts mit `temperature=0` «für Determinismus» und vorausgefüllten Assistenten-Antworten, die JSON erzwingen sollen. Das Team plant den Wechsel auf die neue API-Version und ein neues Modell.
 question: Was empfiehlst du?
 options:
-- Nichts ändern – bewährte Prompts nicht anfassen
+- Alle Prompts von Grund auf neu schreiben, ohne die Ergebnisse vorher zu testen
 - Sampling-Parameter und Prefill entfernen, Schema nutzen, gepaart testen
 - Nur die Temperatur von 0 auf 0.1 erhöhen
-- Alle Prompts von Grund auf neu schreiben, ohne zu testen
+- Nichts ändern – bewährte Prompts nicht anfassen
 answer:
 - 1
 explanation: In API-Version 2026-10-21 führen temperature, top_p und top_k zu einem Fehler, und Prefill wird von den neuesten Modellen abgelehnt. Verlässlichkeit kommt aus Schemas und Tests; der Wechsel wird mit dem Testset abgesichert. Nichts ändern führt zu Fehlern, eine andere Temperatur ebenso, und Neuschreiben ohne Test ist riskant.

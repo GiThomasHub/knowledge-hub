@@ -6,12 +6,12 @@ level: L3
 type: single
 question: Welche Einstellung gehört in die User-Settings statt in `.vscode/settings.json` des Team-Repos?
 options:
-- Der Formatierer für Python-Dateien
-- Das Zeilenende LF
 - Farbschema und Schriftgrösse
 - Der Projekt-Interpreter mit ${workspaceFolder}
+- Der Formatierer für Python-Dateien
+- Das Zeilenende LF
 answer:
-- 2
+- 0
 explanation: Farbschema und Schriftgrösse sind persönlich und beeinflussen das Ergebnis nicht. Formatierer, Zeilenende und Interpreter-Pfad betreffen das Projekt und sollen für alle gleich sein – sie gehören in die Workspace-Settings.
 source: dev-environment/team-standards#user-oder-workspace-einstellung
 status: reviewed

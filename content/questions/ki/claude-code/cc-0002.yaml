@@ -8,8 +8,8 @@ question: Warum ist ein Befehl wie `pytest`, den Claude selbst ausführen kann, 
 options:
 - Weil Claude Code ohne Testbefehl gar keinen Code schreiben darf
 - Weil ein klares bestanden/gescheitert die Prüfschleife schliesst
-- Weil Tests den Kontext verkleinern und Tokens sparen
 - Weil Claude Code ohne Tests im Plan-Modus stecken bleibt
+- Weil Tests den Kontext verkleinern und Tokens sparen
 answer:
 - 1
 explanation: Ohne prüfbares Signal ist «sieht fertig aus» das einzige Kriterium, und du wirst zur Prüfschleife. Mit einem Test arbeitet Claude, prüft, liest das Ergebnis und bessert nach. Code schreiben darf Claude auch ohne Tests, Tests verkleinern den Kontext nicht, und mit dem Plan-Modus haben sie nichts zu tun.

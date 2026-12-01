@@ -6,9 +6,9 @@ level: L3
 type: single
 question: Im Dockerfile steht `COPY .env .` und direkt danach `RUN rm .env`. Ist das Secret damit aus dem Image verschwunden?
 options:
-- Ja, im fertigen Image ist die Datei gelöscht.
-- Nein, sie bleibt in der COPY-Schicht erhalten.
 - Ja, sofern das Image mit --no-cache gebaut wird.
+- Nein, sie bleibt in der COPY-Schicht erhalten.
+- Ja, im fertigen Image ist die Datei gelöscht.
 - Nein, aber nur nach einem Push in eine öffentliche Registry.
 answer:
 - 1

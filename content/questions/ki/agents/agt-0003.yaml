@@ -7,9 +7,9 @@ type: scenario
 situation: Eingehende Support-Mails sollen in drei Kategorien eingeordnet und je mit einer passenden Vorlage beantwortet werden. Die Kategorien und Vorlagen sind bekannt.
 question: Welche Stufe passt am besten?
 options:
-- Ein frei entscheidender Agent mit Zugriff auf alle Systeme
+- Ein Multi-Agent-System mit je einem spezialisierten Agenten pro Kategorie
 - 'Ein Workflow: Routing auf die Kategorie, dann feste Schritte mit Vorlage'
-- Ein Multi-Agent-System mit je einem Agenten pro Kategorie
+- Ein frei entscheidender Agent mit Zugriff auf alle Systeme und eigener Wahl der Schritte
 - Gar keine KI, nur Regeln
 answer:
 - 1

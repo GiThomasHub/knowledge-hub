@@ -6,12 +6,12 @@ level: L3
 type: single
 question: Ein Finanzbericht-Agent soll garantiert keine falsch berechnete Marge nennen. Was ist die richtige Lösung?
 options:
-- Im Prompt präzise anweisen, jede Rechnung zweimal sorgfältig durchzuführen
-- Temperatur auf 0 setzen, damit das Modell deterministisch rechnet
 - Marge im Code berechnen und jede genannte Zahl dagegen prüfen
 - Ein grösseres Modell verwenden, das bei Arithmetik zuverlässiger ist
+- Temperatur auf 0 setzen, damit das Modell deterministisch rechnet
+- Im Prompt präzise anweisen, jede Rechnung zweimal sorgfältig durchzuführen
 answer:
-- 2
+- 0
 explanation: Code rechnet, das Modell interpretiert – und eine Prüfung im Code fängt jede abweichende Zahl ab. Präzise Prompts und grössere Modelle verringern Fehler nur, garantieren nichts. Temperatur 0 macht Ausgaben gleichförmig, nicht richtig.
 source: agents/rechnen-vs-interpretieren#das-prinzip-in-vier-schichten
 status: reviewed

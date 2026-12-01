@@ -9,7 +9,7 @@ question: Was ist die wahrscheinlichste Ursache und was hilft?
 options:
 - Das Modell ist beschädigt und muss neu heruntergeladen werden
 - Der Kontext-Standard ist hier rund 4 000 Tokens – der Rest wird still abgeschnitten
-- Die OpenAI-kompatible Schnittstelle unterstützt keine langen Texte
+- Die OpenAI-kompatible Schnittstelle unterstützt grundsätzlich keine langen Texte und kürzt sie.
 - Die Temperatur ist zu hoch, das Modell springt ans Ende
 answer:
 - 1

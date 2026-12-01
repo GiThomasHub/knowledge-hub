@@ -6,13 +6,13 @@ level: L1
 type: multi
 question: 'Ordne richtig zu: Welche Auslöser sind reaktiv? (mehrere richtig)'
 options:
-- Ein neuer Pull Request wird geöffnet
-- Jeden Montag um 06:17
-- Ein Kommentar mit @claude in einem Issue
 - Jemand klickt «Run workflow»
 - Eine neue Datei landet in einem Cloud-Bucket
+- Ein Kommentar mit @claude in einem Issue
+- Jeden Montag um 06:17
+- Ein neuer Pull Request wird geöffnet
 answer:
-- 0
+- 1
 - 2
 - 4
 explanation: 'Reaktiv heisst: ein Ereignis löst aus – PR, Kommentar, neue Datei. «Montags um 06:17» ist periodisch, «Run workflow» ist ein aktiver, bewusster Auslöser.'

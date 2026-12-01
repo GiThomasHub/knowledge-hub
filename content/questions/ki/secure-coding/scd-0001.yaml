@@ -7,9 +7,9 @@ type: scenario
 situation: Eine angemeldete Kundin ruft /rechnungen/1043 auf und sieht ihre Rechnung. Sie ändert die Zahl in der URL auf 1044 und sieht die Rechnung einer anderen Firma.
 question: Welche Schwachstelle liegt vor?
 options:
-- SQL-Injection über den URL-Parameter
-- Kaputte Zugriffskontrolle (IDOR/BOLA)
 - Cross-Site Scripting in der Rechnungsansicht
+- Kaputte Zugriffskontrolle (IDOR/BOLA)
+- SQL-Injection über den URL-Parameter
 - Ein geleaktes Secret im Frontend
 answer:
 - 1

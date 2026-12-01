@@ -6,12 +6,12 @@ level: L3
 type: single
 question: Ein eigener Review-Subagent soll garantiert keine Dateien ändern. Welche Konfiguration erreicht das?
 options:
-- 'Im Prompt: «Ändere niemals Dateien.»'
-- 'Im Frontmatter `tools: Read, Grep, Glob`'
-- 'permissionMode: auto'
 - 'model: haiku'
+- 'Im Prompt: «Ändere niemals Dateien.»'
+- 'permissionMode: auto'
+- 'Im Frontmatter `tools: Read, Grep, Glob`'
 answer:
-- 1
+- 3
 explanation: Die tools-Liste nimmt dem Subagenten Write und Edit technisch weg. Eine Prompt-Anweisung ist nur Anleitung, der Auto-Modus erlaubt eher mehr als weniger, und das Modell bestimmt nicht die Rechte.
 source: claude-code/kontext-und-subagents#eigene-subagenten
 status: reviewed

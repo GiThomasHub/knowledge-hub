@@ -8,11 +8,11 @@ situation: Ein Sentiment-Analyst sollte per Werkzeug Reddit-Beiträge abrufen. D
 question: Was ist die beste Korrektur?
 options:
 - Im Prompt ausdrücklich verbieten, Beiträge oder Zitate zu erfinden
+- Die Temperatur senken, damit das Modell weniger fantasiert
 - Die Daten vorher per Skript holen und direkt in den Prompt geben
 - Ein zweites Modell jedes Zitat auf Echtheit bewerten lassen
-- Die Temperatur senken, damit das Modell weniger fantasiert
 answer:
-- 1
+- 2
 explanation: Werden die Daten deterministisch vorher geholt und mitgegeben, gibt es kein Werkzeug, das ins Leere greift, und keinen Raum für Erfindung. Ein Verbot im Prompt ist eine Bitte, ein zweites Modell kann erfundene Zitate nicht zuverlässig von echten unterscheiden, und die Temperatur ändert nichts an fehlenden Daten.
 source: agents/rechnen-vs-interpretieren#das-prinzip-in-vier-schichten
 status: reviewed

@@ -8,11 +8,11 @@ situation: Ein Energieversorger möchte für jeden seiner 200 000 Kunden monatli
 question: Wie beurteilst du den Vorschlag?
 options:
 - Gut – Sprachmodelle sind für jede Vorhersage die modernste Lösung
-- Ungeeignet – für solche Tabellendaten ist klassisches ML besser
 - Gut, sofern dafür ein lokales Sprachmodell genutzt wird
 - Ungeeignet – Kündigungen sind grundsätzlich nicht vorhersagbar
+- Ungeeignet – für solche Tabellendaten ist klassisches ML besser
 answer:
-- 1
+- 3
 explanation: 'Tabellendaten, viele gelabelte Fälle und hohes Volumen sprechen klar für klassisches ML (z. B. Gradient Boosting) gegen eine Basislinie: meist genauer, günstiger, stabiler und besser erklärbar. Ein Sprachmodell pro Kunde wäre teurer, schwankender und schwer zu validieren; sinnvoll ist es höchstens, um Freitext wie Beschwerden in Merkmale zu übersetzen. Lokal oder Cloud ändert daran nichts, und Kündigungsrisiken sind mit solchen Daten gut modellierbar.'
 source: machine-learning/regel-ml-oder-genai#das-entscheidungsraster
 status: reviewed

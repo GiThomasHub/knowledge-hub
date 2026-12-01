@@ -8,11 +8,11 @@ situation: Eine Kollegin hat ein unbekanntes Open-Source-Repo gefunden und möch
 question: Welches Profil passt?
 options:
 - lesen – mit `--restricted`
-- mittel – Regeln, Sandbox und Hooks auf dem Arbeitsrechner
-- streng – Managed Settings
 - isoliert – im Devcontainer mit Firewall oder in einer VM
+- streng – Managed Settings
+- mittel – Regeln, Sandbox und Hooks auf dem Arbeitsrechner
 answer:
-- 3
+- 1
 explanation: 'Fremder Code und unbekannte Pakete ausführen ist der Kernfall für «isoliert». Ein sinnvoller Ablauf: zuerst im Profil «lesen» verstehen, dann zum Ausführen in den Container wechseln.'
 source: ai-security/sandbox-vs-permissions#die-vier-profile
 status: reviewed

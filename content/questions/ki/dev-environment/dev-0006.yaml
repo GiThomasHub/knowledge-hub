@@ -6,12 +6,12 @@ level: L1
 type: single
 question: Du öffnest ein unbekanntes Repo aus dem Internet. VS Code fragt, ob du den Autoren vertraust. Was ist das sinnvollste Vorgehen?
 options:
-- Sofort vertrauen, sonst funktionieren die Erweiterungen nicht richtig.
 - Eingeschränkt bleiben, zuerst Konfiguration lesen, fremden Code isoliert ausführen.
+- Sofort vertrauen, sonst funktionieren die Erweiterungen und die Fehleranalyse nicht richtig.
 - Das Repo nach /mnt/c verschieben, weil Windows es dort besser überwacht.
 - Die Vertrauensfrage in den Einstellungen abschalten, damit sie nicht stört.
 answer:
-- 1
+- 0
 explanation: Ein präparierter Ordner kann über Tasks oder Erweiterungs-Einstellungen Befehle ausführen, sobald du vertraust. Erst lesen, dann entscheiden – und fremden Code isoliert ausführen. /mnt/c bietet keinerlei Schutz, und die Frage abzuschalten entfernt die Schutzschicht.
 source: dev-environment/vs-code-mit-wsl#fremden-ordnern-nicht-blind-vertrauen
 status: reviewed

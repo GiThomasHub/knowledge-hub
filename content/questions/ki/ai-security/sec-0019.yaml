@@ -6,14 +6,14 @@ level: L3
 type: multi
 question: Welche Aussagen über Hooks treffen zu? (Mehrere richtig)
 options:
-- Hooks laufen ausserhalb der Sandbox mit vollen Rechten.
-- Hook-Code aus einem fremden Repo ist fremder Code mit deinen Rechten.
-- Ein Hook ist eine unüberwindbare Wand, weil er jeden Befehlstext prüft.
-- Hooks greifen auch bei Tool-Aufrufen von Subagents.
 - Ein Deny aus einem PreToolUse-Hook gilt auch im Bypass-Modus.
+- Ein Hook ist eine unüberwindbare Wand, weil er jeden Befehlstext prüft.
+- Hook-Code aus einem fremden Repo ist fremder Code mit deinen Rechten.
+- Hooks greifen auch bei Tool-Aufrufen von Subagents.
+- Hooks laufen ausserhalb der Sandbox mit vollen Rechten.
 answer:
 - 0
-- 1
+- 2
 - 3
 - 4
 explanation: Hooks prüfen Text – `eval`, Variablen oder Base64 umgehen Muster. Sie sind Leitplanken, keine Wände. Harte Grenzen gehören in Regeln, Sandbox und Container.

@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Welche Aussage zu Claude Cloud Scheduled Tasks stimmt (Stand 27.11.2026)?
 options:
-- Sie laufen nur, solange dein Laptop eingeschaltet und online ist.
-- Sie laufen in Anthropics Cloud, auch bei ausgeschaltetem Rechner, höchstens stündlich.
-- Sie lassen sich in beliebig kurzen Abständen planen, auch jede Minute.
+- Sie laufen nur, solange dein Laptop eingeschaltet, online und die Anwendung geöffnet ist.
 - Sie sind ausschliesslich im Enterprise-Plan verfügbar.
+- Sie lassen sich in beliebig kurzen Abständen planen, auch jede Minute, ohne Mindestintervall.
+- Sie laufen in Anthropics Cloud, auch bei ausgeschaltetem Rechner, höchstens stündlich.
 answer:
-- 1
+- 3
 explanation: Cloud Scheduled Tasks (früher Routines) laufen in der Cloud, auch wenn dein Rechner aus ist; das übliche Mindestintervall ist eine Stunde. Verfügbar sind sie in Pro, Max, Team und Enterprise. An den eingeschalteten Rechner gebunden sind dagegen die Desktop-Aufgaben.
 source: automation/geplante-laeufe#weg-2-claude-cloud-scheduled-tasks
 status: reviewed

@@ -6,15 +6,15 @@ level: L2
 type: multi
 question: Was gehört in einen aussagekräftigen Bericht über ein Klassifikationsmodell bei seltenen Ereignissen? (mehrere richtig)
 options:
-- Precision und Recall pro Klasse
-- Vergleich mit einer einfachen Basislinie
+- Übersetzung der Fehlerarten in Kosten
 - Auswertung nach Untergruppen
 - Nur die Gesamt-Accuracy, weil sie am leichtesten zu verstehen ist
-- Übersetzung der Fehlerarten in Kosten
+- Precision und Recall pro Klasse
+- Vergleich mit einer einfachen Basislinie
 answer:
 - 0
 - 1
-- 2
+- 3
 - 4
 explanation: Precision und Recall pro Klasse, eine Basislinie, Untergruppen und Fehlerkosten machen die Zahlen interpretierbar. Die Gesamt-Accuracy allein täuscht gerade bei seltenen Ereignissen.
 source: machine-learning/metriken-lesen#metriken-fuer-zahlen-regression

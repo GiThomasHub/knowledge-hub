@@ -6,7 +6,7 @@ level: L3
 type: single
 question: Was bewirkt Tool Search in Claude Code?
 options:
-- Es sucht im Internet nach neuen, passenden MCP-Servern.
+- Es sucht im Internet nach neuen, passenden MCP-Servern und installiert sie.
 - Tool-Definitionen werden erst bei Bedarf über eine Suche geladen.
 - Es kürzt die Antworten von Tools auf das Wesentliche.
 - Es fasst mehrere ähnliche Tools zu einem zusammen.

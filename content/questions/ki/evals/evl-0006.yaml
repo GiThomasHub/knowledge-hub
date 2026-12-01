@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Ein Agent soll einen Termin im Kalender anlegen. Wie prüft ein guter Grader das?
 options:
-- Er prüft, ob die erwarteten Werkzeuge in der erwarteten Reihenfolge aufgerufen wurden.
-- Er prüft im Kalender, ob der Termin mit den richtigen Daten existiert.
-- Er prüft, ob der Agent am Schluss «erledigt» geschrieben hat.
 - Er lässt den Agenten selbst bewerten, ob es geklappt hat.
+- Er prüft, ob die erwarteten Werkzeuge in der erwarteten Reihenfolge aufgerufen wurden.
+- Er prüft, ob der Agent am Schluss «erledigt» geschrieben hat.
+- Er prüft im Kalender, ob der Termin mit den richtigen Daten existiert.
 answer:
-- 1
+- 3
 explanation: Bewertet wird das Ergebnis, nicht der Weg – und nicht die Behauptung. Es gibt oft mehrere richtige Wege, und «erledigt» oder eine Selbstbewertung belegen nichts.
 source: evals/testset-und-grader#code-grader-zuerst
 status: reviewed

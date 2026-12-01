@@ -7,11 +7,11 @@ type: single
 question: Was entspricht im Bild «Arbeitsspeicher und Festplatte» dem Kontextfenster?
 options:
 - Die Festplatte – dauerhaft gespeichert und praktisch unbegrenzt
-- Der Arbeitsspeicher – schnell, begrenzt und flüchtig
 - Das Betriebssystem, das alle Programme steuert
 - Der Prozessor, der das Modell beim Training berechnet
+- Der Arbeitsspeicher – schnell, begrenzt und flüchtig
 answer:
-- 1
+- 3
 explanation: Das Kontextfenster enthält nur, was diese Anfrage mitbringt, und ist nach der Sitzung weg. Memory ist die Festplatte, die zwischen Sitzungen bleibt. Training hat mit beidem nichts zu tun.
 source: ai-memory/kurz-und-langzeit#kurzzeit-und-langzeit
 status: reviewed

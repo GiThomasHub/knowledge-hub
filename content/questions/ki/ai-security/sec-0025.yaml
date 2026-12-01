@@ -6,15 +6,15 @@ level: L3
 type: multi
 question: Das «tödliche Dreieck» beschreibt, wann Prompt Injection gefährlich wird. Welche drei Elemente gehören dazu?
 options:
-- Zugriff auf private Daten
-- Kontakt mit fremden Inhalten
 - Ein Weg nach draussen (Netzwerk, E-Mail, PR-Kommentar)
 - Ein grosses Kontextfenster
+- Kontakt mit fremden Inhalten
+- Zugriff auf private Daten
 - Ein teures Modell
 answer:
 - 0
-- 1
 - 2
+- 3
 explanation: 'Fehlt eines der drei Elemente, läuft eine Injection ins Leere. Die wirksamste Abwehr ist strukturell: Ausgänge schliessen oder private Daten unerreichbar machen.'
 source: ai-security/ueberblick#prompt-injection-der-angriff-ueber-text
 status: reviewed

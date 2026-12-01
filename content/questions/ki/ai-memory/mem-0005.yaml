@@ -6,12 +6,12 @@ level: L1
 type: single
 question: Was leistet ein Embedding?
 options:
-- Es verschlüsselt Text, damit er anonym gespeichert werden kann.
 - Es übersetzt Text in Zahlen, bei denen Ähnliches nahe beieinanderliegt.
-- Es fasst ein Dokument in wenigen Sätzen zusammen.
+- Es verschlüsselt Text, damit er anonym und sicher in der Datenbank gespeichert werden kann.
 - Es trainiert das Sprachmodell nach auf die neuen Dokumente.
+- Es fasst ein Dokument in wenigen Sätzen zusammen, damit die Suche schneller wird.
 answer:
-- 1
+- 0
 explanation: Embeddings sind eine Landkarte der Bedeutungen. Sie sind keine Verschlüsselung und nicht anonym, sie fassen nicht zusammen und trainieren kein Modell.
 source: ai-memory/rag-und-embeddings#embeddings-eine-landkarte-der-bedeutungen
 status: reviewed

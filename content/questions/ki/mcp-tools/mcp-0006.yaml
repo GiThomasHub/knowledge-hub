@@ -7,11 +7,11 @@ type: single
 question: Ein Server `docs` ist im Scope user und im Scope project unterschiedlich definiert. Welche Definition verwendet Claude Code?
 options:
 - Die aus dem Scope user, weil sie persönlicher ist
-- Die aus dem Scope project, als ganzer Eintrag
 - Eine Mischung der Felder aus beiden Scopes
 - Keine – Claude Code meldet einen Konflikt
+- Die aus dem Scope project, als ganzer Eintrag
 answer:
-- 1
+- 3
 explanation: Der Vorrang lautet local, project, user, Plugin, claude.ai-Connector. Die gewinnende Quelle liefert den ganzen Eintrag; Felder werden nicht zwischen Scopes gemischt.
 source: mcp-tools/mcp-einbinden#die-drei-scopes
 status: reviewed

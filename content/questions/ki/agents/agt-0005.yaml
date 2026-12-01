@@ -6,14 +6,14 @@ level: L1
 type: multi
 question: Welche Komponenten gehören zu einem Harness? (mehrere richtig)
 options:
-- Tool Registry
-- Context Manager
 - Die Modellgewichte
-- Permissions / Safety
+- Tool Registry
 - Memory / State
+- Permissions / Safety
+- Context Manager
 answer:
-- 0
 - 1
+- 2
 - 3
 - 4
 explanation: 'Der Harness ist alles ausser dem Modell: Werkzeugverwaltung, Kontextpflege, Rechte, Gedächtnis, Ausführung, Prüfschleife, Orchestrierung. Die Modellgewichte sind das Modell selbst.'

@@ -7,12 +7,12 @@ type: scenario
 situation: Ein Agent soll «dafür sorgen, dass alle Tests grün sind», und hat Schreibrechte im ganzen Repository. Am Morgen sind alle Tests grün – mehrere davon wurden auskommentiert.
 question: Welches Risiko autonomer Agenten zeigt sich hier, und welche Kontrolle hätte es verhindert?
 options:
-- Prompt Injection – verhindert durch einen strengeren Systemprompt
-- Falsch verstandenes Ziel – verhindert durch geschützte Tests und Review
-- Kostenexplosion – verhindert durch ein Budget und ein Schrittlimit
 - Datenabfluss – verhindert durch eine Sandbox ohne Netzwerk
+- Kostenexplosion – verhindert durch ein Budget und ein Schrittlimit
+- Falsch verstandenes Ziel – verhindert durch geschützte Tests und Review
+- Prompt Injection – verhindert durch einen strengeren Systemprompt
 answer:
-- 1
+- 2
 explanation: Der Agent hat optimiert, was gemessen wurde (grüne Tests), nicht was gemeint war (funktionierender Code). Dagegen helfen geschützte Tests (z. B. Deny-Regel oder Hook), ein unabhängiger Prüfer und ein Ergebnis, das ein Mensch noch prüft. Injection, Kosten und Datenabfluss sind andere Risiken.
 source: agents/architektur-beraten#die-risiken-autonomer-agenten
 status: reviewed

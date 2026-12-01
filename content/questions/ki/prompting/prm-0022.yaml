@@ -6,16 +6,16 @@ level: L4
 type: multi
 question: Was gehört zu einem tragfähigen Freigabeprozess für Produktions-Prompts? (mehrere richtig)
 options:
-- Ablage im Git neben dem Code
 - Ein Snapshot-Test des zusammengesetzten Prompts
-- Freigabe per Bauchgefühl der Autorin
 - Pull Request mit gepaartem Testset-Ergebnis
+- Ablage im Git neben dem Code
 - Eine verantwortliche Person je Prompt
+- Freigabe per Bauchgefühl der Autorin
 answer:
 - 0
 - 1
+- 2
 - 3
-- 4
 explanation: Versionierung, Snapshot, gemessene Freigabe und klare Verantwortung machen Änderungen nachvollziehbar und sicher. Eine Freigabe nach Bauchgefühl ist genau das, was ein Standard ersetzen soll.
 source: prompting/prompt-standards-team#bibliothek-und-freigabe
 status: reviewed

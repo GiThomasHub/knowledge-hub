@@ -6,12 +6,12 @@ level: L1
 type: single
 question: Ein Unternehmen will einen Prüfprozess, der jede Nacht mehrere Stunden selbständig mit Werkzeugen arbeitet, ohne dass ein Rechner im Büro laufen muss. Welches Produkt passt am besten?
 options:
+- Ein privates Pro-Konto
 - Claude-App mit einem Projekt
 - Managed Agents
 - Claude in Chrome
-- Ein privates Pro-Konto
 answer:
-- 1
+- 2
 explanation: Managed Agents ist ein fertiger Agenten-Rahmen in verwalteter Infrastruktur, gedacht für lange, asynchrone Aufgaben und zeitgesteuerte Läufe. Die Claude-App und Claude in Chrome werden von Menschen interaktiv genutzt, und ein Privatkonto ist für Firmenprozesse ungeeignet.
 source: ki-beratung/produktlandschaft#managed-agents-in-einem-satz
 status: reviewed

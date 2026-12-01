@@ -6,11 +6,11 @@ level: L3
 type: multi
 question: Was muss in die Speicherrechnung für ein lokales Modell einfliessen? (mehrere richtig)
 options:
+- 'Bei Apple Silicon: nicht der ganze Speicher ist für die GPU nutzbar'
 - Die Gewichte nach Parameterzahl und Quantisierung
 - Der KV-Cache, der mit der Kontextlänge wächst
-- Eine Reserve von etwa 10–20 %
 - Bei MoE-Modellen nur die aktiven Parameter
-- 'Bei Apple Silicon: nicht der ganze Speicher ist für die GPU nutzbar'
+- Eine Reserve von etwa 10–20 %
 answer:
 - 0
 - 1

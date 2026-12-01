@@ -6,15 +6,15 @@ level: L3
 type: multi
 question: Was gehört pro Modellaufruf in einen Trace? (mehrere richtig)
 options:
-- Modell, Prompt-Version und Aufwand
 - Tokens inklusive Cache lesen und Cache schreiben
-- Latenz und stop_reason
 - Immer der vollständige Prompt mit allen Kundendaten
+- Modell, Prompt-Version und Aufwand
 - Validierungsergebnis und Werkzeugaufrufe
+- Latenz und stop_reason
 answer:
 - 0
-- 1
 - 2
+- 3
 - 4
 explanation: Technische Metadaten machen Läufe nachvollziehbar. Inhalte werden nur bewusst und datenschutzkonform gespeichert – nicht standardmässig mit allen Kundendaten.
 source: evals/tracing-im-betrieb#was-pro-aufruf-festhalten

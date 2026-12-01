@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Woran erkennst du, dass ein in Ollama angezeigtes Modell nicht auf deinem Rechner, sondern auf den Servern von Ollama rechnet?
 options:
-- Am Wort «cloud» im Modellnamen bzw. Tag
 - Daran, dass es schneller antwortet
 - Ollama zeigt nur lokale Modelle an
 - An der Endung .gguf
+- Am Wort «cloud» im Modellnamen bzw. Tag
 answer:
-- 0
+- 3
 explanation: Cloud-Modelle tragen «cloud» im Namen und verlangen eine Anmeldung bei ollama.com; sie werden über dieselbe lokale Oberfläche aufgerufen. Geschwindigkeit ist kein verlässliches Merkmal, und GGUF ist das Dateiformat lokaler Modelle.
 source: lokale-llms/ollama-betreiben#lokal-oder-doch-cloud
 status: reviewed

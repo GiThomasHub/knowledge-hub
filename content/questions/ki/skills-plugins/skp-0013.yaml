@@ -6,11 +6,11 @@ level: L3
 type: multi
 question: Was gehört zu einem guten Trigger-Eval? (mehrere richtig)
 options:
-- 8–15 realistische Anfragen, bei denen der Skill laden soll
 - 8–15 Anfragen, bei denen er nicht laden soll – vor allem Nachbarfälle anderer Skills
+- 8–15 realistische Anfragen, bei denen der Skill laden soll
 - Möglichst kurze Anfragen wie «Lies diese Datei», damit das Ergebnis eindeutig ist
-- Jede Anfrage mehrmals laufen lassen
 - Test in der Umgebung, in der auch alle anderen Skills installiert sind
+- Jede Anfrage mehrmals laufen lassen
 answer:
 - 0
 - 1

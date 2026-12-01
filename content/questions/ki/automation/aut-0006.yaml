@@ -6,12 +6,12 @@ level: L2
 type: single
 question: 'Warum gehört in den Prompt eines geplanten Laufs die Zeile «Wenn nichts zu tun ist: nur kurzer Bericht, kein PR»?'
 options:
-- Damit der Lauf schneller startet und weniger Tokens verbraucht
-- Weil ein Agent sonst fast immer etwas «verbessert» und unnötige PRs erzeugt
-- Weil GitHub sonst geplante Workflows nach einigen Läufen deaktiviert
 - Weil der Prompt sonst zu kurz ist und das Modell ihn ignoriert
+- Weil GitHub sonst geplante Workflows nach einigen leeren Läufen automatisch deaktiviert
+- Weil ein Agent sonst fast immer etwas «verbessert» und unnötige PRs erzeugt
+- Damit der Lauf schneller startet und weniger Tokens verbraucht
 answer:
-- 1
+- 2
 explanation: Ohne ausdrückliche Regel für den Leerfall produziert der Agent Beschäftigung und PR-Flut. Mit Startzeit, Deaktivierung oder Prompt-Länge hat die Zeile nichts zu tun.
 source: automation/geplante-laeufe#der-prompt-fuer-einen-geplanten-lauf
 status: reviewed

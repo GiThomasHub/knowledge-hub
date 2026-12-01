@@ -6,12 +6,12 @@ level: L1
 type: single
 question: Welche Analogie beschreibt ein Docker-Image am treffendsten?
 options:
-- Der eingeschaltete PC, der gerade Programme ausführt
 - Eine fertig installierte, eingefrorene Festplatte
 - Die Installationsanleitung als Textdatei
+- Der eingeschaltete PC, der gerade Programme ausführt
 - Der Startknopf, der mehrere vernetzte PCs hochfährt
 answer:
-- 1
+- 0
 explanation: Das Image ist das gebaute, unveränderliche Abbild – wie eine ISO, von der man beliebig viele PCs aufsetzen kann. Der laufende PC ist der Container, die Anleitung ist das Dockerfile, der Startknopf für mehrere PCs ist docker compose up.
 source: container/grundbausteine#die-drei-grundbausteine
 status: reviewed

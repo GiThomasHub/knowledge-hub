@@ -6,10 +6,10 @@ level: L3
 type: multi
 question: Wann sind mehrere Agenten sinnvoll? (mehrere richtig)
 options:
-- Die Aufgabe zerfällt in unabhängige Teile, die parallel laufen können
 - Ein Befund soll von einem unabhängigen Prüfer widerlegt werden
-- Alle Teilaufgaben hängen eng zusammen und jeder muss alles wissen
 - Die Aufgabe ist für einen einzelnen Kontext zu gross
+- Alle Teilaufgaben hängen eng zusammen und jeder muss alles wissen
+- Die Aufgabe zerfällt in unabhängige Teile, die parallel laufen können
 answer:
 - 0
 - 1

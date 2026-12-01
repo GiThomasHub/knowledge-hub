@@ -6,12 +6,12 @@ level: L1
 type: single
 question: Ein API-Token wurde versehentlich committet und gepusht. Was ist der wichtigste erste Schritt?
 options:
-- Die Datei löschen und einen neuen Commit pushen
-- Das Token beim Anbieter sofort sperren und neu ausstellen
 - Die Datei in .gitignore eintragen
+- Die Datei löschen und einen neuen Commit pushen, damit sie nicht mehr sichtbar ist
+- Das Token beim Anbieter sofort sperren und neu ausstellen
 - Das Repo auf privat stellen
 answer:
-- 1
+- 2
 explanation: Sobald gepusht, ist das Token in der Historie lesbar – ein neuer Commit entfernt es nur aus dem aktuellen Stand. .gitignore wirkt nicht rückwirkend, und auf privat stellen hilft nicht gegen alle, die es schon gesehen oder geklont haben. Nur Sperren macht das Token wertlos; danach kann man die Historie bereinigen.
 source: git-github/grundlagen#was-nie-in-git-gehoert
 status: reviewed

@@ -6,14 +6,14 @@ level: L3
 type: multi
 question: Was gehört ins Repo, was bleibt lokal? Wähle alle Dateien, die committet werden sollen.
 options:
+- .claude/skills/review/SKILL.md
 - .claude/settings.json
 - .claude/settings.local.json
-- .claude/skills/review/SKILL.md
 - '.mcp.json mit "GITHUB_TOKEN": "${GITHUB_TOKEN}"'
 - CLAUDE.local.md
 answer:
 - 0
-- 2
+- 1
 - 3
 explanation: Team-Standard, Skills und eine .mcp.json, die Secrets nur als Variable referenziert, gehören ins Repo. settings.local.json und CLAUDE.local.md sind persönliche Abweichungen und bleiben lokal.
 source: claude-code/claude-ordner#was-committet-wird-und-was-nicht

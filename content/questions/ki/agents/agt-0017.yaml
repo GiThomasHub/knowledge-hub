@@ -7,11 +7,11 @@ type: single
 question: Ein Recherche-Agent soll suchen, das Ergebnis bewerten, bei niedriger Konfidenz mit verfeinerten Begriffen erneut suchen und vor dem Versand eine menschliche Freigabe einholen. Welches Werkzeug passt?
 options:
 - Eine einfache LangChain-Kette mit festen Schritten
-- LangGraph mit Zyklus, Zustand und Freigabe
-- Ein einzelner API-Aufruf mit langem Prompt
 - DSPy, das die Prompts automatisch optimiert
+- Ein einzelner API-Aufruf mit langem Prompt
+- LangGraph mit Zyklus, Zustand und Freigabe
 answer:
-- 1
+- 3
 explanation: Schleifen, Zustand und Freigaben sind genau die Stärke von LangGraph (StateGraph, Conditional Edges, Checkpointer). Eine lineare Kette kennt keine Zyklen, ein einzelner Aufruf keine Schleife, und DSPy optimiert Prompts, steuert aber keine Abläufe.
 source: agents/frameworks#langchain-und-langgraph
 status: reviewed

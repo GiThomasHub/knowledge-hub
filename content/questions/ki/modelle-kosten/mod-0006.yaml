@@ -7,12 +7,12 @@ type: scenario
 situation: Ein Kritiker-Schritt auf Sonnet 5.5 mit Aufwand medium übersieht regelmässig Sonderfälle, die in den Unterlagen klar beschrieben sind. Das Wissen ist vorhanden, die Prüfung bleibt oberflächlich.
 question: Was ist der erste sinnvolle Schritt?
 options:
-- Auf Opus 5.5 wechseln, weil es gründlicher prüft
 - Den Aufwand dieser Rolle auf high erhöhen und vergleichen
-- max_tokens halbieren, damit es fokussierter antwortet
 - Den globalen Aufwand für alle Rollen auf max setzen
+- max_tokens halbieren, damit es fokussierter antwortet
+- Auf Opus 5.5 wechseln, weil es gründlicher prüft
 answer:
-- 1
+- 0
 explanation: Oberflächliches Arbeiten bei vorhandenem Wissen spricht für mehr Aufwand vor einem Modellwechsel – gezielt für diese Rolle und mit echten Fällen verglichen. Opus ist teurer und erst nötig, wenn mehr Aufwand nicht reicht. Ein globaler Wechsel verteuert alle Rollen, und ein kleineres max_tokens verschlechtert eher.
 source: modelle-kosten/modell-pro-aufgabe#welche-aufgabe-auf-welche-stufe
 status: reviewed

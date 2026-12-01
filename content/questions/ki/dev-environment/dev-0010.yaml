@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Was gehört in die `.env.example`?
 options:
-- Eine Kopie der .env mit allen echten Werten
 - Alle Variablennamen mit Platzhaltern, ohne Secrets
-- Nur die Secrets, damit niemand sie vergisst
 - Gar nichts mehr, die Datei gilt als veraltet
+- Eine Kopie der .env mit allen echten Werten, damit das Team sie hat
+- Nur die Secrets, damit niemand sie vergisst
 answer:
-- 1
+- 0
 explanation: .env.example wird committet und zeigt Team und Agenten, welche Variablen nötig sind – ohne Werte. Echte Werte oder Secrets darin wären im Git veröffentlicht. Jede neue Variable kommt immer auch in die .env.example.
 source: dev-environment/config-und-secrets#env-und-env-example
 status: reviewed

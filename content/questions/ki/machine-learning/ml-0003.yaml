@@ -6,10 +6,10 @@ level: L1
 type: multi
 question: Welche Aufgaben sind typisch für Unsupervised Learning? (mehrere richtig)
 options:
-- Kundinnen und Kunden ohne vorgegebene Kategorien in Segmente gruppieren
+- Viele Merkmale auf wenige aussagekräftige Dimensionen verdichten
 - Auffällige Buchungen erkennen, ohne dass Betrugsfälle markiert sind
 - Den Umsatz des nächsten Monats aus historischen Umsätzen vorhersagen
-- Viele Merkmale auf wenige aussagekräftige Dimensionen verdichten
+- Kundinnen und Kunden ohne vorgegebene Kategorien in Segmente gruppieren
 answer:
 - 0
 - 1

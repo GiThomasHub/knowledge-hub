@@ -6,12 +6,12 @@ level: L3
 type: single
 question: Wer sollte bei einem unbeaufsichtigten Lauf den Draft-PR öffnen oder den Bericht versenden?
 options:
-- Der Agent selbst, sobald er seine Arbeit für fertig hält
-- Das umgebende Skript, nach Prüfung von Exit-Code, Schema und Tests
 - Niemand – die Ergebnisse bleiben zur Sicherheit im Log
+- Der Agent selbst, sobald er seine Arbeit für fertig und das Ergebnis für gut hält
 - Der Agent eines zweiten Laufs, der den ersten kontrolliert
+- Das umgebende Skript, nach Prüfung von Exit-Code, Schema und Tests
 answer:
-- 1
+- 3
 explanation: Folgenreiche Schritte gehören ins Skript nach einer prüfbaren Kontrolle; der Agent bekommt nur umkehrbare Werkzeuge. Ergebnisse nur im Log versanden, und ein zweiter Lauf ist keine Kontrolle.
 source: automation/unbeaufsichtigt-absichern#folgenreiches-gehoert-ins-skript
 status: reviewed

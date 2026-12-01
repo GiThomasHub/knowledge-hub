@@ -7,12 +7,12 @@ type: scenario
 situation: Ein Versicherer will, dass Mitarbeitende Fragen zu 15 000 Policen-Dokumenten stellen können. Die Bedingungen ändern sich monatlich, und Antworten müssen die Fundstelle nennen.
 question: Welcher Ansatz passt am besten?
 options:
+- Ein grösseres Modell ohne Zusatzdaten
 - Fine-Tuning auf alle Policen-Dokumente
 - RAG mit Suche zur Laufzeit und Quellenangabe
 - Alle 15 000 Dokumente bei jeder Anfrage in den Prompt
-- Ein grösseres Modell ohne Zusatzdaten
 answer:
-- 1
+- 2
 explanation: Grosse, sich ändernde Wissensbestände mit Quellenpflicht sind der klassische RAG-Fall. Fine-Tuning veraltet und liefert keine Quellen, alles in den Prompt sprengt Kosten und Fenster, und ein grösseres Modell kennt die internen Dokumente trotzdem nicht.
 source: ki-grundlagen/prompting-rag-finetuning#die-entscheidungsfragen
 status: reviewed

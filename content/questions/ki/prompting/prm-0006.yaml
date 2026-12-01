@@ -8,11 +8,11 @@ situation: Nach Einführung von drei Beispielen beginnt jede Antwort des Kundens
 question: Was ist die wahrscheinlichste Ursache?
 options:
 - Das Modell ist für eine so feine Tonalität zu klein.
-- Alle drei Beispiele beginnen mit dieser Anrede.
 - Die Temperatur ist zu hoch eingestellt.
 - Der System-Prompt ist zu lang und verwässert die Regeln.
+- Alle drei Beispiele beginnen mit dieser Anrede.
 answer:
-- 1
+- 3
 explanation: 'Beispiele werden eng kopiert, auch wiederkehrende Floskeln. Abhilfe: Beispiele variieren oder ein Negativbeispiel ergänzen. Mit der Modellgrösse oder der Prompt-Länge hat das wenig zu tun, und Sampling-Parameter sind in der aktuellen API-Version gar nicht mehr einstellbar.'
 source: prompting/beispiele#negativbeispiele-grenzen-schaerfen
 status: reviewed

@@ -6,12 +6,12 @@ level: L1
 type: single
 question: Welche Aussage beschreibt das Standardverhalten von Claude Code beim Zugriff auf Dateien am besten?
 options:
-- Lesen und Schreiben sind fest auf den Startordner beschränkt.
-- Schreiben im Startordner, Lesen nach Rückfrage auch ausserhalb.
 - Lesen nur im Startordner, Schreiben überall nach Rückfrage.
+- Lesen und Schreiben sind fest auf den Startordner beschränkt.
 - Ohne eigene Konfiguration kann Claude Code gar keine Dateien lesen.
+- Schreiben im Startordner, Lesen nach Rückfrage auch ausserhalb.
 answer:
-- 1
+- 3
 explanation: Die Schreibgrenze liegt beim Arbeitsverzeichnis, die Lesegrenze nicht. Deshalb reicht `cd repo && claude` nicht, wenn z. B. der SSH-Schlüssel ausgeschlossen sein muss.
 source: ai-security/ueberblick#was-claude-code-standardmaessig-darf
 status: reviewed
