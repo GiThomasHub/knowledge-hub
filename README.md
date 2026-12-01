@@ -62,7 +62,7 @@ Gespeichert werden nur E-Mail-Adresse und Lernstand. Ohne Konfiguration bleibt d
   2. Jede Frage gegen ihre Lektion prüfen (Feld `source`): Stimmt die richtige Antwort? Sind die falschen Optionen plausibel, aber klar falsch? Erklärt die Erklärung auch, warum die anderen falsch sind? Keine Positionsbezüge («Option B»), richtige Option nicht systematisch die längste, Wahr/Falsch ausgewogen.
   3. Gut → `status: draft` auf `reviewed` setzen. Fraglich → korrigieren oder auf `draft` lassen.
   4. `python scripts/build.py --check` ausführen, dann per Branch und Draft-PR einreichen.
-  5. Alternativ Claude in einer interaktiven Sitzung ausdrücklich mit dem Review beauftragen («Review der offenen Fragen»). Claude setzt `reviewed` nur bei guten Fragen und begründet die übrigen im PR.
+  5. Alternativ Claude in einer interaktiven Sitzung ausdrücklich mit dem Review beauftragen («Review der offenen Fragen»). Claude erstellt und reviewt in **getrennten Schritten** und macht das Review **selbst** (keine Subagents): jede Frage gegen ihre Lektion lesen, formale Werte prüfen (Positionen, Länge der richtigen Option, Wahr/Falsch), schwache Optionen verbessern, `reviewed` nur bei guten Fragen setzen und die Änderungen im PR begründen.
 - Regeln für Claude: [CLAUDE.md](CLAUDE.md) · Schreibanleitung: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Herkunft

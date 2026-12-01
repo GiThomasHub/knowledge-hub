@@ -42,6 +42,7 @@ Vollständige Anleitung: `CONTRIBUTING.md`. Kurzfassung:
 
 - Neue Fragen immer `status: draft`, `author: claude-weekly` (oder `claude-session`).
 - **`reviewed` setzt ein Mensch – oder Claude in einer interaktiven Sitzung, wenn der Mensch das Review ausdrücklich beauftragt.** Dann: jede Frage gegen ihre Lektion prüfen, formale Prüfungen (Antwortanzahl, keine Positionsbezüge, richtige Option nicht systematisch die längste, Wahr/Falsch ausgewogen), fragliche Fragen als `draft` lassen und im PR begründen. **Unbeaufsichtigte Wochen-Tasks setzen nie `reviewed`.**
+- **Erstellen und Review sind zwei getrennte Schritte.** Zuerst die Fragen erstellen (`status: draft`, eigener Commit), danach in einem separaten Schritt reviewen (eigener Commit). Das Review macht Claude **selbst und direkt**: jede Frage und ihre Lektion selbst lesen, nicht an Subagents oder andere Sitzungen delegieren. Im PR festhalten, was am Review geändert wurde (z. B. Optionen, Positionen, Erklärung) und welche Fragen auf `draft` blieben.
 - Jede Frage: `competencies`, `source` (Lektion, möglichst mit Anker), Erklärung, warum richtig **und** warum die anderen falsch sind.
 - L1/L2: Wissen und Anwendung. L3: Abwägen. L4: Szenario (`scenario`) und Fallstudie (`case` mit `model_answer` und `rubric`).
 - Plausible Distraktoren, keine Trickfragen, keine «alle oben genannten».
