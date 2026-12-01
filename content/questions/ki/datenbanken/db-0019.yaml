@@ -1,0 +1,21 @@
+id: db-0019
+topic: datenbanken
+competencies:
+- ki-db-07
+level: L4
+type: scenario
+situation: Eine Praxis-Software darf höchstens 15 Minuten Daten verlieren und muss nach einem Ausfall spätestens nach 2 Stunden wieder laufen. Heute gibt es nur einen nächtlichen pg_dump.
+question: Welche Kombination aus Kennzahl und Massnahme passt?
+options:
+- RPO 15 Minuten mit Point-in-Time-Recovery, RTO 2 Stunden mit geübtem Ablauf
+- RTO 15 Minuten mit nächtlichem pg_dump, RPO 2 Stunden mit einem Runbook
+- RPO 2 Stunden mit zweiter Instanz, RTO 15 Minuten mit einem Wochenbackup
+- RTO und RPO je 15 Minuten, erreicht durch einen grösseren Datenbankserver
+answer:
+- 0
+explanation: Höchstens 15 Minuten Datenverlust ist ein RPO; dafür braucht es Point-in-Time-Recovery statt nur nächtlicher Dumps. Zwei Stunden Wiederherstellungszeit ist das RTO und verlangt einen geübten Ablauf. Die Begriffe sind in den anderen Optionen vertauscht oder mit unpassenden Massnahmen verbunden.
+source: datenbanken/datenbank-strategie#wiederherstellung-rpo-und-rto
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

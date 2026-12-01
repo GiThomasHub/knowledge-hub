@@ -1,0 +1,21 @@
+id: db-0020
+topic: datenbanken
+competencies:
+- ki-db-07
+level: L4
+type: case
+situation: Ein Treuhandbüro mit 12 Personen will Mandantendaten aus Excel-Listen in eine Datenbank überführen und einen KI-Assistenten Auswertungen erstellen lassen. Es gibt keine IT-Abteilung; ein externer Dienstleister betreut die Rechner.
+question: 'Erarbeite eine Empfehlung zur Datenbankstrategie: Betrieb, Standort, Wiederherstellung, Rechte für den Agenten und Ausstieg.'
+model_answer: Verwaltetes PostgreSQL (z. B. Supabase oder Cloud SQL) in der Region Zürich, bezahlter Plan mit Point-in-Time-Recovery; Vertrag zur Auftragsbearbeitung und Berufsgeheimnis vorab prüfen, bei Bedarf Schweizer Anbieter. RPO z. B. 15 Minuten, RTO 4 Stunden, Wiederherstellung halbjährlich üben. Schema per Migration im Repo, Verantwortliche Person benennen. KI-Assistent nur über eine eigene Leserolle auf Views ohne unnötige Personendaten, mit Zeitlimit und Protokoll. Ausstieg über pg_dump jederzeit möglich, keine proprietären Datenbankfunktionen ohne Entscheid.
+rubric:
+- Klärt Datenart (Berufsgeheimnis) und Verantwortung zuerst
+- Empfiehlt verwalteten Betrieb mit Region Schweiz/EU und prüft Vertrag
+- Nennt RPO/RTO und eine geübte Wiederherstellung
+- Begrenzt den Agenten auf eine Leserolle mit Views und Limits
+- Berücksichtigt Ausstieg und Portabilität
+explanation: Eine gute Antwort klärt zuerst Daten und Verantwortung, wählt dann verwaltetes PostgreSQL mit Region Schweiz, legt RPO/RTO fest und lässt die Wiederherstellung üben, gibt dem KI-Agenten nur eine Leserolle auf Views und hält den Ausstieg über Standard-PostgreSQL offen. Berufsgeheimnis und Vertrag werden ausdrücklich geprüft.
+source: datenbanken/datenbank-strategie
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

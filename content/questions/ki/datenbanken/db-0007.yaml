@@ -1,0 +1,20 @@
+id: db-0007
+topic: datenbanken
+competencies:
+- ki-db-03
+level: L2
+type: single
+question: Was ist der Preis eines zusätzlichen Index auf einer Tabelle?
+options:
+- Abfragen auf diese Spalte werden langsamer, weil zwei Strukturen gelesen werden
+- Die Regeln der Tabelle gelten nicht mehr, solange der Index aufgebaut wird
+- Schreibvorgänge werden etwas langsamer, weil der Index mitgepflegt werden muss
+- Die Tabelle lässt sich danach nur noch über diesen Index abfragen
+answer:
+- 2
+explanation: Ein Index muss bei jedem INSERT, UPDATE und DELETE nachgeführt werden; das Schreiben wird etwas langsamer und braucht Speicher. Lesen wird schneller, nicht langsamer. Ein Index sperrt keine Abfragen dauerhaft und ersetzt keine Constraints.
+source: datenbanken/index-transaktion-migration#index-schneller-finden
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

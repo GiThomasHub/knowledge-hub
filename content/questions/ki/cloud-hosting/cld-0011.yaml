@@ -1,0 +1,21 @@
+id: cld-0011
+topic: cloud-hosting
+competencies:
+- ki-cld-04
+level: L2
+type: scenario
+situation: 'Ein Python-Backend läuft lokal mit `uvicorn main:app --host 127.0.0.1 --port 8000`. Auf Cloud Run meldet das Deployment: «Container failed to start and listen on the port».'
+question: Was ist die wahrscheinlichste Ursache?
+options:
+- Die Region europe-west6 bietet für neue Projekte noch keinen Cloud Run an
+- Das Image ist zu klein, weil das schlanke Basis-Image Bibliotheken weglässt
+- Das Image hat keinen Versions-Tag und wird darum nicht gestartet
+- Die App lauscht nur auf 127.0.0.1 statt auf 0.0.0.0 und dem Port aus PORT
+answer:
+- 3
+explanation: Lauscht die App auf 127.0.0.1, ist sie nur innerhalb des Containers erreichbar. Sie muss auf 0.0.0.0 und dem Port aus der Variable PORT lauschen. Eine fehlende Region, ein zu kleines Image oder ein fehlender Tag führen zu anderen Fehlermeldungen.
+source: cloud-hosting/image-und-deployment#ein-dockerfile-fuer-den-betrieb
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

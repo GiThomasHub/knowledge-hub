@@ -1,0 +1,18 @@
+id: cld-0002
+topic: cloud-hosting
+competencies:
+- ki-cld-01
+level: L1
+type: true_false
+question: Ein API-Schlüssel für ein Sprachmodell kann in einer statischen Web-App gefahrlos im JavaScript stehen, solange der Code minifiziert ist.
+options:
+- Richtig
+- Falsch
+answer:
+- 1
+explanation: Falsch. Alles, was ins Frontend gebaut wird, kann jede Besucherin im Browser lesen – Minifizieren versteckt nichts. Geheime Schlüssel gehören in eine Serverless-Funktion oder ein Backend.
+source: cloud-hosting/hosting-landkarte#praxisbeispiel-dieser-knowledge-hub
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

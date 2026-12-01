@@ -1,0 +1,20 @@
+id: db-0001
+topic: datenbanken
+competencies:
+- ki-db-01
+level: L1
+type: single
+question: Was leistet eine Datenbank, was eine gemeinsam genutzte Excel-Datei nicht zuverlässig leistet?
+options:
+- Sie berechnet Formeln und erstellt Diagramme schneller als eine Tabellenkalkulation
+- Sie speichert dieselben Daten auf deutlich weniger Speicherplatz als jede Datei
+- Sie verschlüsselt jede Spalte automatisch, ohne dass man etwas einstellen muss
+- Sie erlaubt gleichzeitige Änderungen und prüft dabei Regeln und Abhängigkeiten
+answer:
+- 3
+explanation: Eine Datenbank lässt viele gleichzeitig lesen und schreiben, prüft Regeln wie Fremdschlüssel bei jeder Änderung und führt zusammengehörende Änderungen als Transaktion aus. Formeln und Diagramme sind keine Datenbankstärke, Speicherplatz ist nicht der Kern, und auch eine Datenbank verschlüsselt nicht automatisch jede Spalte.
+source: datenbanken/was-eine-datenbank-ist#warum-nicht-einfach-eine-datei
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

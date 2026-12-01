@@ -1,0 +1,20 @@
+id: db-0006
+topic: datenbanken
+competencies:
+- ki-db-02
+level: L2
+type: order
+question: Bringe die Teile einer SQL-Abfrage in die Reihenfolge, in der sie geschrieben werden.
+options:
+- select kunde_id, sum(betrag_chf)
+- from position
+- where betrag_chf > 0
+- group by kunde_id
+- order by 2 desc
+- limit 10
+explanation: Die Schreibreihenfolge ist SELECT, FROM, WHERE, GROUP BY, ORDER BY, LIMIT. Ausgewertet wird teilweise anders (FROM und WHERE vor SELECT), geschrieben aber immer so.
+source: datenbanken/sql-grundlagen#abfragen-mit-select
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

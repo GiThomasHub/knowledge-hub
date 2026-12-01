@@ -1,0 +1,20 @@
+id: db-0004
+topic: datenbanken
+competencies:
+- ki-db-02
+level: L2
+type: single
+question: Eine Rechnungstabelle soll auf den Kunden verweisen, damit keine Rechnung für einen nicht existierenden Kunden entsteht. Was brauchst du?
+options:
+- Einen Index auf die Spalte mit dem Kundennamen in der Rechnungstabelle
+- Einen Fremdschlüssel kunde_id, der auf den Primärschlüssel von kunde zeigt
+- Eine Kopie von Name und Adresse des Kunden in jeder einzelnen Rechnung
+- Einen zweiten Primärschlüssel in der Rechnungstabelle für den Kunden
+answer:
+- 1
+explanation: Ein Fremdschlüssel kunde_id mit references kunde(id) lässt die Datenbank jede Änderung prüfen. Die Kopie des Namens verletzt die Normalisierung und verhindert nichts, ein Index beschleunigt nur, und ein Primärschlüssel identifiziert die eigene Zeile, nicht die Beziehung.
+source: datenbanken/sql-grundlagen#das-datenmodell-tabellen-und-schluessel
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

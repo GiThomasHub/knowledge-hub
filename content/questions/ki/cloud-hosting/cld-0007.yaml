@@ -1,0 +1,20 @@
+id: cld-0007
+topic: cloud-hosting
+competencies:
+- ki-cld-03
+level: L2
+type: single
+question: Welcher Supabase-Schlüssel umgeht Row Level Security und gehört deshalb ausschliesslich auf einen Server?
+options:
+- Der Secret Key mit dem Präfix sb_secret_ bzw. der frühere service_role-Key
+- Der Publishable Key mit dem Präfix sb_publishable_ bzw. der frühere anon-Key
+- Die Projekt-URL der Form https://projekt.supabase.co aus den Einstellungen
+- Die Projekt-ID, die im Dashboard oben links neben dem Projektnamen steht
+answer:
+- 0
+explanation: Der Secret Key (sb_secret_…, früher service_role) nutzt die Rolle service_role und umgeht RLS. Der Publishable Key darf im Browser stehen, weil RLS ihn begrenzt. Projekt-URL und Projekt-ID sind keine Zugriffsschlüssel.
+source: cloud-hosting/supabase-und-firebase#supabase-schluessel-und-row-level-security
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

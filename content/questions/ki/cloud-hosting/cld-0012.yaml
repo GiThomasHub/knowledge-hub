@@ -1,0 +1,20 @@
+id: cld-0012
+topic: cloud-hosting
+competencies:
+- ki-cld-04
+level: L2
+type: single
+question: Wie kommt ein API-Schlüssel richtig in einen Container auf Cloud Run?
+options:
+- Als ENV-Zeile im Dockerfile, damit er in jedem Container vorhanden ist
+- Als Verweis auf den Secret Manager, der zur Laufzeit eingebunden wird
+- Als .env-Datei im Image, die nach dem Start sofort gelöscht wird
+- Als Teil des Image-Namens, damit verschiedene Schlüssel getrennt bleiben
+answer:
+- 1
+explanation: Secrets kommen zur Laufzeit hinein, etwa über --set-secrets aus dem Secret Manager. Ein ENV im Dockerfile oder eine mitkopierte .env landen in einer Image-Schicht und sind für jeden lesbar, der das Image zieht – auch wenn eine spätere Zeile die Datei löscht.
+source: cloud-hosting/image-und-deployment#ein-dockerfile-fuer-den-betrieb
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

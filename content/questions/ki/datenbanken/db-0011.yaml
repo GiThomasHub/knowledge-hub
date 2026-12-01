@@ -1,0 +1,21 @@
+id: db-0011
+topic: datenbanken
+competencies:
+- ki-db-04
+level: L2
+type: scenario
+situation: Eine App auf Serverless-Funktionen läuft bei wenigen Nutzern gut. Bei einer Aktion mit vielen gleichzeitigen Besuchern meldet PostgreSQL «too many connections».
+question: Was ist die wahrscheinlichste Ursache und Lösung?
+options:
+- Die Tabelle ist zu gross geworden; sie muss in mehrere Tabellen geteilt werden
+- Ein Index fehlt; er beschleunigt die Abfragen und beendet so die Verbindungen
+- Zu viele Instanzen öffnen eigene Verbindungen; der Pooler-Zugang des Anbieters hilft
+- Das ORM ist schuld; mit direktem SQL braucht jede Anfrage keine Verbindung mehr
+answer:
+- 2
+explanation: Jede Serverless-Instanz öffnet eigene Verbindungen; bei Last wird die Grenze erreicht. Ein Pooler wie PgBouncer oder Supavisor teilt wenige echte Verbindungen auf. Eine grössere Tabelle, ein neuer Index oder ein ORM-Wechsel ändern die Zahl der Verbindungen nicht.
+source: datenbanken/zugriff-web-und-code#connection-pooling
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

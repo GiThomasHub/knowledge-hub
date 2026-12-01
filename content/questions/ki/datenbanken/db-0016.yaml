@@ -1,0 +1,23 @@
+id: db-0016
+topic: datenbanken
+competencies:
+- ki-db-06
+level: L3
+type: multi
+question: Welche Leitplanken gehören zu einem Text-to-SQL-Assistenten auf Firmendaten? (mehrere richtig)
+options:
+- Eine eigene Rolle mit Leserechten nur auf ausgewählte Views
+- Den Admin-Zugang, damit das Modell alle Tabellen kennt
+- Ein statement_timeout, damit Abfragen nicht endlos laufen
+- Schreibrechte, damit das Modell falsche Daten korrigieren kann
+- Ein Eval-Set mit echten Fragen und erwarteten Ergebnissen
+answer:
+- 0
+- 2
+- 4
+explanation: Eine eigene Leserolle nur auf Views, ein Zeitlimit und ein Eval-Set mit echten Fragen machen Text-to-SQL beherrschbar; das generierte SQL anzuzeigen ermöglicht die Prüfung. Den Admin-Zugang oder Schreibrechte für «Korrekturen» braucht ein Auswertungsassistent nicht.
+source: datenbanken/datenbanken-fuer-ki#leitplanken-fuer-text-to-sql
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

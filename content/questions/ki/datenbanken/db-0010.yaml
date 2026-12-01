@@ -1,0 +1,20 @@
+id: db-0010
+topic: datenbanken
+competencies:
+- ki-db-04
+level: L2
+type: single
+question: Wo gehört der Verbindungsstring `postgresql://app_user:…@db.example.ch:5432/shop` einer Web-App hin?
+options:
+- In die config.js des Frontends, damit der Browser direkt verbinden kann
+- In eine .env-Datei oder einen Secret Manager, nur im Backend verwendet
+- In die README des Repos, damit das Team ihn beim Einrichten findet
+- In den System-Prompt des Agenten, damit dieser selbst Abfragen macht
+answer:
+- 1
+explanation: 'Er enthält das Passwort und ist ein Secret: in eine .env-Datei, die nicht ins Repo gelangt, oder in einen Secret Manager, und nur im Backend verwenden. Im Frontend, im Repo oder in einem Prompt wäre er für Dritte lesbar.'
+source: datenbanken/zugriff-web-und-code#der-verbindungsstring
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

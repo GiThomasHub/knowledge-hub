@@ -1,0 +1,21 @@
+id: cld-0017
+topic: cloud-hosting
+competencies:
+- ki-cld-06
+level: L3
+type: scenario
+situation: Ein Team will mit GitHub Actions bei jedem Merge automatisch auf Cloud Run deployen und überlegt, wie sich die Pipeline bei Google Cloud anmeldet.
+question: Welche Anmeldung empfiehlst du?
+options:
+- Einen JSON-Schlüssel des Dienstkontos als verschlüsseltes GitHub-Secret
+- Workload Identity Federation mit kurzlebigen Tokens statt Schlüsseldatei
+- Die Zugangsdaten des Projekt-Owners, damit kein Recht je fehlt
+- Einen Schlüssel im Repo, der monatlich von Hand rotiert wird
+answer:
+- 1
+explanation: Workload Identity Federation tauscht ein kurzlebiges GitHub-Token gegen eine zeitlich begrenzte Berechtigung – kein langlebiger Schlüssel, nichts zu rotieren. Ein JSON-Schlüssel als Secret, das Owner-Konto oder ein Schlüssel im Repo schaffen genau das Risiko, das vermieden werden soll.
+source: cloud-hosting/image-und-deployment#automatisch-aus-github-deployen
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

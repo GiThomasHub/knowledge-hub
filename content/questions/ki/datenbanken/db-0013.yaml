@@ -1,0 +1,21 @@
+id: db-0013
+topic: datenbanken
+competencies:
+- ki-db-05
+level: L3
+type: scenario
+situation: Ein Schreinereibetrieb mit 20 Mitarbeitenden will Kunden, Aufträge, Materialien und Rechnungen in einer neuen Web-App verwalten und monatlich Umsätze pro Kunde auswerten.
+question: Welche Datenbank empfiehlst du als Hauptspeicher?
+options:
+- PostgreSQL, verwaltet bei einem Anbieter, mit JSONB für flexible Felder
+- SQLite als einzelne Datei auf dem Webserver für alle zwanzig Personen
+- Redis im Arbeitsspeicher, weil es für alle Zugriffe am schnellsten ist
+- Ein Data Warehouse, weil später auch Umsatzberichte gewünscht sind
+answer:
+- 0
+explanation: Kunden, Aufträge und Rechnungen mit klaren Beziehungen und Auswertungen passen zu PostgreSQL, das zudem JSONB für flexible Teile und überall verwaltete Angebote bietet. SQLite ist für einen Nutzer lokal gedacht, Redis ist ein Cache und kein Hauptspeicher, ein Data Warehouse ist für Auswertungen, nicht für Transaktionen einer App.
+source: datenbanken/welche-datenbank#die-entscheidung-in-fuenf-fragen
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

@@ -1,0 +1,21 @@
+id: db-0008
+topic: datenbanken
+competencies:
+- ki-db-03
+level: L2
+type: scenario
+situation: Ein KMU sichert seine PostgreSQL-Datenbank seit zwei Jahren jede Nacht mit pg_dump. Wiederhergestellt hat noch nie jemand.
+question: Was ist die wichtigste nächste Massnahme?
+options:
+- Die Backups zusätzlich verschlüsseln und auf einen zweiten Speicher kopieren
+- Die Häufigkeit der Backups von täglich auf stündlich erhöhen lassen
+- Die Sicherungen künftig als komprimierte Datei statt als SQL ablegen
+- Ein Backup in eine leere Testdatenbank einspielen und die App damit prüfen
+answer:
+- 3
+explanation: 'Ein Backup gilt erst, wenn die Wiederherstellung geprobt ist: in eine leere Testdatenbank einspielen und die App damit prüfen. Mehr Kopien, häufigere Backups oder eine andere Dateiendung helfen nicht, wenn sich die Sicherung nicht zurückspielen lässt.'
+source: datenbanken/index-transaktion-migration#backup-und-wiederherstellung
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

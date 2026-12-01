@@ -1,0 +1,18 @@
+id: cld-0009
+topic: cloud-hosting
+competencies:
+- ki-cld-03
+level: L2
+type: true_false
+question: Firestore rechnet nach Lese- und Schreibvorgängen ab; eine Abfrage, die tausend Dokumente liest, zählt gegenüber dem Gratiskontingent als tausend Lesevorgänge.
+options:
+- Richtig
+- Falsch
+answer:
+- 0
+explanation: 'Richtig. Firestore zählt Vorgänge pro Dokument. Das tägliche Gratiskontingent (Stand 01.12.2026: 50 000 Lese- und 20 000 Schreibvorgänge) ist deshalb mit breiten Abfragen schnell aufgebraucht.'
+source: cloud-hosting/supabase-und-firebase#firebase-spark-blaze-und-security-rules
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

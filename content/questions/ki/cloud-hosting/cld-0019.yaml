@@ -1,0 +1,21 @@
+id: cld-0019
+topic: cloud-hosting
+competencies:
+- ki-cld-07
+level: L4
+type: scenario
+situation: Ein Verein mit 200 Mitgliedern will eine Lernplattform mit Login per E-Mail-Link und gespeichertem Lernfortschritt. Niemand im Verein betreibt Server, das Budget ist minimal.
+question: Welche Architektur empfiehlst du?
+options:
+- Kubernetes auf AWS, damit die Plattform später beliebig wachsen kann
+- Ein Laptop im Vereinslokal mit Tunnel, damit keine Kosten entstehen
+- Ein eigener Server mit selbst betriebener Datenbank und Login-Lösung
+- Statisches Frontend auf GitHub Pages plus Supabase mit Row Level Security
+answer:
+- 3
+explanation: Für ein Vereinsangebot mit Login und Lernstand reicht statisches Hosting plus Backend-as-a-Service mit RLS – gratis bis günstig und ohne Betrieb. Kubernetes oder ein eigener Server überfordern den Verein, und der Laptop mit Tunnel ist kein dauerhafter Betrieb.
+source: cloud-hosting/hosting-beraten#drei-praxisfaelle
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session

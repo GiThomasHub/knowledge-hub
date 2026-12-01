@@ -1,0 +1,21 @@
+id: db-0005
+topic: datenbanken
+competencies:
+- ki-db-02
+level: L2
+type: scenario
+situation: 'Eine Mitarbeiterin will Rechnung 42 als bezahlt markieren und führt in der Produktionsdatenbank aus: `update rechnung set status = ''bezahlt'';`'
+question: Was ist an diesem Befehl gefährlich?
+options:
+- Er setzt alle Rechnungen auf bezahlt, weil die WHERE-Bedingung fehlt
+- Er schlägt fehl, weil Text in SQL in doppelte Anführungszeichen gehört
+- Er wirkt nicht, weil nach jedem UPDATE zwingend ein COMMIT folgen muss
+- Er speichert den Status als Zahl, weil status eine Textspalte ist
+answer:
+- 0
+explanation: 'Ohne WHERE trifft UPDATE jede Zeile der Tabelle. Bewährt: dieselbe Bedingung zuerst mit SELECT prüfen und in einer Transaktion ändern. Der Datentyp, die Anführungszeichen und ein fehlendes COMMIT im Autocommit-Modus sind hier nicht das Problem.'
+source: datenbanken/sql-grundlagen#daten-aendern
+status: draft
+created: '2026-12-01'
+last_verified: '2026-12-01'
+author: claude-session
