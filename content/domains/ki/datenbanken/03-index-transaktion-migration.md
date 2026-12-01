@@ -9,6 +9,7 @@ sources:
   - https://www.postgresql.org/docs/current/indexes-intro.html
   - https://www.postgresql.org/docs/current/using-explain.html
   - https://www.postgresql.org/docs/current/tutorial-transactions.html
+  - https://www.postgresql.org/docs/current/app-psql.html (Variable AUTOCOMMIT)
   - https://www.postgresql.org/docs/current/ddl-constraints.html
   - https://www.postgresql.org/docs/current/backup.html
   - https://supabase.com/docs/guides/deployment/database-migrations
@@ -56,6 +57,9 @@ Stürzt etwas zwischen den beiden Updates ab, wird **nichts** übernommen. Die E
 | **I**solation | parallele Transaktionen stören sich nicht | zwei gleichzeitige Überweisungen rechnen richtig |
 | **D**urability | bestätigt heisst gespeichert | nach `commit` übersteht die Buchung auch einen Stromausfall |
 
+:::falle Ohne BEGIN ist jeder Befehl sofort gültig
+Ohne ausdrückliches `begin` führt PostgreSQL jeden Befehl als eigene Transaktion aus und schreibt ihn sofort fest (**Autocommit**, in `psql` standardmässig an). Ein einzelnes `update` ohne `where` ist also nicht mehr zurückzunehmen. Wer vor einer Datenkorrektur `begin;` schreibt, kann das Ergebnis prüfen und mit `rollback;` verwerfen.
+:::
 ## Constraints: Regeln in der Datenbank
 
 `not null`, `unique`, `check (betrag_chf >= 0)` und Fremdschlüssel prüfen **jede** Änderung, egal ob sie aus der App, aus einem Skript oder von einem KI-Agenten kommt. Regeln nur im App-Code sind umgehbar; Regeln in der Datenbank nicht.
