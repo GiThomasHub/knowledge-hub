@@ -46,6 +46,7 @@ Vollständige Anleitung: `CONTRIBUTING.md`. Kurzfassung:
 - Jede Frage: `competencies`, `source` (Lektion, möglichst mit Anker), Erklärung, warum richtig **und** warum die anderen falsch sind.
 - L1/L2: Wissen und Anwendung. L3: Abwägen. L4: Szenario (`scenario`) und Fallstudie (`case` mit `model_answer` und `rubric`).
 - Plausible Distraktoren, keine Trickfragen, keine «alle oben genannten».
+- **Antwortposition zufällig, richtige Option nicht die längste.** Die richtige Antwort gleichmässig über alle Positionen verteilen (nicht immer an zweiter Stelle) und die Optionen etwa gleich lang halten; bei Mehrfachfragen die richtigen Optionen ebenfalls mischen. `python scripts/build.py --check` warnt bei schiefer Verteilung (Positionen, Länge der richtigen Option, Mehrfachfragen, Wahr/Falsch) – Warnungen vor dem Commit beheben.
 - IDs fortlaufend je Präfix (`sec-0031`, …). Vorhandene IDs nie wiederverwenden.
 
 ## Leitplanken für unbeaufsichtigte Läufe (Wochen-Tasks)
