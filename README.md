@@ -57,6 +57,12 @@ Gespeichert werden nur E-Mail-Adresse und Lernstand. Ohne Konfiguration bleibt d
 
 - **Wochen-Tasks** (Inhalts-Review am Montag, Fragen und Abdeckung am Donnerstag): siehe [docs/wochen-tasks.md](docs/wochen-tasks.md). Sie erstellen nur Draft-PRs.
 - **Neue Fragen** kommen als `status: draft` und erscheinen in Daily 5 und Prüfung erst, wenn sie auf `reviewed` stehen – gesetzt von einem Menschen oder von Claude in einer ausdrücklich beauftragten Review-Sitzung, nie von einem Wochen-Task.
+- **Offene Fragen reviewen:**
+  1. Offene Fragen finden: `grep -l "status: draft" content/questions/*/*/*.yaml`. `python scripts/build.py --check --report` zeigt unter «Abdeckung», welche Kompetenzen noch geprüfte Fragen brauchen.
+  2. Jede Frage gegen ihre Lektion prüfen (Feld `source`): Stimmt die richtige Antwort? Sind die falschen Optionen plausibel, aber klar falsch? Erklärt die Erklärung auch, warum die anderen falsch sind? Keine Positionsbezüge («Option B»), richtige Option nicht systematisch die längste, Wahr/Falsch ausgewogen.
+  3. Gut → `status: draft` auf `reviewed` setzen. Fraglich → korrigieren oder auf `draft` lassen.
+  4. `python scripts/build.py --check` ausführen, dann per Branch und Draft-PR einreichen.
+  5. Alternativ Claude in einer interaktiven Sitzung ausdrücklich mit dem Review beauftragen («Review der offenen Fragen»). Claude setzt `reviewed` nur bei guten Fragen und begründet die übrigen im PR.
 - Regeln für Claude: [CLAUDE.md](CLAUDE.md) · Schreibanleitung: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Herkunft
