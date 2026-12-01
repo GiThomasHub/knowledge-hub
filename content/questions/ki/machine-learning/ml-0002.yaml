@@ -8,8 +8,8 @@ question: Wie wird ein Sprachmodell wie Claude im Vortraining hauptsächlich tra
 options:
 - Menschen labeln jeden Satz von Hand als richtig oder falsch
 - 'Self-Supervised: Es sagt das nächste Token im Text voraus'
-- Unsupervised mit k-Means-Clustering der Texte
 - Ausschliesslich mit Reinforcement Learning
+- Unsupervised mit k-Means-Clustering der Texte
 answer:
 - 1
 explanation: Im Vortraining lernt das Modell aus riesigen Textmengen, das jeweils nächste Token vorherzusagen; die richtige Antwort steht bereits im Text. Von Hand gelabelte Beispiele und Reinforcement Learning (z. B. RLHF) kommen erst in späteren Phasen, und k-Means spielt dabei keine Rolle.

@@ -7,12 +7,12 @@ type: scenario
 situation: Ein Entwickler schickt alle Prompts und Antworten eines Kundensupport-Assistenten (mit Namen, Adressen, Vertragsdetails) ungefiltert an einen US-SaaS-Tracing-Dienst, ohne Löschfrist.
 question: Was ist das Problem, und was empfiehlst du?
 options:
-- Kein Problem – Traces sind rein technische Daten.
-- Personendaten – schwärzen, kurz aufbewahren, Vertrag prüfen.
-- Die Traces verschlüsseln, dann ist alles geregelt.
 - Tracing ganz abschalten, um jedes Datenschutzrisiko zu vermeiden.
+- Kein Problem – Traces sind rein technische Daten.
+- Die Traces verschlüsseln, dann ist alles geregelt.
+- Personendaten – schwärzen, kurz aufbewahren, Vertrag prüfen.
 answer:
-- 1
+- 3
 explanation: 'Traces mit Inhalten sind eine Datensammlung mit Personendaten. Unter dem revDSG braucht sie Zweck, Vertrag, Zugriffsregeln und Frist: Inhalte standardmässig schwärzen, nur Metadaten speichern, Inhalte nur begründet und kurz aufbewahren, Vertrag und Datenstandort prüfen oder selbst betreiben (z. B. Langfuse). Verschlüsselung allein löst Zweck und Aufbewahrung nicht, und ganz ohne Tracing fehlt die Nachvollziehbarkeit.'
 source: evals/tracing-im-betrieb#alarme-und-der-weg-zurueck-ins-testset
 status: reviewed

@@ -7,11 +7,11 @@ type: single
 question: Welcher Use Case ist als erster Quick Win am besten geeignet?
 options:
 - Ein Agent, der Steuererklärungen selbständig bei der Behörde einreicht
+- Automatische Kündigung von Verträgen bei Zahlungsverzug
 - Protokollentwürfe, die die verantwortliche Person vor dem Versand prüft
 - Rabatte nach einer festen Staffel für alle Mandate berechnen
-- Automatische Kündigung von Verträgen bei Zahlungsverzug
 answer:
-- 1
+- 2
 explanation: Protokollentwürfe sind häufig, textlastig, leicht prüfbar und risikoarm. Das automatische Einreichen und Kündigen hat hohe Fehlerfolgen ohne Prüfung, und eine feste Rabattstaffel braucht gar keine KI.
 source: ki-beratung/use-case-bewerten#ein-beispiel-treuhandbuero-mit-40-mitarbeitenden
 status: reviewed

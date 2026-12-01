@@ -7,12 +7,12 @@ type: scenario
 situation: Nach einem missglückten git reset --hard sind deine letzten drei Commits scheinbar verschwunden. Sie waren nie gepusht.
 question: Wie kommst du an sie heran?
 options:
-- Gar nicht – sie waren nie auf GitHub und sind endgültig weg.
-- Mit git reflog den früheren Stand suchen und als Branch sichern.
 - Mit git stash pop die letzten Commits zurückholen.
+- Gar nicht – sie waren nie auf GitHub und sind endgültig weg.
 - Mit git pull die Commits von GitHub zurückholen.
+- Mit git reflog den früheren Stand suchen und als Branch sichern.
 answer:
-- 1
+- 3
 explanation: Der Reflog protokolliert jede Bewegung von HEAD, auch nach reset --hard, und hält Einträge standardmässig rund 90 Tage; mit git branch rettung HEAD@{n} sicherst du den Stand. stash enthält nur, was du dort abgelegt hast, und GitHub kennt die ungepushten Commits nicht.
 source: git-github/rettung#verlorenes-wiederfinden-reflog
 status: reviewed

@@ -7,12 +7,12 @@ type: scenario
 situation: Ein Unternehmen will verhindern, dass irgendjemand im Team Claude Code mit --dangerously-skip-permissions startet oder Regeln lokal aufweicht. Bisher steht ein entsprechender Hinweis in der Team-CLAUDE.md.
 question: Welche Lösung ist richtig?
 options:
-- Den Hinweis in der Team-CLAUDE.md verstärken und alle informieren
 - Managed Settings, die den Bypass-Modus sperren, zentral verteilt
 - Jede Person trägt die Regel in ihre ~/.claude/settings.json ein
 - Eine Deny-Regel in der .claude/settings.json des Repositorys
+- Den Hinweis in der Team-CLAUDE.md verstärken und alle informieren
 answer:
-- 1
+- 0
 explanation: Nur Managed Settings (z. B. permissions.disableBypassPermissionsMode «disable» und allowManagedPermissionRulesOnly, verteilt per Datei, MDM oder Konsole) stehen über allen anderen Ebenen und lassen sich nicht lokal überschreiben; /status zeigt, ob sie geladen sind. Die CLAUDE.md ist Anleitung, persönliche Settings kann jeder ändern, und eine Projekt-Deny-Regel verhindert den Bypass-Start nicht und lässt sich lokal ergänzen.
 source: claude-code/team-setup#governance-was-niemand-aufweichen-darf
 status: reviewed

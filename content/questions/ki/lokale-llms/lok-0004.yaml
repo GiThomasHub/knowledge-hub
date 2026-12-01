@@ -7,9 +7,9 @@ type: scenario
 situation: Ein Treuhandbüro möchte ein lokales Modell auf einem Laptop mit 16 GB Speicher einsetzen, und zwar als autonomen Agenten, der eigenständig mehrstufige Steuerberechnungen mit vielen Werkzeugaufrufen erstellt.
 question: Welche Einschätzung trifft am besten zu?
 options:
-- Ideal – lokale Modelle sind für mehrstufige Agenten besonders geeignet
-- Kritisch – so ein kleines Modell ist bei langen Agenten-Abläufen meist überfordert
 - Unproblematisch, solange das Modell stark (Q2) quantisiert wird
+- Kritisch – so ein kleines Modell ist bei langen Agenten-Abläufen meist überfordert
+- Ideal – lokale Modelle sind für mehrstufige Agenten mit vielen Werkzeugen besonders geeignet
 - Nur eine Lizenzfrage, technisch gibt es keine Einschränkung
 answer:
 - 1

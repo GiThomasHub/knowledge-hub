@@ -7,12 +7,12 @@ type: scenario
 situation: 'Ein Teammitglied hat in `.claude/settings.json` des Repos `"defaultMode": "bypassPermissions"` eingetragen, «damit es schneller geht».'
 question: Was ist die zutreffende Einschätzung?
 options:
-- Ab sofort laufen für alle im Team alle Aktionen ohne Rückfrage.
 - Der Wert wird aus Projektdateien ignoriert – ein Repo gibt sich keine Rechte.
-- Der Eintrag wirkt nur in VS Code, nicht im Terminal.
-- Der Eintrag wirkt, aber nur für die Datei-Werkzeuge.
+- Der Eintrag wirkt nur in der VS-Code-Erweiterung, nicht im Terminal.
+- Ab sofort laufen für alle im Team alle Aktionen ohne Rückfrage, auch in fremden Repos.
+- Der Eintrag wirkt, aber nur für die Datei-Werkzeuge und nicht für Shell-Befehle.
 answer:
-- 1
+- 0
 explanation: '`defaultMode: "auto"` und `"bypassPermissions"` werden in Projekt-Settings ignoriert. Sicherheitsrelevantes gehört in User- oder Managed Settings; Bypass nur im isolierten Container.'
 source: ai-security/permissions#wo-die-regeln-stehen
 status: reviewed

@@ -6,10 +6,10 @@ level: L2
 type: single
 question: Wofür eignet sich Self-Consistency (mehrfach fragen, Mehrheit nehmen)?
 options:
-- Für freie Texte wie Marketing-Mails oder Blogbeiträge
-- Für vergleichbare Antworten wie Kategorie, Zahl, kurzer Fakt
-- Nur in Kombination mit Temperatur 0
 - Um die Kosten pro Aufgabe zu senken
+- Für vergleichbare Antworten wie Kategorie, Zahl, kurzer Fakt
+- Für freie Texte wie Marketing-Mails, Blogbeiträge oder Zusammenfassungen
+- Nur in Kombination mit Temperatur 0
 answer:
 - 1
 explanation: Abstimmen geht nur, wenn Antworten vergleichbar sind; bei freien Texten entscheidet ein Prüfer. Die Kosten steigen linear mit der Zahl der Durchläufe, und Temperatur 0 würde gerade die Vielfalt verhindern (und ist in API-Version 2026-10-21 ohnehin nicht mehr zulässig).

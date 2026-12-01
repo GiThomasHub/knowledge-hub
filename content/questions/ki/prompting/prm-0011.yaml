@@ -9,8 +9,8 @@ question: Was lernst du daraus?
 options:
 - Das Schema ist falsch definiert und muss enger werden.
 - Ein Schema sichert die Form, nicht die inhaltliche Richtigkeit.
-- Structured Outputs funktionieren generell nicht zuverlässig.
 - Das Feld sollte als float statt als int definiert sein.
+- Structured Outputs funktionieren generell nicht zuverlässig.
 answer:
 - 1
 explanation: 'Das Schema hat seinen Job gemacht: Form und Wertebereich stimmen. Inhaltliche Richtigkeit braucht zusätzlich Validatoren, Fundstellen und den Vergleich mit der Quelle. Structured Outputs funktionieren hier ja korrekt, und der Datentyp ändert nichts am falschen Wert.'

@@ -8,8 +8,8 @@ question: Warum pinnt man Fremd-Actions auf den vollen Commit-SHA statt auf ein 
 options:
 - Weil SHA-Pinning die Workflows messbar schneller macht
 - Weil ein Tag verschoben werden kann, ein SHA nicht
-- Weil Tags in privaten Repos nicht funktionieren
 - Weil Dependabot keine Tags aktualisieren kann
+- Weil Tags in privaten Repos nicht funktionieren
 answer:
 - 1
 explanation: Ein kompromittiertes oder verschobenes Tag liefert plötzlich anderen Code – mit den Rechten und Secrets deines Workflows. Der SHA zeigt immer auf denselben Code. Geschwindigkeit und Plan spielen keine Rolle, und Dependabot kann sowohl Tags als auch SHAs aktualisieren.

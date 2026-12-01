@@ -6,9 +6,9 @@ level: L1
 type: multi
 question: Welche Kategorien sind in den OWASP Top 10:2025 neu? (mehrere richtig)
 options:
-- Software Supply Chain Failures
-- Broken Access Control
 - Mishandling of Exceptional Conditions
+- Broken Access Control
+- Software Supply Chain Failures
 - Injection
 answer:
 - 0

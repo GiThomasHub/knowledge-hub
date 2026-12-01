@@ -6,15 +6,15 @@ level: L3
 type: multi
 question: Welche Angaben gehören in ein Agenten-Inventar? (Mehrere richtig)
 options:
+- Welcher Schlüssel oder Service-Account verwendet wird und wann er abläuft
+- Die Trainingsdaten des zugrunde liegenden Modells
 - Der verantwortliche Owner
 - Die Werkzeuge und MCP-Server, die der Agent aufrufen darf
 - Wer den Agenten wie schnell abschalten kann
-- Die Trainingsdaten des zugrunde liegenden Modells
-- Welcher Schlüssel oder Service-Account verwendet wird und wann er abläuft
 answer:
 - 0
-- 1
 - 2
+- 3
 - 4
 explanation: Owner, Werkzeuge, Stopp-Mechanismus und Schlüssel sind Kern des Inventars; sie machen Freigabe, Rechtevergabe und Reaktion bei Vorfällen möglich. Die Trainingsdaten des Modells liegen beim Modellanbieter und sagen nichts darüber, was der Agent in deinem Unternehmen darf.
 source: ki-beratung/agenten-inventar-und-governance#was-ins-inventar-gehoert

@@ -7,12 +7,12 @@ type: scenario
 situation: 'Ein Kunde lässt Claude Code im Devcontainer mit --dangerously-skip-permissions an einem internen Repo arbeiten. Ein Teamleiter sagt: «Im Container kann ja nichts passieren, Reviews der Agent-Änderungen brauchen wir nicht mehr.»'
 question: Welche Antwort ist fachlich richtig?
 options:
-- Stimmt – der Container schützt Rechner und Projekt vollständig.
 - Falsch – das eingehängte Projekt ist ungeschützt; Git, Reviews, Firewall bleiben nötig.
 - Stimmt – solange der Container nicht als root läuft.
 - Falsch – der Container ist überflüssig, weil das Flag alle Prüfungen ersetzt.
+- Stimmt – der Container schützt Rechner und Projekt vollständig, auch im Bypass-Modus ohne Rückfragen.
 answer:
-- 1
+- 0
 explanation: 'Der Container schützt den Rest des Rechners, nicht den eingehängten Projektordner: Der Bind Mount ist echt, der Agent kann dort alles ändern oder löschen, und ohne Egress-Firewall alles im Container Erreichbare nach aussen senden – laut Anthropic auch die Claude-Code-Zugangsdaten. Kein root ist eine Voraussetzung für das Flag, kein Schutz für das Projekt. Und das Flag schaltet Prüfungen ab, statt sie zu ersetzen.'
 source: container/haerten-und-ki-agenten#wogegen-ein-container-nicht-schuetzt
 status: reviewed

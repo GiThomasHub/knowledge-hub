@@ -6,10 +6,10 @@ level: L2
 type: single
 question: Ein Skill `review` liegt sowohl in `~/.claude/skills/` als auch im Projekt unter `.claude/skills/`. Welcher läuft bei /review in Claude Code (laut Doku, Stand 27.11.2026)?
 options:
-- Der Projekt-Skill, weil er spezifischer ist
+- Keiner – Claude Code meldet einen Namenskonflikt
 - Der persönliche Skill aus ~/.claude/skills/
 - Beide nacheinander, zuerst der persönliche
-- Keiner – Claude Code meldet einen Namenskonflikt
+- Der Projekt-Skill, weil er spezifischer ist
 answer:
 - 1
 explanation: 'Die Doku legt fest: Enterprise vor persönlich, persönlich vor Projekt. Die Intuition «spezifischer gewinnt» stimmt bei Skills nicht. Beide nacheinander oder eine Fehlermeldung gibt es nicht; nur Plugin-Skills umgehen Konflikte über ihren Namensraum.'

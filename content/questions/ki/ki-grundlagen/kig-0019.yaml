@@ -6,15 +6,15 @@ level: L4
 type: multi
 question: Welche Fragen eignen sich, um AI-Washing bei einem Anbieter zu erkennen? (mehrere richtig)
 options:
-- Welche Technik genau steckt dahinter – Regeln, klassisches ML oder welches Sprachmodell?
-- Wie wurde die Qualität gemessen, auf welchen Daten, mit welcher Fehlerquote?
-- Können wir eine Demo mit unseren eigenen Daten sehen?
 - Wie viele Kunden nutzen das Produkt bereits?
+- Können wir eine Demo mit unseren eigenen Daten sehen?
+- Wie wurde die Qualität gemessen, auf welchen Daten, mit welcher Fehlerquote?
+- Welche Technik genau steckt dahinter – Regeln, klassisches ML oder welches Sprachmodell?
 - Was passiert bei einem Fehler, und wer merkt ihn?
 answer:
-- 0
 - 1
 - 2
+- 3
 - 4
 explanation: Technik, Messung, eigene Daten und Fehlerbehandlung prüfen die Substanz der KI-Behauptung. Kundenzahlen sagen etwas über Verbreitung, aber nichts darüber, ob die KI tut, was versprochen wird.
 source: ki-grundlagen/llm-fuers-management#ai-washing-erkennen

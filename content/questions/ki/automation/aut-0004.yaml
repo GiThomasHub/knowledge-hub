@@ -6,14 +6,14 @@ level: L2
 type: multi
 question: Was gehört in einen guten GitHub-Actions-Workflow für einen wöchentlichen Agenten-Lauf? (mehrere richtig)
 options:
-- '`workflow_dispatch` zusätzlich zum Zeitplan'
-- '`timeout-minutes` für den Job'
 - Der API-Key direkt im YAML, damit er sicher gefunden wird
-- '`permissions` nur so weit wie nötig'
+- '`timeout-minutes` für den Job'
 - '`concurrency`, damit nie zwei Läufe gleichzeitig arbeiten'
+- '`permissions` nur so weit wie nötig'
+- '`workflow_dispatch` zusätzlich zum Zeitplan'
 answer:
-- 0
 - 1
+- 2
 - 3
 - 4
 explanation: Ein Knopf zum Testen, eine harte Zeitgrenze, minimale Rechte und gesperrte Gleichzeitigkeit machen den Lauf testbar und sicher. Der Schlüssel gehört in die Repo-Secrets, nie ins YAML.

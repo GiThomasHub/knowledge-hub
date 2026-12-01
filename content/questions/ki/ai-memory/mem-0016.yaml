@@ -7,12 +7,12 @@ type: scenario
 situation: Nach der Einführung von Reranking steigt der Durchschnitt von 82 % auf 85 %. In der Kategorie «Tabellen in PDFs» liegt das System aber nur bei 40 %.
 question: Was folgt daraus?
 options:
-- Alles gut – der Durchschnitt ist gestiegen, das Reranking wirkt.
 - Wohl ein Lade- und Chunking-Problem bei Tabellen – dort ansetzen, nachmessen.
 - Das Reranking rückgängig machen, weil es Tabellen offenbar schadet.
 - Auf ein grösseres Sprachmodell wechseln, das Tabellen besser liest.
+- Alles gut – der Durchschnitt ist gestiegen, also wirkt das Reranking und es ist nichts zu tun.
 answer:
-- 1
+- 0
 explanation: Ergebnisse pro Kategorie zeigen, wo der Hebel liegt. Zerrissene Tabellen sind ein typisches Lade- und Chunking-Problem, das weder Reranking noch ein grösseres Modell löst.
 source: ai-memory/rag-messen#mit-dem-testset-optimieren
 status: reviewed

@@ -7,12 +7,12 @@ type: scenario
 situation: Eine Entwicklerin hat versehentlich einen API-Schlüssel in ein Repo committet und den Commit einen Tag später wieder gelöscht. Das Repo war in dieser Zeit für die ganze Firma sichtbar.
 question: Wie gehst du vor?
 options:
-- Nichts weiter, der Commit wurde ja gelöscht.
 - Die Historie per Force-Push bereinigen und den Schlüssel weiterverwenden.
-- Schlüssel als kompromittiert behandeln, rotieren und die Nutzung prüfen.
 - Nur ein Ausgabenlimit setzen und den Schlüssel unverändert weiterverwenden.
+- Nichts weiter, der Commit wurde ja gelöscht.
+- Schlüssel als kompromittiert behandeln, rotieren und die Nutzung prüfen.
 answer:
-- 2
+- 3
 explanation: 'Ein Schlüssel, der einmal im Repo stand, gilt als kompromittiert, auch wenn der Commit gelöscht wurde: Kopien, Klone und Caches bleiben bestehen. Deshalb rotieren und die Nutzung auf Auffälligkeiten prüfen. Eine bereinigte Historie holt bereits gelesene Schlüssel nicht zurück. Ein Ausgabenlimit begrenzt zwar den Schaden, lässt den Schlüssel aber weiter in fremden Händen.'
 source: ai-security/llmjacking#ein-vorgehen-in-vier-schritten
 status: reviewed

@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Was tut ein Angreifer-Framework wie `exploit_agent`, das die Google Threat Intelligence Group im November 2026 beschreibt?
 options:
-- Es errät Passwörter durch systematisches Durchprobieren von Wörterbüchern, ohne den Code der Zielsysteme zu betrachten.
 - Es verschlüsselt die Dateien eines Opfers und fordert Lösegeld, sobald ein Hersteller einen Patch veröffentlicht.
 - Es vergleicht Code vor und nach einer Patch-Ankündigung, findet die Lücke und führt selbst entwickelte Exploits aus.
+- Es errät Passwörter durch systematisches Durchprobieren von Wörterbüchern, ohne den Code der Zielsysteme zu betrachten.
 - Es fälscht Zertifikate, damit gepatchte Systeme dem Angreifer als vertrauenswürdig erscheinen und Updates blockieren.
 answer:
-- 2
+- 1
 explanation: Das Framework automatisiert Patch-Diffing und Exploit-Entwicklung ohne menschliches Zutun (GTIG, 16.11.2026). Passwort-Raten ist ein anderer Angriffsweg, der keinen Code vergleicht. Ransomware verschlüsselt Daten und hängt nicht am Patch-Zeitpunkt. Zertifikatsfälschung betrifft das Vertrauen in Verbindungen, nicht die Auswertung von Patches.
 source: ai-security/ki-beschleunigte-angriffe#wie-ein-n-day-entsteht
 status: reviewed

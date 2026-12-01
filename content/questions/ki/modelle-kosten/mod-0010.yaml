@@ -6,11 +6,11 @@ level: L2
 type: multi
 question: Welche Aussagen zur Batch-Verarbeitung stimmen (Stand 27.11.2026)? (mehrere richtig)
 options:
+- Sie lässt sich mit Prompt Caching kombinieren.
 - Sie gibt 50 % Rabatt auf Ein- und Ausgabe.
-- Die meisten Batches sind in unter einer Stunde fertig, spätestens nach 24 Stunden.
 - Sie eignet sich für einen Live-Chat mit Kundinnen.
 - Ein Batch kann bis zu 100 000 Anfragen enthalten.
-- Sie lässt sich mit Prompt Caching kombinieren.
+- Die meisten Batches sind in unter einer Stunde fertig, spätestens nach 24 Stunden.
 answer:
 - 0
 - 1

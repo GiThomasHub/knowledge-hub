@@ -6,9 +6,9 @@ level: L1
 type: multi
 question: Welche Aussagen zu MCP stimmen? (mehrere richtig)
 options:
-- MCP ist ein offener Standard, damit ein Server von vielen KI-Anwendungen genutzt werden kann.
 - Ein MCP-Server kann Tools, Resources und Prompts anbieten.
 - Ein Connector in der Claude-App ist technisch meist ein MCP-Server.
+- MCP ist ein offener Standard, damit ein Server von vielen KI-Anwendungen genutzt werden kann.
 - Ein lokaler MCP-Server läuft in einer Sandbox ohne Zugriff auf deine Dateien.
 - MCP funktioniert nur mit Claude.
 answer:

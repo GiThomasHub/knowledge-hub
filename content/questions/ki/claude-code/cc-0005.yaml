@@ -6,12 +6,12 @@ level: L1
 type: single
 question: In welchem Rechte-Modus liest Claude nur und erstellt einen Plan, ohne etwas zu ändern?
 options:
-- acceptEdits
-- plan
 - auto
 - dontAsk
+- acceptEdits
+- plan
 answer:
-- 1
+- 3
 explanation: Im Plan-Modus liest Claude und plant, ändert aber nichts – ideal zum Erkunden. acceptEdits erlaubt Dateiänderungen ohne Rückfrage, auto lässt fast alles mit Hintergrundprüfung zu, und dontAsk erlaubt nur vorab freigegebene Werkzeuge.
 source: claude-code/befehle-und-modi#die-rechte-modi
 status: reviewed

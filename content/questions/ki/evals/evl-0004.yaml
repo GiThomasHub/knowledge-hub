@@ -7,14 +7,14 @@ type: multi
 question: Was gehört zu einem guten Testset? (mehrere richtig)
 options:
 - Aufgaben aus echten Fehlern und Support-Fällen
-- Zu jeder Aufgabe eine Referenzlösung
 - Fälle, in denen etwas passieren soll, und Fälle, in denen nicht
 - Möglichst dieselben Fälle wie die Beispiele im Prompt
+- Zu jeder Aufgabe eine Referenzlösung
 - Kategorie und Herkunft pro Aufgabe
 answer:
 - 0
 - 1
-- 2
+- 3
 - 4
 explanation: Echte, ausgewogene Fälle mit Referenz und Metadaten machen das Testset aussagekräftig. Fälle aus dem Prompt würden nur Abschreiben messen.
 source: evals/testset-und-grader#aufgaben-sammeln

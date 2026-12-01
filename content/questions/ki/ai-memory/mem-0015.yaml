@@ -6,15 +6,15 @@ level: L3
 type: multi
 question: Was gehört in ein gutes RAG-Testset? (mehrere richtig)
 options:
-- Echte Fragen aus Tickets, Mails und Gesprächen
-- Zu jeder Frage die Soll-Quellen
+- Kategorien, um Ergebnisse pro Bereich zu sehen
 - Fragen, auf die es im Bestand keine Antwort gibt
 - Nur Fragen, die das System heute schon gut beantwortet
-- Kategorien, um Ergebnisse pro Bereich zu sehen
+- Echte Fragen aus Tickets, Mails und Gesprächen
+- Zu jeder Frage die Soll-Quellen
 answer:
 - 0
 - 1
-- 2
+- 3
 - 4
 explanation: Echte Fragen, Soll-Quellen, Negativfälle und Kategorien machen das Testset aussagekräftig. Nur einfache Fälle würden Schwächen verstecken.
 source: ai-memory/rag-messen#das-testset

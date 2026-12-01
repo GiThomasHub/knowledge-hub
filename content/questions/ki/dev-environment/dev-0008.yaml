@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Welcher Befehl gehört in die CI und in den Container, damit dort exakt die getesteten Versionen installiert werden?
 options:
-- pip install -r requirements.txt
 - uv sync
-- uv sync --locked
 - uv lock --upgrade
+- pip install -r requirements.txt
+- uv sync --locked
 answer:
-- 2
+- 3
 explanation: --locked bricht ab, wenn uv.lock nicht zur pyproject.toml passt, statt den Lock still anzupassen. uv sync ohne Flag darf den Lock aktualisieren, uv lock --upgrade holt bewusst neue Versionen, und requirements.txt ist eine zweite, leicht abweichende Quelle.
 source: dev-environment/python-projekt-uv#der-alltag-mit-uv
 status: reviewed

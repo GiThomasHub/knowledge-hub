@@ -6,11 +6,11 @@ level: L2
 type: multi
 question: Welche Regeln halten Memory gesund? (mehrere richtig)
 options:
-- Was immer geladen wird, bleibt unter rund 200 Zeilen
+- 'Regelmässig konsolidieren: Duplikate, Widersprüche, Veraltetes'
 - Jeder Eintrag hat Datum und Quelle
 - Der Agent schreibt Bewährtes direkt in die CLAUDE.md, ohne Rückfrage
+- Was immer geladen wird, bleibt unter rund 200 Zeilen
 - Ändert sich ein Fakt, wird er ersetzt statt ergänzt; die alte Fassung bleibt in Git
-- 'Regelmässig konsolidieren: Duplikate, Widersprüche, Veraltetes'
 answer:
 - 0
 - 1

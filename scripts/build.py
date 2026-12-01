@@ -327,6 +327,68 @@ def check_question_logic(q, where):
         warn(f"{where}: Bezug auf Position oder Sammeloption («{m.group(0)}») – Optionen werden gemischt")
 
 
+def check_balance(questions):
+    """Warnt, wenn Antwortpositionen oder Optionslängen die Lösung verraten.
+
+    Stichproben pro Thema sind klein (rund 10 Fragen), darum gelten die engen
+    Schwellen nur für alle Fragen zusammen; pro Thema nur eine grobe Grenze.
+    """
+    from collections import Counter
+
+    single = [q for q in questions
+              if q.get("type") in ("single", "scenario") and len(q.get("answer", [])) == 1
+              and q["answer"][0] < len(q.get("options", []))]
+    if len(single) >= 20:
+        pos = Counter(q["answer"][0] for q in single)
+        n_pos = max(len(q["options"]) for q in single)
+        for i in range(n_pos):
+            share = pos.get(i, 0) / len(single)
+            if share > 0.35 or share < 0.15:
+                warn(f"Antwortpositionen schief: Position {i + 1} ist bei {share:.0%} der "
+                     f"{len(single)} Einfach-/Szenariofragen richtig (erwartet rund {1 / n_pos:.0%}) – "
+                     "Optionen mischen")
+        by_topic: dict[str, list[int]] = {}
+        for q in single:
+            by_topic.setdefault(q["topic"], []).append(q["answer"][0])
+        for topic, ans in sorted(by_topic.items()):
+            if len(ans) >= 8:
+                i, cnt = Counter(ans).most_common(1)[0]
+                if cnt / len(ans) >= 0.75:
+                    warn(f"Thema {topic}: Position {i + 1} ist bei {cnt} von {len(ans)} Fragen richtig – "
+                         "Optionen mischen")
+        longest = 0
+        for q in single:
+            lens = [len(str(o)) for o in q["options"]]
+            c = q["answer"][0]
+            others = max(l for k, l in enumerate(lens) if k != c)
+            if lens[c] >= 40 and lens[c] > others:
+                longest += 1
+        if longest / len(single) > 0.40:
+            warn(f"Längste Option ist bei {longest / len(single):.0%} der {len(single)} Einfach-/Szenariofragen "
+                 "die richtige (Zufall: rund 25 %) – falsche Optionen ausführlicher formulieren")
+
+    multi = [q for q in questions if q.get("type") == "multi" and q.get("options")]
+    if len(multi) >= 20:
+        total: Counter = Counter()
+        right: Counter = Counter()
+        for q in multi:
+            for i in range(len(q["options"])):
+                total[i] += 1
+            for a in q["answer"]:
+                right[a] += 1
+        rates = {i: right[i] / total[i] for i in total if total[i] >= 20}
+        if rates and max(rates.values()) - min(rates.values()) > 0.25:
+            lo, hi = min(rates, key=rates.get), max(rates, key=rates.get)
+            warn(f"Mehrfachfragen: Option {hi + 1} ist zu {rates[hi]:.0%} richtig, Option {lo + 1} nur zu "
+                 f"{rates[lo]:.0%} – Optionen mischen")
+
+    tf = [q for q in questions if q.get("type") == "true_false" and len(q.get("answer", [])) == 1]
+    if len(tf) >= 10:
+        false_share = sum(1 for q in tf if q["answer"][0] == 1) / len(tf)
+        if false_share > 0.75 or false_share < 0.25:
+            warn(f"Wahr/Falsch unausgewogen: {false_share:.0%} der {len(tf)} Aussagen sind falsch")
+
+
 def cross_check(data):
     comps, lessons, topics = data["competencies"], data["lessons"], data["topics"]
     for lid, l in lessons.items():
@@ -453,6 +515,7 @@ def main():
 
     data = load_all()
     cross_check(data)
+    check_balance(data["questions"])
     rows, queue = coverage(data)
     rep = report(rows, queue)
 

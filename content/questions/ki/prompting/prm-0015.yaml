@@ -6,9 +6,9 @@ level: L3
 type: single
 question: Ein Agent sprengt bei langen Aufgaben das Kontextfenster, weil alte Log-Ausgaben mitgeschleppt werden. Was ist der empfohlene erste Hebel?
 options:
-- Den ganzen Verlauf regelmässig zusammenfassen lassen
-- Alte Werkzeug-Ergebnisse durch kurze Platzhalter ersetzen
 - Den Verlauf vorne abschneiden (Sliding Window)
+- Alte Werkzeug-Ergebnisse durch kurze Platzhalter ersetzen
+- Den ganzen Verlauf regelmässig zusammenfassen lassen
 - Auf ein Modell mit grösserem Kontextfenster wechseln
 answer:
 - 1

@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Du schreibst `"Read(/secrets/**)"` als Deny in `~/.claude/settings.json`. Was sperrst du damit?
 options:
+- Gar nichts – die Syntax ist ungültig
+- Den Ordner ~/.claude/secrets
 - Den absoluten Ordner /secrets
 - Den Ordner secrets im aktuellen Projekt
-- Den Ordner ~/.claude/secrets
-- Gar nichts – die Syntax ist ungültig
 answer:
-- 2
+- 1
 explanation: 'Ein führender einzelner Slash ist relativ zur Settings-Datei – in den User-Settings also ~/.claude. Für absolute Pfade braucht es zwei Slashes: `Read(//secrets/**)`.'
 source: ai-security/permissions#pfad-syntax-die-haeufigste-fehlerquelle
 status: reviewed

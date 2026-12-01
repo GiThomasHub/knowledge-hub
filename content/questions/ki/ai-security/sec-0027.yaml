@@ -6,12 +6,12 @@ level: L4
 type: single
 question: Ein Anwalt möchte Mandantendokumente mit Claude zusammenfassen und nutzt dafür sein privates Max-Abo. Was ist die zutreffende Einschätzung?
 options:
+- Zulässig, solange der Auto Mode ausgeschaltet ist.
 - Unproblematisch, da Max ein bezahltes Abo ist.
 - Ungeeignet – Konsumentenkonto; Berufsgeheimnis braucht mehr.
-- Zulässig, solange der Auto Mode ausgeschaltet ist.
 - Zulässig, wenn die Dokumente in einem Devcontainer liegen.
 answer:
-- 1
+- 2
 explanation: 'Pro und Max sind Konsumentenkonten, auch für Claude Code. Berufsgeheimnisse (Art. 321 StGB) und Kundendaten gehören nie über ein Konsumentenkonto: vorher rechtlich abklären, mindestens ein kommerzielles Konto mit DPA, Anonymisierung oder ein lokales Modell. Technische Isolation ändert nichts daran, was das Modell liest.'
 source: ai-security/datenfrage-schweiz#der-entscheidungsweg
 status: reviewed

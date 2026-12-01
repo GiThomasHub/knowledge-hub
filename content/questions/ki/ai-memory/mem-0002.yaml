@@ -7,14 +7,14 @@ type: multi
 question: 'Ordne richtig zu: Welche Beispiele sind prozedurales Gedächtnis? (mehrere richtig)'
 options:
 - Eine CLAUDE.md mit Projektregeln
+- Eine Checkliste für Code-Reviews
 - Ein Skill mit einem Ablauf für Offerten
 - Das Protokoll der Sitzung von gestern
 - Die Notiz «Anna will knappe Antworten»
-- Eine Checkliste für Code-Reviews
 answer:
 - 0
 - 1
-- 4
+- 2
 explanation: 'Prozedural ist Wissen darüber, wie man etwas tut: Regeln, Abläufe, Checklisten. Ein Sitzungsprotokoll ist episodisch, eine Präferenz semantisch.'
 source: ai-memory/kurz-und-langzeit#vier-gedaechtnistypen
 status: reviewed

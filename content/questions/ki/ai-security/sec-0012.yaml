@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Die Bash-Sandbox ist aktiv, sonst mit Standardwerten. Claude führt `cat ~/.ssh/id_ed25519` aus. Was passiert?
 options:
-- Der Befehl scheitert, weil die Sandbox das Home sperrt.
 - Die Datei ist lesbar – Lesen ist fast überall erlaubt.
 - Der Befehl braucht Netzwerk und wird darum blockiert.
 - Die Sandbox fragt bei jedem Lesezugriff nach.
+- Der Befehl scheitert, weil die Sandbox das Home sperrt.
 answer:
-- 1
+- 0
 explanation: 'Defaults der Sandbox: Schreiben nur im Arbeitsordner, Netz nur über den Proxy – aber Lesen fast überall, inklusive ~/.ssh und ~/.aws/credentials. Lesesperren (`denyRead`) musst du selbst setzen.'
 source: ai-security/sandbox#die-defaults-und-warum-sie-nicht-reichen
 status: reviewed

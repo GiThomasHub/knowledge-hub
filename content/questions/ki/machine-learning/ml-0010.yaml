@@ -6,9 +6,9 @@ level: L3
 type: single
 question: Ein Modell erreicht 98 % im Training und 61 % im Test. Welche Massnahme passt am besten?
 options:
-- Ein noch komplexeres Modell wählen
-- Vereinfachen oder regularisieren, mit Cross-Validation prüfen
 - Den Testsatz anpassen, bis er dem Training ähnlicher ist
+- Vereinfachen oder regularisieren, mit Cross-Validation prüfen
+- Ein noch komplexeres Modell wählen
 - Mehr Merkmale hinzufügen
 answer:
 - 1

@@ -6,12 +6,12 @@ level: L2
 type: single
 question: Eine Rolle mit Aufwand high liefert regelmässig abgeschnittene JSON-Antworten mit stop_reason max_tokens. Was ist die wahrscheinlichste Ursache?
 options:
-- Das Modell kann bei hohem Aufwand kein gültiges JSON erzeugen
-- max_tokens ist zu klein, weil es auch die Denk-Tokens enthält
-- Der Prompt ist zu kurz und lässt das Format offen
 - Das Kontextfenster ist voll und schneidet die Antwort ab
+- Das Modell kann bei hohem Aufwand kein gültiges JSON erzeugen
+- Der Prompt ist zu kurz und lässt das Format offen
+- max_tokens ist zu klein, weil es auch die Denk-Tokens enthält
 answer:
-- 1
+- 3
 explanation: max_tokens begrenzt die gesamte Ausgabe inklusive Denken. Bei hohem Aufwand bleibt dann zu wenig Platz für die Antwort. Ein volles Kontextfenster würde zu einem anderen Fehler führen.
 source: modelle-kosten/modell-pro-aufgabe#max-tokens-die-obergrenze-der-ausgabe
 status: reviewed

@@ -6,12 +6,12 @@ level: L3
 type: single
 question: Warum gilt Q4_K_M als übliche Standard-Empfehlung für lokale Modelle?
 options:
-- Weil es die beste Qualität aller Quantisierungsstufen liefert
-- Weil es rund drei Viertel Speicher spart bei wenig Qualitätsverlust
 - Weil es als einzige Stufe auf Apple Silicon läuft
+- Weil es die beste Qualität aller Quantisierungsstufen liefert
 - Weil Ollama Q8 und FP16 nicht unterstützt
+- Weil es rund drei Viertel Speicher spart bei wenig Qualitätsverlust
 answer:
-- 1
+- 3
 explanation: Q4_K_M ist der Kompromiss aus grosser Speicherersparnis und geringem Qualitätsverlust. Die beste Qualität liefern höhere Präzisionen wie Q8 oder FP16, die Ollama ebenfalls unterstützt; an Apple Silicon ist die Stufe nicht gebunden.
 source: lokale-llms/vram-und-quantisierung#quantisierungsstufen
 status: reviewed

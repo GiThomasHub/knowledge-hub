@@ -6,10 +6,10 @@ level: L2
 type: multi
 question: Welche Aussagen zu Reasoning- und Negativbeispielen stimmen? (mehrere richtig)
 options:
-- Ein Reasoning-Beispiel zeigt Eingabe, eine kurze Überlegung und die Ausgabe.
-- Bei Modellen mit adaptivem Denken sollten Reasoning-Beispiele möglichst lange Rechenwege enthalten.
-- Ein Negativbeispiel mit Begründung kann eine Grenze schärfer ziehen als viele Regeln.
 - Reasoning-Beispiele lehren die Entscheidungsregel, nicht nur die Form.
+- Bei Modellen mit adaptivem Denken sollten Reasoning-Beispiele möglichst lange Rechenwege enthalten.
+- Ein Reasoning-Beispiel zeigt Eingabe, eine kurze Überlegung und die Ausgabe.
+- Ein Negativbeispiel mit Begründung kann eine Grenze schärfer ziehen als viele Regeln.
 answer:
 - 0
 - 2

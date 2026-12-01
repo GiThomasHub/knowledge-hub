@@ -6,10 +6,10 @@ level: L1
 type: single
 question: Woraus besteht eine Eval?
 options:
-- Aus einem Prompt, einem Modell und einer Temperatur
+- Aus einer Umfrage bei den Nutzerinnen und Nutzern
 - Aus Aufgabe, Grader und Ergebnis (Quote)
 - Aus einem Dashboard mit Kosten und Latenz
-- Aus einer Umfrage bei den Nutzerinnen und Nutzern
+- Aus einem Prompt, einem Modell und einer Temperatur
 answer:
 - 1
 explanation: 'Eine Eval ist ein Test: Aufgabe mit Erfolgskriterium, Grader, der das Ergebnis bewertet, und die daraus entstehende Quote. Dashboards gehören zur Observability, Umfragen ergänzen, ersetzen aber keine Messung.'

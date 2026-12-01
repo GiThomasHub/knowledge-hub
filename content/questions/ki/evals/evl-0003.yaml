@@ -6,9 +6,9 @@ level: L1
 type: single
 question: Was ist der Unterschied zwischen Capability- und Regression-Evals?
 options:
-- Capability-Evals prüfen Kosten, Regression-Evals prüfen Qualität.
-- Capability misst Neues (Quote anfangs tief), Regression sichert Bestehendes.
 - Es gibt keinen Unterschied, die Begriffe sind gleichbedeutend.
+- Capability misst Neues (Quote anfangs tief), Regression sichert Bestehendes.
+- Capability-Evals prüfen vor allem die Kosten, Regression-Evals prüfen die Qualität.
 - Regression-Evals laufen nur einmal, kurz vor dem Produktivstart.
 answer:
 - 1

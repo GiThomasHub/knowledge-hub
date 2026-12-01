@@ -6,12 +6,12 @@ level: L2
 type: single
 question: 'Du sagst Claude: «Denk daran, wir nutzen immer pnpm.» Wo landet das standardmässig?'
 options:
-- In der Projekt-CLAUDE.md, damit das ganze Team davon profitiert
 - In deinem Auto Memory – nur auf deinem Rechner
-- In der .claude/settings.json als neue Projekteinstellung
 - Nirgends, es gilt nur bis zum Ende dieser Session
+- In der .claude/settings.json als neue Projekteinstellung
+- In der Projekt-CLAUDE.md, damit das ganze Team davon profitiert
 answer:
-- 1
+- 0
 explanation: Auto Memory ist Claudes eigenes, maschinenlokales Gedächtnis pro Repository (unter ~/.claude/projects/<projekt>/memory/). Soll das Team profitieren, muss die Regel ausdrücklich in die CLAUDE.md und committet werden. settings.json enthält Einstellungen, keine solchen Notizen, und ohne Memory wäre es tatsächlich nur für diese Session.
 source: claude-code/claude-md#auto-memory-was-claude-sich-selbst-merkt
 status: reviewed

@@ -6,11 +6,11 @@ level: L1
 type: multi
 question: Warum brauchen gerade LLM-Systeme systematische Messung? (mehrere richtig)
 options:
-- Dieselbe Eingabe kann leicht unterschiedliche Ausgaben ergeben.
-- Eine Änderung am Prompt kann andere Fälle unbemerkt verschlechtern.
-- Falsche Antworten klingen oft plausibel.
-- LLMs sind immer deterministisch, darum reicht ein Testlauf.
 - Neue Modellversionen können sich anders verhalten.
+- Falsche Antworten klingen oft plausibel.
+- Eine Änderung am Prompt kann andere Fälle unbemerkt verschlechtern.
+- LLMs sind immer deterministisch, darum reicht ein Testlauf.
+- Dieselbe Eingabe kann leicht unterschiedliche Ausgaben ergeben.
 answer:
 - 0
 - 1

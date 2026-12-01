@@ -7,9 +7,9 @@ type: single
 question: Was versteht man unter LLMjacking?
 options:
 - Missbrauch gestohlener Zugangsdaten zu LLM-Diensten auf Kosten des Kontoinhabers.
-- Das Einschleusen von Anweisungen in Eingaben, damit ein Modell seine Regeln ignoriert.
 - Das Trainieren eines Modells mit geschützten Daten ohne Erlaubnis der Rechteinhaber.
 - Das Mitlesen von Antworten eines Modells auf dem Übertragungsweg zum Nutzer.
+- Das Einschleusen von Anweisungen in Eingaben, damit ein Modell seine Regeln ignoriert.
 answer:
 - 0
 explanation: LLMjacking (Begriff von Sysdig, 2024) bezeichnet den Missbrauch gestohlener Zugangsdaten zu LLM-Diensten; der Zugang wird genutzt oder weiterverkauft, die Kosten trägt der Kontoinhaber. Das Einschleusen von Anweisungen ist Prompt Injection, das Training mit geschützten Daten ein Urheberrechtsthema, das Mitlesen auf dem Übertragungsweg ein Angriff auf die Verbindung.

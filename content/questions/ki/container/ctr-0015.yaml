@@ -8,8 +8,8 @@ question: Wozu dient im Devcontainer ein Docker-Volume auf /home/vscode/.claude?
 options:
 - Damit Claude Code im Container auf alle Projekte des Hosts zugreifen kann
 - Damit Login und Einstellungen ein «Rebuild Container» überleben
-- Damit die SSH-Schlüssel des Hosts im Container verfügbar sind
 - Damit Claude Code dank Cache schneller startet
+- Damit die SSH-Schlüssel des Hosts im Container verfügbar sind
 answer:
 - 1
 explanation: Ein Rebuild wirft den Container samt beschreibbarer Schicht weg; ein Volume bleibt. Darum landet der Login dort. Zugriff auf andere Projekte wäre das Gegenteil von Isolation, SSH-Schlüssel gehören nie in den Container (Agent-Forwarding stattdessen), und mit der Startzeit hat das Volume nichts zu tun.

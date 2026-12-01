@@ -8,9 +8,9 @@ situation: Ein Treuhandbüro will jeden Morgen einen personalisierten Marktberic
 question: Welche Betriebsform passt am besten?
 options:
 - Claude Code im Terminal auf dem Laptop der Teamleiterin, per Cron gestartet
-- Eine Claude Desktop Scheduled Task auf einem Büro-PC
-- Managed Agents mit Cloud Scheduler oder eine Cloud Scheduled Task
 - Eine VM, auf der jemand jeden Morgen den Befehl von Hand eintippt
+- Managed Agents mit Cloud Scheduler oder eine Cloud Scheduled Task
+- Eine Claude Desktop Scheduled Task auf einem Büro-PC
 answer:
 - 2
 explanation: Kein Rechner soll laufen, es gibt mehrere Empfänger und keine besonders sensiblen Daten – ein verwalteter Cloud-Betrieb passt. Terminal und Desktop-Aufgaben brauchen einen laufenden Rechner, und eine manuelle VM ist keine Automatisierung.
