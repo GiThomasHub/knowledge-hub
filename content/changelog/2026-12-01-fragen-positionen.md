@@ -1,6 +1,6 @@
 ---
 date: 2026-12-01
-title: Fragen: Antwortpositionen gemischt, richtige Option nicht mehr die längste
+title: 'Fragen: Antwortpositionen gemischt, richtige Option nicht mehr die längste'
 kind: korrektur
 ---
 
