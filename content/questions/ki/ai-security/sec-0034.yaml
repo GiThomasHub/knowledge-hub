@@ -8,16 +8,16 @@ question: Welche Massnahmen begrenzen laut der Anthropic-Plattformdokumentation 
 options:
 - Ein Ablaufdatum beim Erstellen des Schlüssels setzen
 - Schlüssel pro Anwendung in einem eigenen Workspace mit Ausgabenlimit führen
-- Den Schlüssel in der README des Repos dokumentieren, damit das Team ihn findet
+- Den Schlüssel in einer .env-Datei ins Repo einchecken, damit alle denselben nutzen
 - Eine IP-Allowlist verwenden (Beta)
 - Die Rolle «Workspace Limited Developer» als alleinige Sicherheitskontrolle einsetzen
 answer:
 - 0
 - 1
 - 3
-explanation: Ablaufdatum, Workspace mit Ausgabenlimit und IP-Allowlist begrenzen die Wirkung eines geleakten Schlüssels. Ein Schlüssel in der README ist selbst ein Leck. Die Workspace-Rolle ist laut Doku keine Sicherheitskontrolle.
+explanation: Ablaufdatum, Workspace mit Ausgabenlimit und IP-Allowlist begrenzen die Wirkung eines geleakten Schlüssels. Ein Schlüssel im Repo ist selbst das Leck und vergrössert den Schaden. Die Workspace-Rolle ist laut Doku keine Sicherheitskontrolle, sie ordnet nur die Arbeit.
 source: ai-security/llmjacking#schaden-begrenzen-kontrollen-der-anthropic-plattform
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session
