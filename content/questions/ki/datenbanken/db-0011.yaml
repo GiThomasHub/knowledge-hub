@@ -15,7 +15,7 @@ answer:
 - 2
 explanation: Jede Serverless-Instanz öffnet eigene Verbindungen; bei Last wird die Grenze erreicht. Ein Pooler wie PgBouncer oder Supavisor teilt wenige echte Verbindungen auf. Eine grössere Tabelle, ein neuer Index oder ein ORM-Wechsel ändern die Zahl der Verbindungen nicht.
 source: datenbanken/zugriff-web-und-code#connection-pooling
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

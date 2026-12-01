@@ -13,9 +13,9 @@ options:
 - Ein Backup in eine leere Testdatenbank einspielen und die App damit prüfen
 answer:
 - 3
-explanation: 'Ein Backup gilt erst, wenn die Wiederherstellung geprobt ist: in eine leere Testdatenbank einspielen und die App damit prüfen. Mehr Kopien, häufigere Backups oder eine andere Dateiendung helfen nicht, wenn sich die Sicherung nicht zurückspielen lässt.'
+explanation: 'Ein Backup gilt erst, wenn die Wiederherstellung geprobt ist: in eine leere Testdatenbank einspielen und die App damit prüfen. Mehr Kopien, häufigere Backups oder ein anderes Dateiformat helfen nicht, wenn sich die Sicherung nicht zurückspielen lässt.'
 source: datenbanken/index-transaktion-migration#backup-und-wiederherstellung
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

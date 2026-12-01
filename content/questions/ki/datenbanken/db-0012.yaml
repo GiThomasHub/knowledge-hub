@@ -6,18 +6,18 @@ level: L2
 type: multi
 question: Welche Praktiken machen den Zugriff einer App auf ihre Datenbank sicherer? (mehrere richtig)
 options:
-- Abfragen mit Platzhaltern und separat übergebenen Werten ausführen
 - Allen Anwendungen der Einfachheit halber das Admin-Konto geben
-- Einen eigenen Datenbankbenutzer pro Anwendung mit minimalen Rechten
+- Abfragen mit Platzhaltern und separat übergebenen Werten ausführen
 - Die Datenbank mit Standardpasswort für alle Adressen offen lassen
+- Einen eigenen Datenbankbenutzer pro Anwendung mit minimalen Rechten
 - Verbindungen mit TLS erzwingen, etwa mit sslmode=require
 answer:
-- 0
-- 2
+- 1
+- 3
 - 4
 explanation: Parametrisierte Abfragen verhindern SQL-Injection, ein eigener Benutzer pro Anwendung begrenzt den Schaden, TLS schützt die Verbindung. Das Admin-Konto für alle Programme und eine offene Datenbank mit Standardpasswort machen den Zugriff dagegen unsicherer.
-source: datenbanken/zugriff-web-und-code
-status: draft
+source: datenbanken/zugriff-web-und-code#parametrisiert-abfragen
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

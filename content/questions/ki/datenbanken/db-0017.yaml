@@ -15,7 +15,7 @@ answer:
 - 1
 explanation: Mit Superuser-Rechten kann der Agent alles, und Inhalte aus der Datenbank können Anweisungen enthalten (Prompt Injection). Richtig wäre eine eigene Rolle mit minimalen Rechten, kein Zugriff auf Produktion und Bestätigung jeder Schreibaktion. Kosten, Antwortzeit und Datentypen sind hier zweitrangig.
 source: datenbanken/datenbanken-fuer-ki#rolle-3-agenten-mit-datenbankzugriff
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

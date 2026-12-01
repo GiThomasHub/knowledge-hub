@@ -14,7 +14,7 @@ answer:
 - 1
 explanation: 'Er enthält das Passwort und ist ein Secret: in eine .env-Datei, die nicht ins Repo gelangt, oder in einen Secret Manager, und nur im Backend verwenden. Im Frontend, im Repo oder in einem Prompt wäre er für Dritte lesbar.'
 source: datenbanken/zugriff-web-und-code#der-verbindungsstring
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

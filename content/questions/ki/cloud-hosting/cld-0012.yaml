@@ -14,7 +14,7 @@ answer:
 - 1
 explanation: Secrets kommen zur Laufzeit hinein, etwa über --set-secrets aus dem Secret Manager. Ein ENV im Dockerfile oder eine mitkopierte .env landen in einer Image-Schicht und sind für jeden lesbar, der das Image zieht – auch wenn eine spätere Zeile die Datei löscht.
 source: cloud-hosting/image-und-deployment#ein-dockerfile-fuer-den-betrieb
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

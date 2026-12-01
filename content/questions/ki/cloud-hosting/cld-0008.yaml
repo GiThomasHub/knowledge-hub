@@ -15,7 +15,7 @@ answer:
 - 2
 explanation: Ohne RLS ist die Tabelle mit dem öffentlichen Publishable Key für alle lesbar. RLS einschalten, enge Policies schreiben und mit einem zweiten Konto testen schliesst die Lücke. Den Publishable Key zu verstecken ist bei einer statischen App unmöglich, und ein Secret Key im Browser würde alles verschlimmern.
 source: cloud-hosting/supabase-und-firebase#supabase-schluessel-und-row-level-security
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

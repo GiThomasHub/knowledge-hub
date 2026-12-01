@@ -15,7 +15,7 @@ answer:
 - 1
 explanation: Workload Identity Federation tauscht ein kurzlebiges GitHub-Token gegen eine zeitlich begrenzte Berechtigung – kein langlebiger Schlüssel, nichts zu rotieren. Ein JSON-Schlüssel als Secret, das Owner-Konto oder ein Schlüssel im Repo schaffen genau das Risiko, das vermieden werden soll.
 source: cloud-hosting/image-und-deployment#automatisch-aus-github-deployen
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

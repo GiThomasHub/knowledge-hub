@@ -14,7 +14,7 @@ answer:
 - 2
 explanation: Ein Speicher-Ereignis legt einen Auftrag in die Warteschlange, ein Worker verarbeitet ihn mit Wiederholung bei Fehlern, die App zeigt das Ergebnis. Eine offene HTTP-Verbindung über Minuten bricht ab, ein Zeitplan verzögert unnötig, und ein Tunnel zum Laptop ist kein Betrieb.
 source: cloud-hosting/trigger-und-events#welcher-ausloeser-wofuer
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

@@ -12,7 +12,7 @@ answer:
 - 0
 explanation: Richtig. Primärschlüssel und unique-Spalten bekommen automatisch einen Index, Fremdschlüssel nicht. Spalten, über die oft verknüpft oder gefiltert wird, brauchen einen eigenen Index.
 source: datenbanken/index-transaktion-migration#index-schneller-finden
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

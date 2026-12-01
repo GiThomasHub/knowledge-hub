@@ -12,7 +12,7 @@ answer:
 - 1
 explanation: Falsch. NoSQL ist ein Sammelbegriff für andere Datenmodelle (Dokument, Key-Value, Graph) und meint heute meist «not only SQL». Für typische Geschäftsdaten mit vielen Beziehungen ist eine relationale Datenbank oft einfacher und sicherer.
 source: datenbanken/was-eine-datenbank-ist#sql-und-nosql
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

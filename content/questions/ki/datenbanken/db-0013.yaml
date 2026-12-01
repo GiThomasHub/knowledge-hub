@@ -15,7 +15,7 @@ answer:
 - 0
 explanation: Kunden, Aufträge und Rechnungen mit klaren Beziehungen und Auswertungen passen zu PostgreSQL, das zudem JSONB für flexible Teile und überall verwaltete Angebote bietet. SQLite ist für einen Nutzer lokal gedacht, Redis ist ein Cache und kein Hauptspeicher, ein Data Warehouse ist für Auswertungen, nicht für Transaktionen einer App.
 source: datenbanken/welche-datenbank#die-entscheidung-in-fuenf-fragen
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

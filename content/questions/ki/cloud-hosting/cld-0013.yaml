@@ -15,7 +15,7 @@ answer:
 - 0
 explanation: 'Viele Absender stellen «mindestens einmal» zu und wiederholen bei Zeitüberschreitung. Die Verarbeitung muss idempotent sein: Ereignis-ID speichern und Duplikate überspringen; dazu schnell antworten und die Arbeit einreihen. Ein grösseres Modell, ein anderer Zeitplan oder mehr Instanzen lösen das Duplikat nicht.'
 source: cloud-hosting/trigger-und-events#der-robuste-webhook-in-fuenf-schritten
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

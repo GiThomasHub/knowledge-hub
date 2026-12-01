@@ -17,7 +17,7 @@ answer:
 - 4
 explanation: Key-Value-Speicher wie Redis eignen sich für Cache und Sitzungen, Graph-Datenbanken für Beziehungsnetze, Vektor-Datenbanken für semantische Suche. Analytische Datenbanken sind für grosse Auswertungen gebaut, nicht für viele kleine Bestellungen einer App; Dokument-Datenbanken sind nicht auf Zeitreihen von Sensoren spezialisiert.
 source: datenbanken/was-eine-datenbank-ist#die-familien-im-ueberblick
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session
