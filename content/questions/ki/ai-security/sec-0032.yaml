@@ -8,14 +8,14 @@ situation: Ein Schweizer Mittelständler spielt Updates für seinen aus dem Inte
 question: Welche Änderung am Patch-Regime ist am passendsten?
 options:
 - Alle Systeme künftig täglich patchen, damit nichts mehr offen bleibt und kein Fenster entsteht.
-- Kritische Updates für internetnahe Systeme binnen 24 Stunden einspielen, den Rest regulär.
+- Den VPN-Zugang auf Schweizer Adressen beschränken und die Updates weiter im Quartalsfenster einspielen.
 - Das Wartungsfenster beibehalten und stattdessen ein KI-basiertes Erkennungswerkzeug anschaffen, das Angriffe meldet.
-- Den VPN-Zugang durch ein Standardpasswort ersetzen, das nur intern bekannt sein soll.
+- Kritische Updates für internetnahe Systeme binnen 24 Stunden einspielen, den Rest regulär.
 answer:
-- 1
-explanation: Das BACS empfiehlt, kritische Updates für Systeme mit Internetzugang so rasch wie möglich, spätestens 24 Stunden nach Veröffentlichung, einzuspielen. Zwei Spuren sind realistisch; alles täglich zu patchen überfordert die meisten Teams. Erkennung hilft, ersetzt aber das Patchen nicht. Standardpasswörter sind einer der Einstiegswege, die das BACS nennt.
+- 3
+explanation: Das BACS empfiehlt, kritische Updates für Systeme mit Internetzugang so rasch wie möglich, spätestens 24 Stunden nach Veröffentlichung, einzuspielen (24.11.2026). Zwei Spuren sind realistisch; alles täglich zu patchen überfordert die meisten Teams und ist nicht nötig. Eine Einschränkung auf Schweizer Adressen verkleinert zwar die Angriffsfläche (auch eine BACS-Empfehlung), ersetzt aber das rasche Patchen nicht. Erkennung hilft, schliesst die Lücke selbst jedoch nicht.
 source: ai-security/ki-beschleunigte-angriffe#was-du-daraus-fuer-ein-patch-regime-machst
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session

@@ -4,12 +4,12 @@ competencies:
 - ki-sec-09
 level: L1
 type: true_false
-question: Sobald ein Hersteller einen Patch veröffentlicht hat, ist die Lücke aus Sicht der Verteidigung erledigt, weil der Patch die Gefahr beseitigt.
+question: Ein veröffentlichter Patch kann Angreifern helfen, die behobene Schwachstelle zu finden, weil KI-Agenten den alten und den neuen Code automatisiert vergleichen.
 answer:
-- 1
-explanation: 'Falsch. Ein Patch beseitigt die Lücke nur dort, wo er eingespielt ist. Gleichzeitig zeigt er Angreifern, wo der Fehler lag, und KI-Agenten werten ihn in kurzer Zeit aus. Systeme, die noch nicht gepatcht sind, werden dadurch gefährdeter.'
+- 0
+explanation: 'Wahr. Beim Patch-Diffing leiten Agenten aus dem Unterschied zwischen altem und neuem Code die Schwachstelle ab und bauen Exploits. Daraus folgt nicht, Patches zu meiden, sondern das Fenster bis zum Einspielen kurz zu halten: Systeme, die noch nicht gepatcht sind, werden dadurch gefährdeter.'
 source: ai-security/ki-beschleunigte-angriffe#wie-ein-n-day-entsteht
-status: draft
+status: reviewed
 created: '2026-12-01'
 last_verified: '2026-12-01'
 author: claude-session
