@@ -1,0 +1,13 @@
+id: datenbanken
+title: Datenbanken
+icon: 🗄️
+volatility: mittel
+prerequisites:
+- dev-environment
+summary: 'Wie Datenbanken funktionieren, welche Arten es gibt, SQL, Index, Transaktionen und Migrationen, Zugriff per Web und Code, die richtige Wahl und Datenbanken für KI.'
+goals:
+  L1: Erklärt, was eine Datenbank leistet, und unterscheidet die wichtigsten Arten.
+  L2: Schreibt einfaches SQL, nutzt Index, Transaktion und Migration und arbeitet per Web, Client und Code.
+  L3: Wählt eine Datenbank begründet und setzt sie für KI mit begrenzten Rechten ein.
+  L4: Berät zu Betrieb, Datenstandort, Wiederherstellung, Lizenz, Kosten und Ausstieg.
+sources: Offizielle Dokumentation von PostgreSQL, Supabase, MongoDB, Redis, Neon (geprüft 01.12.2026); DB-Engines; Lektionen ai-memory und secure-coding
