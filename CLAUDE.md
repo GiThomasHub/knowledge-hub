@@ -1,7 +1,7 @@
 # Knowledge Hub – Regeln für Claude
 
-Wissensdatenbank und Fragekatalog, die aus einem Anfänger einen Senior Consultant machen.
-**Credo:** Was ein Senior Consultant wissen muss, steht in der Kompetenzmatrix (`content/domains/*/competencies.yaml`) – und jede Kompetenz braucht eine Lektion und genügend geprüfte Fragen.
+Wissensdatenbank und Fragekatalog, die aus einem Anfänger einen AI-Profi machen (Stufen L1–L4, L4 auf Senior-Consultant-Niveau – nicht jede Lektion zielt auf L4).
+**Credo:** Was auf jeder Stufe sitzen muss, steht in der Kompetenzmatrix (`content/domains/*/competencies.yaml`) – und jede Kompetenz braucht eine Lektion und genügend geprüfte Fragen.
 
 Sprache: Deutsch, Schweizer Schreibweise (ss statt ß), Datumsformat im Text TT.MM.JJJJ, in YAML ISO (JJJJ-MM-TT). Beispiele mit Bezug zur Schweiz (CHF, revDSG), wo sinnvoll.
 

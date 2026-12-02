@@ -34,8 +34,9 @@ function recordAnswer(qid, ok) {
   P.q[qid] = e; saveProgress();
 }
 function markRead(lid) { P.lessons[lid] = { read: new Date().toISOString() }; saveProgress(); }
+function unmarkRead(lid) { delete P.lessons[lid]; saveProgress(); }
 function mergeProgress(a, b) {
-  if (!b) return a; const out = { v: 1, q: { ...a.q }, lessons: { ...a.lessons } };
+  if (!b) return a; const out = { ...a, v: 1, q: { ...a.q }, lessons: { ...a.lessons } };
   for (const [k, v] of Object.entries(b.q || {})) if (!out.q[k] || (v.last || "") > (out.q[k].last || "")) out.q[k] = v;
   for (const [k, v] of Object.entries(b.lessons || {})) if (!out.lessons[k] || (v.read || "") > (out.lessons[k].read || "")) out.lessons[k] = v;
   return out;
@@ -99,8 +100,8 @@ function promptContext(lesson, topic) {
 function promptBar(ids, ctx) {
   const ps = S.site.prompts.filter((p) => !ids || ids.includes(p.id));
   if (!ps.length) return "";
-  return `<div class="ai-bar"><span class="label">🤖 Mit KI weiterlernen – Prompt kopieren, im LLM deiner Wahl einfügen</span>
-    <div class="row">${ps.map((p) => `<span><button data-prompt="${p.id}" title="${esc(p.hint || "")}">${p.icon} ${esc(p.label)}</button><button class="peek" data-peek="${p.id}" title="Prompt ansehen">ansehen</button></span>`).join("")}</div></div>`;
+  return `<div class="ai-bar"><span class="label">🤖 Mit KI weiterlernen – ein Klick kopiert den fertigen Prompt, dann im LLM deiner Wahl einfügen</span>
+    <div class="row">${ps.map((p) => `<button data-prompt="${p.id}" title="${esc(p.hint || "")}">${p.icon} ${esc(p.label)}</button>`).join("")}</div></div>`;
 }
 function wirePrompts(root, ctx) {
   root.querySelectorAll("[data-prompt]").forEach((b) => b.addEventListener("click", async () => {
@@ -108,10 +109,6 @@ function wirePrompts(root, ctx) {
     const text = fillPrompt(p.template, ctx);
     try { await navigator.clipboard.writeText(text); toast(`${p.icon} Prompt «${p.label}» kopiert – jetzt im LLM einfügen`); }
     catch { dialog(`<h3>${p.icon} ${esc(p.label)}</h3><p class="muted">Kopieren nicht erlaubt – bitte manuell markieren:</p><pre>${esc(text)}</pre>`); }
-  }));
-  root.querySelectorAll("[data-peek]").forEach((b) => b.addEventListener("click", () => {
-    const p = S.site.prompts.find((x) => x.id === b.dataset.peek);
-    dialog(`<h3>${p.icon} ${esc(p.label)}</h3><pre>${esc(fillPrompt(p.template, ctx))}</pre>`);
   }));
 }
 
@@ -182,7 +179,7 @@ function questionCard(q, { onDone, exam = false } = {}) {
   return el;
 }
 
-function runQuiz(container, list, { title = "Quiz", exam = false, after } = {}) {
+function runQuiz(container, list, { title = "Quiz", exam = false, after, scrollTop = true } = {}) {
   let i = 0, score = 0; const wrong = [];
   const step = () => {
     container.innerHTML = "";
@@ -197,7 +194,7 @@ function runQuiz(container, list, { title = "Quiz", exam = false, after } = {}) 
     const pl = document.createElement("div"); pl.className = "progressline";
     pl.innerHTML = `<span class="small muted">${i + 1}/${list.length}</span><div class="bar"><span style="width:${(100 * i) / list.length}%"></span></div>`;
     container.appendChild(pl);
-    container.appendChild(questionCard(list[i], { exam, onDone: (ok) => { if (ok) score++; else wrong.push(list[i]); i++; step(); window.scrollTo({ top: 0 }); } }));
+    container.appendChild(questionCard(list[i], { exam, onDone: (ok) => { if (ok) score++; else wrong.push(list[i]); i++; step(); if (scrollTop) window.scrollTo({ top: 0 }); else container.scrollIntoView({ block: "nearest" }); } }));
   };
   step();
 }
@@ -231,6 +228,17 @@ function dailyFive() {
   const fresh = shuffle(reviewed().filter((q) => !P.q[q.id])).sort((a, b) => (started.has(b.topic) - started.has(a.topic)) || a.level.localeCompare(b.level));
   return [...due, ...fresh].slice(0, 5);
 }
+// Die Tagesauswahl liegt für den ganzen Tag fest (in P.daily), statt bei jedem Aufruf neu
+// aus dem Pool der noch nie gesehenen Fragen zu ziehen – sonst gäbe es nie ein Ende.
+function todaysDaily() {
+  const byId = Object.fromEntries(S.questions.map((q) => [q.id, q]));
+  if (P.daily && P.daily.date === today()) return P.daily.ids.map((id) => byId[id]).filter(Boolean);
+  const list = dailyFive();
+  P.daily = { date: today(), ids: list.map((q) => q.id) };
+  saveProgress();
+  return list;
+}
+const answeredToday = (q) => { const e = P.q[q.id]; return !!e && (e.last || "").slice(0, 10) === today(); };
 
 const views = {
   home() {
@@ -239,8 +247,8 @@ const views = {
     const last = Object.entries(P.lessons).sort((a, b) => b[1].read.localeCompare(a[1].read))[0];
     const allT = dom.flatMap((d) => d.topics);
     app.innerHTML = `
-      <section class="hero"><h1>Vom Anfänger zum Senior Consultant</h1>
-        <p class="summary">Lektionen mit Bildern und Hidden Gems, ein Fragekatalog mit Karteikasten und Prompts, mit denen du in jedem LLM tiefer gehst. Was ein Senior Consultant wissen muss, steht in der Kompetenzmatrix.</p>
+      <section class="hero"><h1>Vom Anfänger zum AI-Profi</h1>
+        <p class="summary">Lektionen mit Bildern und Hidden Gems, ein Fragekatalog mit Karteikasten und Prompts, mit denen du in jedem LLM tiefer gehst. Die Kompetenzmatrix zeigt, was auf jeder Stufe sitzen muss – von den Grundlagen (L1) bis zur Beratung auf Senior-Consultant-Niveau (L4).</p>
         <div class="row"><a class="btn primary" href="#/daily">▶ Daily 5 ${due ? `(${due} fällig)` : ""}</a>${last ? `<a class="btn" href="#/l/${last[0]}">Weiterlesen: ${esc(S.site.lessons[last[0]]?.title || "")}</a>` : `<a class="btn" href="#/pfade">Lernpfad wählen</a>`}<a class="btn" href="#/pruefung">Prüfung</a></div></section>
       <div class="home-grid">
         <div>${dom.map((d) => `<div class="section-title"><h2>${d.icon} ${esc(d.title)}</h2><a class="small" href="#/abdeckung">Abdeckung</a></div><div class="grid">${d.topics.map(topicCard).join("")}</div>`).join("")}</div>
@@ -262,10 +270,10 @@ const views = {
       <h1><span class="topic-icon">${t.icon}</span> ${esc(t.title)}</h1><p class="summary">${esc(t.summary)}</p>
       <div class="row"><a class="btn primary" href="#/quiz/${tid}">Quiz zu diesem Thema</a><a class="btn" href="#/pruefung/${tid}">Prüfung</a>${t.prerequisites?.length ? `<span class="small muted">Voraussetzungen: ${t.prerequisites.map((p) => `<a href="#/t/${p}">${esc(S.site.topics[p]?.title || p)}</a>`).join(", ")}</span>` : ""}</div>
       ${promptBar(["mehr", "einfach", "beispiele", "kundengespraech", "was-ist-neu"], ctx)}
-      <h2>Lernziele je Stufe</h2>${Object.entries(LEVELS).map(([l, name]) => `<div class="goal ${l}"><div class="row" style="justify-content:space-between"><strong>${name}</strong><span class="small muted">${m[l] === null ? "noch keine Fragen" : Math.round(m[l] * 100) + " % gemeistert"}</span></div><div>${esc(t.goals[l])}</div></div>`).join("")}
+      <h2>Lernziele je Stufe</h2>${Object.entries(LEVELS).map(([l, name]) => `<div class="goal ${l}"><div class="row" style="justify-content:space-between"><strong>${name}</strong><span class="small muted" title="«Gemeistert» heisst: im Karteikasten mind. ${MASTERED_BOX}× in Folge richtig beantwortet – einmal richtig genügt dafür noch nicht.">${m[l] === null ? "noch keine Fragen" : Math.round(m[l] * 100) + " % gemeistert"}</span></div><div>${esc(t.goals[l])}</div></div>`).join("")}
       <h2>Lektionen</h2>${t.lessons.length ? `<div class="lesson-list">${byLevel.filter(([, ls]) => ls.length).map(([l, ls]) => ls.map((lid) => { const L = S.site.lessons[lid]; return `<a href="#/l/${lid}">${lvlPill(l)}<span style="flex:1">${esc(L.title)}<br><span class="small muted">${esc(L.summary)}</span></span><span class="small muted">${L.minutes} min</span>${P.lessons[lid] ? '<span class="done">✓</span>' : ""}</a>`; }).join("")).join("")}</div>` : `<div class="card"><p><strong>Inhalte folgen.</strong> Der wöchentliche Task baut dieses Thema entlang der Kompetenzen unten auf. Bis dahin: Nutze die Prompt-Buttons oben, um dir das Thema von einem LLM erklären zu lassen.</p></div>`}
-      <h2>Kompetenzen (das muss ein Senior Consultant können)</h2>
-      <table><tr><th>Stufe</th><th>Kann …</th><th>Lektion</th><th>Fragen</th></tr>${comps.map((c) => { const r = cov[c.id]; return `<tr><td>${lvlPill(c.level)}</td><td>${esc(c.can_do)}</td><td>${r.lessons.length ? '<span class="cov-ok">✓</span>' : '<span class="cov-bad">–</span>'}</td><td class="${r.reviewed >= r.needed ? "cov-ok" : r.reviewed ? "cov-mid" : "cov-bad"}">${r.reviewed}/${r.needed}${r.draft ? ` <span class="small muted">(+${r.draft} Entwurf)</span>` : ""}</td></tr>`; }).join("")}</table>`;
+      <h2>Kompetenzen je Stufe</h2>
+      <table><tr><th>Stufe</th><th>Kann …</th><th>Lektion</th><th title="geprüfte Fragen / mindestens nötig">Fragen</th></tr>${comps.map((c) => { const r = cov[c.id]; return `<tr><td>${lvlPill(c.level)}</td><td>${esc(c.can_do)}</td><td>${r.lessons.length ? '<span class="cov-ok">✓</span>' : '<span class="cov-bad">–</span>'}</td><td class="${r.reviewed >= r.needed ? "cov-ok" : r.reviewed ? "cov-mid" : "cov-bad"}" title="${r.reviewed} geprüfte Fragen vorhanden, mindestens ${r.needed} nötig${r.reviewed > r.needed ? " – hier schon mehr als genug" : ""}">${r.reviewed}/${r.needed}${r.draft ? ` <span class="small muted">(+${r.draft} Entwurf)</span>` : ""}</td></tr>`; }).join("")}</table>`;
     wirePrompts(app, ctx);
   },
   async lesson(lid, anchor) {
@@ -278,24 +286,26 @@ const views = {
         <h1>${esc(L.title)}</h1>
         <div class="meta">${lvlPill(L.level)}<span class="pill">${L.minutes} min</span><span class="pill" title="Wie schnell sich das Thema ändert">Volatilität ${esc(L.volatility)}</span><span class="pill">geprüft ${esc(L.last_verified)}</span></div>
         <p class="summary">${esc(L.summary)}</p>
-        ${promptBar(L.prompts, ctx)}
         <div class="content">${L.html}</div>
         ${promptBar(L.prompts, ctx)}
         <div class="card check-read"><div class="row" style="justify-content:space-between"><div><strong>Diese Lektion vermittelt</strong><ul class="small">${L.competencies.map((c) => `<li>${esc(S.site.competencies[c]?.can_do || c)}</li>`).join("")}</ul></div>
-          <button class="${P.lessons[lid] ? "" : "primary"}" id="readBtn">${P.lessons[lid] ? "✓ Gelesen" : "Als gelesen markieren"}</button></div></div>
+          <button class="${P.lessons[lid] ? "" : "primary"}" id="readBtn" title="${P.lessons[lid] ? "Nochmals klicken, um die Markierung zu entfernen" : ""}">${P.lessons[lid] ? "✓ Gelesen" : "Als gelesen markieren"}</button></div></div>
         <details class="small muted" style="margin-top:14px"><summary>Quellen</summary><ul>${L.sources.map((s) => `<li>${/^https?:/.test(s) ? `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s)}</li>`).join("")}</ul></details>
         <div class="nav-lessons">${prev ? `<a class="btn" href="#/l/${prev}">← ${esc(S.site.lessons[prev].title)}</a>` : "<span></span>"}${next ? `<a class="btn primary" href="#/l/${next}">${esc(S.site.lessons[next].title)} →</a>` : `<a class="btn primary" href="#/quiz/${t.id}">Quiz zum Thema →</a>`}</div>
       </article>
       <nav class="toc"><strong>Inhalt</strong>${L.headings.map((h) => `<a class="l${h.level}" href="#/l/${lid}/${h.id}">${esc(h.text)}</a>`).join("")}</nav></div>`;
     wirePrompts(app, ctx);
-    $("#readBtn").onclick = (e) => { markRead(lid); e.target.textContent = "✓ Gelesen"; e.target.classList.remove("primary"); toast("Lektion als gelesen markiert"); };
+    $("#readBtn").onclick = (e) => {
+      if (P.lessons[lid]) { unmarkRead(lid); e.target.textContent = "Als gelesen markieren"; e.target.classList.add("primary"); e.target.title = ""; toast("Markierung entfernt"); }
+      else { markRead(lid); e.target.textContent = "✓ Gelesen"; e.target.classList.remove("primary"); e.target.title = "Nochmals klicken, um die Markierung zu entfernen"; toast("Lektion als gelesen markiert"); }
+    };
     const gl = Object.fromEntries(S.site.glossary.map((g) => [g.id, g]));
     app.querySelectorAll("a.term").forEach((a) => { const g = gl[a.dataset.term]; if (g) a.title = g.definition; });
     app.querySelectorAll(".selfcheck").forEach((box) => {
       const qs = shuffle(S.questions.filter((q) => q.source.split("#")[0] === lid && q.type !== "case")).slice(0, +box.dataset.count || 3);
       if (!qs.length) { box.remove(); return; }
       box.innerHTML = `<h3 style="margin-top:0">✅ Selbstcheck</h3>`; const c = document.createElement("div"); box.appendChild(c);
-      runQuiz(c, qs, { title: "Selbstcheck" });
+      runQuiz(c, qs, { title: "Selbstcheck", scrollTop: false });
     });
     enhanceZoomables(app);
     if (app.querySelector(".mermaid")) renderMermaid();
@@ -305,7 +315,7 @@ const views = {
     const t = tid && S.site.topics[tid];
     app.innerHTML = `<div class="crumbs"><a href="#/themen">Themen</a>${t ? ` › <a href="#/t/${tid}">${esc(t.title)}</a>` : ""} › Quiz</div><h1>Quiz${t ? ": " + esc(t.title) : ""}</h1>
       <div class="row card" style="margin-bottom:18px"><label>Stufe <select id="lv"><option value="">alle</option>${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
-      <label><input type="checkbox" id="dr"> Entwürfe einbeziehen</label><label>Anzahl <input id="n" type="number" min="3" max="40" value="10" style="width:80px"></label><button class="primary" id="go">Starten</button></div><div id="qz"></div>`;
+      <label><input type="checkbox" id="dr"> Entwürfe einbeziehen</label><label>Anzahl <select id="n"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="999">alle</option></select></label><button class="primary" id="go">Starten</button></div><div id="qz"></div>`;
     $("#go").onclick = () => {
       const lv = $("#lv").value, dr = $("#dr").checked, n = +$("#n").value || 10;
       const pool = S.questions.filter((q) => (!tid || q.topic === tid) && (!lv || q.level === lv) && (dr || q.status === "reviewed"));
@@ -318,7 +328,7 @@ const views = {
     app.innerHTML = `<h1>Prüfungsmodus</h1><p class="summary">Nur geprüfte Fragen, Auflösung erst am Schluss. Bestanden ab 80 %.</p>
       <div class="card row" style="margin-bottom:18px"><label>Thema <select id="tp"><option value="">alle Themen</option>${topics.map((t) => `<option value="${t}" ${t === tid ? "selected" : ""}>${esc(S.site.topics[t].title)}</option>`).join("")}</select></label>
       <label>Stufe bis <select id="lv">${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}" ${k === "L4" ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-      <label>Fragen <input id="n" type="number" min="5" max="40" value="15" style="width:80px"></label><button class="primary" id="go">Prüfung starten</button></div><div id="qz"></div>`;
+      <label>Fragen <select id="n"><option value="5">5</option><option value="10">10</option><option value="15" selected>15</option><option value="20">20</option><option value="30">30</option><option value="999">alle</option></select></label><button class="primary" id="go">Prüfung starten</button></div><div id="qz"></div>`;
     $("#go").onclick = () => {
       const tp = $("#tp").value, lv = $("#lv").value, n = +$("#n").value || 15;
       const pool = reviewed().filter((q) => (!tp || q.topic === tp) && q.level <= lv && q.type !== "case");
@@ -327,10 +337,15 @@ const views = {
     };
   },
   daily() {
-    const list = dailyFive();
+    const list = todaysDaily();
+    const remaining = list.filter((q) => !answeredToday(q));
     app.innerHTML = `<h1>Daily 5</h1><p class="summary">Fünf Fragen pro Tag: zuerst die fälligen aus deinem Karteikasten, dann neue. Richtig = ein Fach weiter (seltener), falsch = zurück in Fach 1.</p><div id="qz"></div>`;
     if (!list.length) { $("#qz").innerHTML = `<div class="card">Keine geprüften Fragen verfügbar.</div>`; return; }
-    runQuiz($("#qz"), list, { title: "Daily 5" });
+    if (!remaining.length) {
+      $("#qz").innerHTML = `<div class="card"><h3 style="margin-top:0">✓ Daily 5 erledigt</h3><p>Du hast die heutigen 5 Fragen beantwortet. Morgen gibt es wieder fünf neue – zuerst die fälligen Wiederholungen aus deinem Karteikasten.</p><div class="row"><a class="btn" href="#/fortschritt">Fortschritt ansehen</a><a class="btn" href="#/themen">Weiterlesen</a></div></div>`;
+      return;
+    }
+    runQuiz($("#qz"), remaining, { title: "Daily 5" });
   },
   pfade(pid) {
     const one = pid && S.site.paths.find((p) => p.id === pid);
@@ -457,7 +472,8 @@ async function boot() {
   $("#searchForm").onsubmit = (e) => { e.preventDefault(); const q = $("#searchInput").value.trim(); if (q) location.hash = "#/suche?q=" + encodeURIComponent(q); };
   $("#repoLink").href = CFG.repoUrl || "#";
   [S.site, S.questions] = await Promise.all([getJSON("data/site.json"), getJSON("data/questions.json")]);
-  $("#buildInfo").textContent = `Stand ${S.site.built.slice(0, 10)} · ${Object.keys(S.site.lessons).length} Lektionen · ${S.questions.length} Fragen`;
+  const reviewedCount = S.questions.filter((q) => q.status === "reviewed").length;
+  $("#buildInfo").textContent = `Stand ${S.site.built.slice(0, 10)} · ${Object.keys(S.site.lessons).length} Lektionen · ${reviewedCount} geprüfte Fragen${reviewedCount !== S.questions.length ? ` (${S.questions.length} total inkl. Entwürfe)` : ""}`;
   window.addEventListener("hashchange", route);
   await route();
   if (CFG.supabaseUrl) sbUser().then((u) => u && syncNow(true)).catch(() => {});

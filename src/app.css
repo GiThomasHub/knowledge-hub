@@ -97,7 +97,6 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 .ai-bar { margin: 18px 0 8px; padding: 12px 14px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
 .ai-bar .label { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; display: block; }
 .ai-bar button { font-size: .87rem; padding: 6px 11px; }
-.ai-bar .peek { font-size: .78rem; border: 0; background: none; color: var(--muted); padding: 2px 4px; text-decoration: underline; }
 a.term { color: inherit; text-decoration: underline dotted var(--accent); text-underline-offset: 3px; cursor: help; }
 
 /* Callouts */

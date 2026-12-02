@@ -1,8 +1,8 @@
 # 🧭 Knowledge Hub
 
-Wissensdatenbank und Fragekatalog, die aus einem Anfänger einen **Senior Consultant** machen – zuerst für die Domäne **Künstliche Intelligenz**.
+Wissensdatenbank und Fragekatalog, die aus einem Anfänger einen **AI-Profi** machen – zuerst für die Domäne **Künstliche Intelligenz**. Vier Stufen führen dahin, von den Grundlagen (L1) bis zur Beratung auf Senior-Consultant-Niveau (L4) – nicht jede Lektion oder jede Person muss bis L4.
 
-**Credo:** Was ein Senior Consultant wissen muss, steht in der [Kompetenzmatrix](content/domains/ki/competencies.yaml). Jede Kompetenz braucht eine Lektion und genügend geprüfte Fragen. Die App zeigt die Abdeckung, die Wochen-Tasks schliessen die Lücken.
+**Credo:** Was auf jeder Stufe sitzen muss, steht in der [Kompetenzmatrix](content/domains/ki/competencies.yaml). Jede Kompetenz braucht eine Lektion und genügend geprüfte Fragen. Die App zeigt die Abdeckung, die Wochen-Tasks schliessen die Lücken.
 
 ## Was die App kann
 
