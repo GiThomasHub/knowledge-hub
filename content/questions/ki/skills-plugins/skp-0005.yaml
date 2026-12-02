@@ -11,8 +11,8 @@ options:
 - «Dieser Skill enthält unsere gesamte Preisliste und alle Offertvorlagen.»
 - «Offerten-Skill für das ganze Team. IMMER VERWENDEN, WENN MÖGLICH!»
 answer:
-- 3
-explanation: Eine gute Description sagt, was der Skill tut und wann er passt – mit konkreten Auslösern in der Sprache der Nutzer (Offerte, Angebot, Kostenvoranschlag, «was würde das kosten»). «Hilft bei allem» ist zu vage, Grossbuchstaben ersetzen keine Auslöser, und eine Inhaltsangabe sagt nicht, wann der Skill passt.
+- 1
+explanation: Eine gute Description sagt, was der Skill tut und wann er passt – mit konkreten Auslösern in der Sprache der Nutzer (Offerte, Angebot, Kostenvoranschlag, «was würde das kosten»). «Hilft bei allem» ist zu vage, eine Inhaltsangabe sagt nicht, wann der Skill passt, und Grossbuchstaben ersetzen keine Auslöser.
 source: skills-plugins/skill-schreiben#die-description-visitenkarte-und-tuersteher
 status: reviewed
 created: '2026-11-27'

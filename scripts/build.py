@@ -523,8 +523,11 @@ def main():
         print(f"WARNUNG: {w}")
     for e in errors:
         print(f"FEHLER:  {e}")
+    n_reviewed = sum(1 for q in data["questions"] if q["status"] == "reviewed")
+    n_total = len(data["questions"])
+    frage_info = f"{n_reviewed} geprüfte Fragen" + (f" ({n_total} total inkl. Entwürfe/Retired)" if n_reviewed != n_total else "")
     print(f"\n{len(data['topics'])} Themen · {len(data['lessons'])} Lektionen · "
-          f"{len(data['questions'])} Fragen · {len(data['competencies'])} Kompetenzen · "
+          f"{frage_info} · {len(data['competencies'])} Kompetenzen · "
           f"{len(errors)} Fehler · {len(warnings)} Warnungen")
     if a.report:
         print("\n" + rep)
