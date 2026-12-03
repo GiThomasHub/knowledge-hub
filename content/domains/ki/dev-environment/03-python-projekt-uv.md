@@ -1,7 +1,7 @@
 ---
 title: Python-Projekte mit uv – eine Quelle, ein Lock, keine Überraschungen
 level: L2
-summary: Wie ein sauberes Python-Projekt aufgebaut ist, was pyproject.toml, uv.lock, .python-version und .venv jeweils tun, der Alltag mit uv, warum pip install und requirements.txt von Hand der Vergangenheit angehören, und wie ein committetes setup.sh den frischen Klon zum primären Onboarding-Weg macht.
+summary: Wie ein sauberes Python-Projekt aufgebaut ist, was pyproject.toml, uv.lock und .venv tun, warum pip install der Vergangenheit angehört, wie setup.sh den frischen Klon einrichtet – und ob man danach die .venv klassisch aktiviert oder mit uv run arbeitet.
 competencies: [ki-dev-03]
 volatility: mittel
 last_verified: 2026-12-03
@@ -11,14 +11,16 @@ sources:
   - grundlagen/vs_code.md (Abschnitt 8) und grundlagen/container.md (9.11), Stand 27.11.2026
   - https://docs.astral.sh/uv/concepts/projects/
   - https://docs.astral.sh/uv/concepts/projects/dependencies/
+  - https://docs.astral.sh/uv/concepts/projects/sync/ (exact vs. inexact Sync, geprüft 03.12.2026)
+  - https://docs.astral.sh/uv/guides/scripts/ (PEP-723-Inline-Metadaten, geprüft 03.12.2026)
   - https://peps.python.org/pep-0735/
   - https://peps.python.org/pep-0668/
 prompts: [mehr, beispiele, finde-den-fehler, pruef-mich, was-ist-neu]
-prompt_context: "Python-Projekt mit uv: uv init --package, src-Layout, pyproject.toml (requires-python, dependencies, dependency-groups), uv.lock, .python-version, .venv, uv add/sync/run/lock, uv sync --locked in CI, uv export, uv tool install, PEP 668 externally-managed-environment, VS Code Interpreter, committetes setup.sh als primärer Onboarding-Weg, idempotentes Nachinstallieren, chmod +x, Fallback auf requirements.txt"
+prompt_context: "Python-Projekt mit uv: uv init --package, src-Layout, pyproject.toml (requires-python, dependencies, dependency-groups), uv.lock, .python-version, .venv, uv add/sync/run/lock, uv sync --locked in CI, uv export, uv tool install, PEP 668 externally-managed-environment, VS Code Interpreter, committetes setup.sh als primärer Onboarding-Weg, idempotentes Nachinstallieren, chmod +x, Fallback auf requirements.txt, aktivierte .venv vs. uv run im Alltag, exact vs. inexact Sync, uv run --with, PEP 723 Inline-Skript-Metadaten"
 ---
 
 :::tldr
-**uv** ersetzt `pyenv`, `venv`, `pip` und `pip-tools` durch ein einziges, sehr schnelles Werkzeug. Die **Quelle** der Abhängigkeiten ist `pyproject.toml`, die **exakten Versionen** stehen in `uv.lock`, die Python-Version in `.python-version` – alle drei werden committet. Die Umgebung `.venv/` erzeugt uv selbst und sie kommt **nie** ins Git. Pakete kommen mit **`uv add`**, Befehle laufen mit **`uv run`**, und in CI oder Container gilt **`uv sync --locked`**. Für einen frischen Klon ist seit Version 1.5.4 des Skills **`./setup.sh`** der **primäre** Weg – ein committetes Skript, das `.env` anlegt und `uv sync --locked` darunter aufruft; `uv sync` von Hand bleibt als sekundärer Weg für CI, Container und erfahrene uv-Nutzer bestehen.
+**uv** ersetzt `pyenv`, `venv`, `pip` und `pip-tools` durch ein einziges, sehr schnelles Werkzeug. Die **Quelle** der Abhängigkeiten ist `pyproject.toml`, die **exakten Versionen** stehen in `uv.lock`, die Python-Version in `.python-version` – alle drei werden committet. Die Umgebung `.venv/` erzeugt uv selbst und sie kommt **nie** ins Git. Pakete kommen mit **`uv add`**, Befehle laufen mit **`uv run`**, und in CI oder Container gilt **`uv sync --locked`**. Für einen frischen Klon ist seit Version 1.5.4 des Skills **`./setup.sh`** der **primäre** Weg – ein committetes Skript, das `.env` anlegt und `uv sync --locked` darunter aufruft; `uv sync` von Hand bleibt als sekundärer Weg für CI, Container und erfahrene uv-Nutzer bestehen. Die so entstandene `.venv` bedient danach **zwei gleichberechtigte Alltagswege**: klassisch mit `source .venv/bin/activate` oder ganz ohne Aktivieren mit `uv run`/`uv add`/`uv remove` – `setup.sh` bereitet beide vor, keiner der beiden ist «der neue, einzig richtige».
 :::
 
 ## Warum nicht einfach pip?
@@ -99,6 +101,45 @@ Erneutes Ausführen – typischerweise nach `git pull` – baut nichts neu auf, 
 `git clone` erhält das Ausführbit normalerweise, ein Download als Zip o. Ä. nicht – dann meldet der frische Klon `Permission denied: ./setup.sh`. Vor dem ersten Commit darum `chmod +x setup.sh` setzen (oder nachträglich `git update-index --chmod=+x setup.sh`) und mit `git ls-files -s setup.sh` prüfen: Modus muss `100755` sein, nicht `100644`.
 :::
 
+## Alltag danach: aktivierte `.venv` oder `uv run`?
+
+`setup.sh` entscheidet nicht, **wie** du anschliessend arbeitest – es legt nur die `.venv` an, aus der `pyproject.toml` und `uv.lock` schon gezogen sind. Ab da stehen dir zwei gleichwertige Wege offen, und beide lesen und schreiben dieselben drei Dateien (`pyproject.toml`, `uv.lock`, `.venv/`):
+
+**Weg A – klassisch aktivieren:** `source .venv/bin/activate` (unter Windows `.venv\Scripts\activate`), danach `python …`, `pytest`, `pip install …` direkt in der Shell. Vorteil: Jedes Werkzeug, das «einfach die aktive virtuelle Umgebung» erwartet – ältere Editor-Integrationen, manche Debugger, interaktive Shells – funktioniert ohne Umweg. Nachteil: **Niemand gleicht automatisch ab.** Hat ein `git pull` die `pyproject.toml` geändert, merkt die bereits aktivierte `.venv` davon nichts – `python skript.py` endet im schlimmsten Fall mit `ModuleNotFoundError`, weil du vergessen hast, vorher `uv sync` nachzuziehen. Verantwortung für den aktuellen Stand liegt bei dir.
+
+**Weg B – `uv run <befehl>`, ohne Aktivieren:** Kein `source`, kein `deactivate`. uv findet die `.venv` im Projektordner selbst und führt den Befehl darin aus. Vor jedem einzelnen Aufruf macht `uv run` automatisch einen zweistufigen, meist nur wenige Millisekunden dauernden Check: Erstens gleicht es `pyproject.toml` gegen `uv.lock` ab und aktualisiert den Lock bei Bedarf; zweitens prüft es, ob alle Pakete aus `uv.lock` in der `.venv` installiert sind, und zieht Fehlendes sofort nach. Ein `git pull`, der eine neue Abhängigkeit mitbringt, wird so beim nächsten `uv run pytest` automatisch aufgelöst – ohne dass du daran denken musst. Wer diesen Check einmal bewusst überspringen will (z. B. für eine schnelle Testschlaufe), nutzt `uv run --no-sync`.
+
+Ein feiner, aber wichtiger Unterschied zwischen den beiden **Synchronisationsbefehlen** selbst:
+
+| | `uv sync` | `uv run <befehl>` |
+|---|---|---|
+| Sync-Art | **exact** (Standard) | **inexact** (Standard) |
+| Pakete, die nicht mehr in `pyproject.toml` stehen | werden aus der `.venv` **entfernt** | bleiben stehen, werden nicht angerührt |
+| Gegenteil erzwingen | `uv sync --inexact` behält Überzähliges | `uv run --exact …` räumt ebenfalls auf |
+| Typischer Ort | CI, Container, «frisch wie im Lock» herstellen | Alltag: nur das Nötigste ändern, nichts kaputt machen |
+
+Das erklärt, warum `setup.sh` und CI bewusst `uv sync --locked` aufrufen (Umgebung **exakt** wie im Lock, ohne Überraschungen) und der Alltag mit `uv run` bewusst zurückhaltender ist: Ein lokal zum Testen installiertes Zusatzpaket (`uv pip install …` oder `uv run --with …`) verschwindet nicht einfach beim nächsten `uv run pytest`.
+
+:::gem Temporäre Pakete ohne das Projekt zu verändern
+`uv run --with rich python skript.py` stellt `rich` nur für diesen einen Durchlauf bereit, ohne `pyproject.toml` oder `uv.lock` anzufassen. Praktisch zum schnellen Ausprobieren, bevor du dich mit `uv add` endgültig festlegst. Für einzelne Skripte **ganz ohne Projektordner** geht das sogar ohne jede `.venv` im Projekt: Trägt das Skript PEP-723-Inline-Metadaten (ein `# /// script …` Kopfblock mit `dependencies`), erzeugt `uv run skript.py` eine isolierte, temporäre Umgebung im zentralen uv-Cache (`~/.cache/uv/environments-v2/…`) – weder `pyproject.toml` noch `uv.lock` noch `.venv` entstehen dabei im Ordner. Liegt dagegen eine `pyproject.toml` im aktuellen Ordner, installiert `uv run` zuerst das Projekt selbst, auch wenn das Skript es gar nicht braucht; das lässt sich mit `uv run --no-project` überspringen.
+:::
+
+:::falle Nach `git pull` mit aktivierter `.venv` weiterarbeiten
+Wer Weg A gewählt hat, muss nach jedem `git pull`, der `pyproject.toml`/`uv.lock` ändert, **von Hand** `uv sync` nachziehen – sonst meldet `python …` irgendwann `ModuleNotFoundError`, obwohl die Pakete «doch installiert sein sollten». Mit `uv run` passiert das nicht, weil der Abgleich bei jedem Aufruf automatisch mitläuft. Das ist der Hauptgrund, warum Teams, die oft gemeinsam an einer `pyproject.toml` arbeiten, `uv run` statt der klassischen Aktivierung empfehlen.
+:::
+
+**Welcher Weg wofür:**
+
+| Situation | Empfehlung |
+|---|---|
+| Normale Entwicklung, Tests, Skripte ausführen | `uv run …` – Abgleich läuft automatisch mit |
+| Lange interaktive Shell-Sitzung, Debugger ohne `uv run`-Unterstützung | Aktivierte `.venv` (Weg A) |
+| Einzelnes Skript ohne Projektordner, mit PEP-723-Metadaten | `uv run skript.py` – keine `.venv` im Ordner nötig |
+| CI, Container, frischer Klon | `uv sync --locked` bzw. `./setup.sh` (exact) |
+| Kurz ein Paket zum Ausprobieren, ohne `pyproject.toml` zu ändern | `uv run --with <paket> …` |
+
+Egal für welchen Alltagsweg du dich entscheidest: Abhängigkeiten kommen **immer** über `uv add`/`uv remove`, nie über ein direktes `pip install` in der aktivierten `.venv` – sonst weicht die `.venv` lautlos von `pyproject.toml` und `uv.lock` ab, und die nächste Person (oder der nächste Agent) erbt die Lücke.
+
 ## Die `pyproject.toml` lesen
 
 ```toml
@@ -153,6 +194,8 @@ VS Code erkennt `.venv` meist von selbst. Falls nicht: `Strg+Shift+P` → «Pyth
 - `uv init --package` → src-Layout
 - **`uv add`** / `uv add --dev` · **`uv run`** · `uv remove`
 - Frischer Klon, primär: **`./setup.sh`** (committet, ausführbar, idempotent) · `uv sync --locked` manuell bleibt sekundär
+- Danach zwei Alltagswege: **`source .venv/bin/activate`** (manuell nachsynchronisieren) oder **`uv run …`** (synchronisiert vor jedem Aufruf automatisch)
+- `uv sync` = **exact** (entfernt Überzähliges) · `uv run` = **inexact** (lässt Überzähliges stehen) · `--inexact`/`--exact` kehren das jeweils um
 - CI und Container: **`uv sync --locked`**
 - Aktualisieren: `uv lock --upgrade-package <p>` bzw. `uv lock --upgrade`
 - Werkzeuge: `uv tool install` / `uvx`, nie `sudo pip`
