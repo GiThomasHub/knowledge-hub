@@ -14,7 +14,7 @@ answer:
 - 3
 explanation: Enthält ein Skript PEP-723-Inline-Metadaten, liest uv run die dort deklarierten Abhängigkeiten aus und baut dafür eine isolierte, ephemere Umgebung im zentralen uv-Cache auf (ohne Dateien im Skript-Ordner anzulegen) – weder pyproject.toml noch uv.lock noch .venv entstehen dabei im Ordner selbst. Ein Abbruch mangels Projekt ist nicht nötig, weil die Inline-Metadaten genau dafür da sind, und die globale Installation oder eine projektartige .venv im Ordner widersprechen diesem Mechanismus.
 source: dev-environment/python-projekt-uv#alltag-danach-aktivierte-venv-oder-uv-run
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-session

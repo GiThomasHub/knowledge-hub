@@ -14,7 +14,7 @@ answer:
 - 1
 explanation: uv sync führt standardmässig einen exact sync durch und entfernt Pakete, die nicht als Abhängigkeit deklariert sind; mit --inexact lässt es sie stehen. uv run macht standardmässig das Gegenteil (inexact) und ergänzt nur Fehlendes, ohne etwas zu löschen; mit --exact kehrt sich das um. Die anderen beiden Optionen vertauschen die Rollen oder behaupten fälschlich, es passiere nie eine Bereinigung.
 source: dev-environment/python-projekt-uv#alltag-danach-aktivierte-venv-oder-uv-run
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-session

@@ -15,7 +15,7 @@ answer:
 - 2
 explanation: Eine bereits aktivierte .venv gleicht sich nicht selbst mit einer geänderten pyproject.toml ab – Person A muss von Hand uv sync ausführen, sonst droht ein ModuleNotFoundError. uv run dagegen prüft vor jedem Aufruf automatisch Lockfile und Umgebung und installiert Fehlendes nach, bevor der Befehl startet. uv run löscht dabei standardmässig nichts (inexact) und erst recht nicht die ganze .venv, und die Behauptung, keiner der beiden synchronisiere automatisch, trifft nur auf Weg A zu.
 source: dev-environment/python-projekt-uv#alltag-danach-aktivierte-venv-oder-uv-run
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-session
