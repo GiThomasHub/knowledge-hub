@@ -7,5 +7,5 @@
 ## Checkliste
 - [ ] `python scripts/build.py --check` läuft ohne Fehler
 - [ ] `last_verified` bei geprüften Lektionen aktualisiert
-- [ ] Neue Fragen haben `status: draft` (Review durch Mensch)
+- [ ] Neue Fragen sind `draft` oder nach getrenntem Review `reviewed` (Regeln in `CLAUDE.md`)
 - [ ] Eintrag in `content/changelog/` bei sichtbaren Änderungen
