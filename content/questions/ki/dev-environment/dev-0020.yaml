@@ -1,0 +1,21 @@
+id: dev-0020
+topic: dev-environment
+competencies:
+- ki-dev-03
+level: L2
+type: scenario
+situation: Zwei Teammitglieder arbeiten im selben Projekt weiter, nachdem jemand per git pull eine neue Abhängigkeit in pyproject.toml und uv.lock eingebracht hat. Person A hat die .venv zuvor mit source .venv/bin/activate aktiviert und ruft ihr Skript direkt mit python auf. Person B ruft ihr Skript stattdessen mit uv run python skript.py auf.
+question: Was passiert bei den beiden, ohne dass jemand manuell uv sync ausführt?
+options:
+- Bei Person A läuft es sofort, bei Person B kommt ein ModuleNotFoundError
+- Bei Person B löscht uv run zuerst versehentlich die ganze .venv
+- Bei Person A droht ein ModuleNotFoundError, Person B bekommt die fehlende Abhängigkeit automatisch nachgezogen
+- Beide erhalten denselben Fehler, weil keiner der beiden Wege automatisch synchronisiert
+answer:
+- 2
+explanation: Eine bereits aktivierte .venv gleicht sich nicht selbst mit einer geänderten pyproject.toml ab – Person A muss von Hand uv sync ausführen, sonst droht ein ModuleNotFoundError. uv run dagegen prüft vor jedem Aufruf automatisch Lockfile und Umgebung und installiert Fehlendes nach, bevor der Befehl startet. uv run löscht dabei standardmässig nichts (inexact) und erst recht nicht die ganze .venv, und die Behauptung, keiner der beiden synchronisiere automatisch, trifft nur auf Weg A zu.
+source: dev-environment/python-projekt-uv#alltag-danach-aktivierte-venv-oder-uv-run
+status: draft
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-session
