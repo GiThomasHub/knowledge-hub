@@ -1,0 +1,20 @@
+id: dev-0021
+topic: dev-environment
+competencies:
+- ki-dev-03
+level: L2
+type: single
+question: Ein einzelnes skript.py mit PEP-723-Inline-Metadaten (ein #/// script-Kopfblock mit dependencies) liegt in einem leeren Ordner ohne pyproject.toml. Was passiert bei uv run skript.py?
+options:
+- uv bricht ab, weil ohne pyproject.toml kein Projekt erkannt wird
+- Die Abhängigkeiten landen dauerhaft im globalen System-Python
+- uv legt im Ordner eine neue .venv mit uv.lock an, wie bei einem Projekt
+- uv erstellt eine isolierte, temporäre Umgebung im zentralen uv-Cache
+answer:
+- 3
+explanation: Enthält ein Skript PEP-723-Inline-Metadaten, liest uv run die dort deklarierten Abhängigkeiten aus und baut dafür eine isolierte, ephemere Umgebung im zentralen uv-Cache auf (ohne Dateien im Skript-Ordner anzulegen) – weder pyproject.toml noch uv.lock noch .venv entstehen dabei im Ordner selbst. Ein Abbruch mangels Projekt ist nicht nötig, weil die Inline-Metadaten genau dafür da sind, und die globale Installation oder eine projektartige .venv im Ordner widersprechen diesem Mechanismus.
+source: dev-environment/python-projekt-uv#alltag-danach-aktivierte-venv-oder-uv-run
+status: reviewed
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-session
