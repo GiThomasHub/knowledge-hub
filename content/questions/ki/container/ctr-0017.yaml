@@ -1,0 +1,25 @@
+id: ctr-0017
+topic: container
+competencies:
+- ki-ctr-05
+level: L4
+type: scenario
+situation: Ein Entwicklungsteam will festlegen, wann Claude Code nur noch im Devcontainer arbeiten darf. Sensible
+  Daten liegen in keinem der vier Fälle auf den Rechnern.
+question: Bei welcher Aufgabe ist der Container nach den Kriterien der Lektion Pflicht?
+options:
+- Der Agent soll ein unbekanntes Repository installieren und dessen Tests ausführen.
+- Der Agent soll einer Entwicklerin im eigenen Repository eine Funktion Schritt für Schritt erklären.
+- Der Agent soll unter Aufsicht Tippfehler in der Dokumentation des eigenen Projekts beheben.
+- Der Agent soll im Plan-Modus mit dem Team einen Entwurf für ein neues Modul besprechen.
+answer:
+- 0
+explanation: Fremder, ungeprüfter Code samt Install-Skripten ist ein Pflichtfall, ebenso lange unbeaufsichtigte
+  Läufe und strikte Kundentrennung. Beim Erklären von eigenem Code, beim Korrigieren eines Textes oder beim Besprechen
+  eines Entwurfs wird kein fremder Code ausgeführt und der Mensch ist dabei; dort genügen in der Regel Regeln und
+  Sandbox, sofern keine sensiblen Daten betroffen sind.
+source: container/haerten-und-ki-agenten#ki-agenten-im-container
+status: draft
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly

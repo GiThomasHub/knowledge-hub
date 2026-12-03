@@ -1,0 +1,25 @@
+id: cld-0021
+topic: cloud-hosting
+competencies:
+- ki-cld-07
+level: L4
+type: scenario
+situation: 'Eine Stiftung will Personendaten bei einem US-Anbieter in dessen Region Zürich speichern. Der Projektleiter
+  sagt: «Die Daten bleiben in der Schweiz, damit ist der Datenschutz erledigt.»'
+question: Welche Einschätzung gibst du ab?
+options:
+- Richtig, denn mit der Wahl einer Schweizer Region sind die Pflichten nach revDSG erfüllt.
+- Falsch, denn Personendaten dürfen grundsätzlich bei keinem US-Anbieter gespeichert werden.
+- Richtig, sofern öffentliche Inhalte und Datenbank über ein globales Netzwerk laufen.
+- 'Zu kurz: Vertrag, Auftragsbearbeitung und mögliche Behördenzugriffe sind separat zu prüfen.'
+answer:
+- 3
+explanation: Die Region legt den Speicherort fest, beantwortet aber nicht Vertrag, Auftragsbearbeitung, Unterauftragnehmer
+  und mögliche Behördenzugriffe; diese sind bei US-Anbietern separat zu prüfen. Daraus folgt weder, dass alles erledigt
+  ist, noch, dass ein US-Anbieter in jedem Fall ausscheidet. Ein vorgeschaltetes globales Netzwerk löst die Frage
+  ebenfalls nicht.
+source: cloud-hosting/hosting-beraten#datenstandort-und-anbieter
+status: draft
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly

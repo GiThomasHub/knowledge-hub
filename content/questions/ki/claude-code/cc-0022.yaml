@@ -1,0 +1,25 @@
+id: cc-0022
+topic: claude-code
+competencies:
+- ki-cc-07
+level: L4
+type: scenario
+situation: Die Geschäftsleitung will Claude Code für 40 Entwickler freigeben und verlangt vorher ein verlässliches
+  Monatsbudget. Eigene Verbrauchsdaten gibt es noch keine.
+question: Wie gehst du bei der Budgetierung vor?
+options:
+- Den Richtwert pro Entwickler aus der Doku mit 40 multiplizieren und als fixes Budget zusagen.
+- Allen sofort Zugriff geben und die Limits erst anhand der ersten Jahresabrechnung festlegen.
+- Mit einer Pilotgruppe eine Basislinie messen und erst danach budgetieren und ausrollen.
+- Allen dasselbe günstigste Modell vorschreiben, womit sich eine Messung des Verbrauchs erübrigt.
+answer:
+- 2
+explanation: Der Verbrauch hängt stark von Codebasis, Modellwahl und Arbeitsweise ab. Eine kleine Pilotgruppe liefert
+  die Basislinie, gemessen mit /usage und dem Spend-Report; erst danach wird budgetiert und breit ausgerollt. Der
+  Richtwert aus der Doku ist ein Anhaltspunkt, keine Zusage für die eigene Firma. Breit ausrollen und erst nach
+  der Jahresrechnung steuern kommt zu spät, und ein einheitliches Modell für alle ersetzt keine Messung.
+source: claude-code/team-setup#kosten-messen-und-steuern
+status: draft
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly

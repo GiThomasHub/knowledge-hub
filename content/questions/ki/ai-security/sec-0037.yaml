@@ -1,0 +1,17 @@
+id: sec-0037
+topic: ai-security
+competencies:
+- ki-sec-02
+level: L1
+type: true_false
+question: Die Bash-Sandbox umschliesst Shell-Befehle samt ihren Kindprozessen, nicht aber MCP-Server und Hooks.
+answer:
+- 0
+explanation: Wahr. Die Sandbox begrenzt Schreiben und Netz für Shell-Befehle und deren Kindprozesse. Datei-Tools,
+  Hooks und MCP-Server liegen ausserhalb; wer den ganzen Prozess umschliessen will, braucht einen Container oder
+  eine VM. Die Annahme «Sandbox an, also ist alles geschützt» ist deshalb falsch.
+source: ai-security/ueberblick#die-acht-schutzschichten
+status: draft
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly

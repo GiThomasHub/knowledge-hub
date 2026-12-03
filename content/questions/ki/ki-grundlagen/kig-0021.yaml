@@ -1,0 +1,25 @@
+id: kig-0021
+topic: ki-grundlagen
+competencies:
+- ki-kig-06
+level: L4
+type: scenario
+situation: Die Geschäftsleitung ist nach einer Anbieter-Demo begeistert und will die automatische Beantwortung von
+  Kundenanfragen sofort für alle einführen.
+question: Welche Rückmeldung an die Geschäftsleitung ist am überzeugendsten und zugleich redlich?
+options:
+- Sofort einführen und Fehler laufend korrigieren, damit die Konkurrenz keinen Vorsprung gewinnt.
+- Vorerst verzichten, weil ein Sprachmodell Details erfinden kann und deshalb für Kunden ungeeignet ist.
+- Referenzen des Anbieters einholen und bei genügend zufriedenen Kunden ohne eigenen Test starten.
+- An echten Anfragen mit Zielwert messen, Menschen prüfen lassen, dann über den Ausbau entscheiden.
+answer:
+- 3
+explanation: 'Eine Demo zeigt meist den besten Fall. Überzeugend ist eine Zahl aus dem eigenen Betrieb: ein kleines
+  Testset echter Fälle, ein Zielwert und ein Prüfschritt. Ein sofortiger breiter Rollout überspringt die Messung,
+  ein pauschales Nein verschenkt Nutzen, und eine grosse Zahl vorgelegter Referenzen des Anbieters sagt nichts über
+  die Fehlerquote bei den eigenen Anfragen.'
+source: ki-grundlagen/llm-fuers-management#das-fuenf-minuten-briefing
+status: draft
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly

@@ -1,0 +1,32 @@
+id: sec-0038
+topic: ai-security
+competencies:
+- ki-sec-09
+level: L3
+type: case
+situation: Ein Schweizer Logistikbetrieb mit 80 Mitarbeitenden hat ein Kundenportal, einen VPN-Zugang und interne
+  Fachanwendungen. Gepatcht wird monatlich durch eine einzige Person, ein Inventar der Systeme gibt es nicht.
+question: Entwirf ein Patch-Regime für diesen Betrieb und erkläre der Geschäftsleitung, warum das bisherige Vorgehen
+  nicht mehr reicht. Skizziere in Stichworten.
+model_answer: '**Warum:** KI-Agenten vergleichen den Code vor und nach einem Patch, leiten die Lücke ab und nutzen
+  sie aus; das Fenster schrumpft auf Tage oder Stunden. Ein monatlicher Zyklus lässt internetnahe Systeme zu lange
+  offen. **Regime:** 1) Inventar der internetnahen Systeme (Portal, VPN) mit Verantwortlichen. 2) Zwei Spuren: kritische
+  Lücken auf exponierten Systemen spätestens 24 Stunden nach Veröffentlichung (BACS, 24.11.2026), Rest im regulären
+  Zyklus. 3) Organisation: Wer beobachtet Meldungen, wer entscheidet, wer testet, wer darf nachts ausrollen, wer
+  vertritt die eine Person. 4) Exposition verkleinern (z. B. Allow-Listen, Geoblocking, nicht Nötiges vom Netz nehmen).
+  5) Grundhygiene: keine Standardpasswörter, MFA oder Passkeys, minimale Rechte. 6) Erkennung auffälliger Muster
+  und regelmässige Penetrationstests.'
+rubric:
+- Erklärt Patch-Diffing und das kürzere Fenster in verständlichen Worten
+- Beginnt mit einem Inventar der internetnahen Systeme
+- Trennt eine 24-Stunden-Spur für kritische, exponierte Systeme vom regulären Zyklus
+- Regelt Zuständigkeit, Test, Ausrollen und Stellvertretung
+- Ergänzt Exposition, Anmeldung (MFA/Passkeys) oder Erkennung
+explanation: Eine gute Antwort erklärt den Mechanismus (Patch-Diffing durch Agenten, kürzeres Fenster), trennt zwei
+  Spuren, regelt die organisatorischen Zuständigkeiten für die 24 Stunden und vergisst die Grundhygiene nicht. Ein
+  blosses «häufiger patchen» oder der Kauf eines Werkzeugs genügt nicht.
+source: ai-security/ki-beschleunigte-angriffe#was-du-daraus-fuer-ein-patch-regime-machst
+status: draft
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly
