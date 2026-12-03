@@ -14,7 +14,7 @@ answer:
 - 0
 explanation: git clone erhält das Ausführbit normalerweise, ein Download als Zip o. Ä. nicht – dann fehlt beim Skript selbst das x-Recht, unabhängig von seinem Inhalt. chmod +x setup.sh (oder vor dem Commit git update-index --chmod=+x setup.sh) behebt das. Ein fehlendes uv oder pyproject.toml würde zu anderen, eigenen Meldungen des Skripts führen, nicht zu Permission denied, und am Skript selbst liegt es bei korrekt gesetztem Ausführbit nicht.
 source: dev-environment/python-projekt-uv#setup-sh-der-primaere-weg-fuer-einen-frischen-klon
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-session

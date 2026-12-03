@@ -14,7 +14,7 @@ answer:
 - 2
 explanation: setup.sh ist seit Skill-Version 1.5.4 der primäre Onboarding-Weg und macht in einem Schritt, was ein frischer Klon braucht – .env aus .env.example anlegen, uv sync --locked aufrufen, pre-commit aktivieren. uv init würde das bestehende Projekt neu initialisieren statt es einzurichten, das manuelle Kopieren von .env ist der inzwischen sekundäre Weg, und pip install -r requirements.txt greift nur, wenn gar kein pyproject.toml existiert.
 source: dev-environment/python-projekt-uv#setup-sh-der-primaere-weg-fuer-einen-frischen-klon
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-session
