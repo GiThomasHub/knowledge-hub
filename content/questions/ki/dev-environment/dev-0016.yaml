@@ -1,0 +1,20 @@
+id: dev-0016
+topic: dev-environment
+competencies:
+- ki-dev-03
+level: L2
+type: single
+question: Ein Teammitglied klont ein Projekt mit committetem setup.sh frisch und hat sonst noch nichts eingerichtet. Was ist der primäre nächste Schritt?
+options:
+- uv init --package im geklonten Ordner erneut ausführen
+- Von Hand .env aus .env.example kopieren, dann uv sync
+- ./setup.sh ausführen
+- pip install -r requirements.txt, weil das immer funktioniert
+answer:
+- 2
+explanation: setup.sh ist seit Skill-Version 1.5.4 der primäre Onboarding-Weg und macht in einem Schritt, was ein frischer Klon braucht – .env aus .env.example anlegen, uv sync --locked aufrufen, pre-commit aktivieren. uv init würde das bestehende Projekt neu initialisieren statt es einzurichten, das manuelle Kopieren von .env ist der inzwischen sekundäre Weg, und pip install -r requirements.txt greift nur, wenn gar kein pyproject.toml existiert.
+source: dev-environment/python-projekt-uv#setup-sh-der-primaere-weg-fuer-einen-frischen-klon
+status: draft
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-session
