@@ -4,9 +4,10 @@ level: L2
 summary: Die vier Schichten von Defaults bis Umgebungsvariablen, .env und .env.example richtig nutzen, Secrets typisiert laden, persönliche Schlüssel ausserhalb des Repos halten und den Unterschied zwischen Bauzeit und Laufzeit verstehen.
 competencies: [ki-dev-04]
 volatility: tief
-last_verified: 2026-11-27
+last_verified: 2026-12-03
 sources:
   - Skill dev-environment, references/config-und-secrets.md und references/fallstricke.md (geprüft 27.11.2026)
+  - Skill dev-environment, assets/setup.sh v1.5.4 (PR #25 «setup.sh als primärer Onboarding-Weg», Stand 03.12.2026)
   - grundlagen/diverses.md (Abschnitt 1.3, Claude-API-Key isoliert hinterlegen), Stand 27.11.2026
   - grundlagen/container.md (3.4 ENV vs. ARG, .dockerignore; 10 .env)
   - VSCode Terminal Docker.docx (D.3 – Secrets im Image bleiben im Image)
@@ -54,6 +55,8 @@ APP_BUDGET_CHF=20           # Monatsgrenze für API-Kosten
 ```
 
 Jede neue Variable kommt **immer auch** in `.env.example`. Sonst weiss niemand im Team – und kein Agent –, was nötig ist.
+
+Beim frischen Klon muss niemand `.env.example` von Hand kopieren: Das committete `setup.sh` ([Python-Projekte mit uv](#/l/dev-environment/python-projekt-uv)) legt `.env` automatisch daraus an, sofern noch keine vorhanden ist, und fasst eine bestehende `.env` nie an.
 
 ## Typisiert laden statt `os.getenv` überall
 
