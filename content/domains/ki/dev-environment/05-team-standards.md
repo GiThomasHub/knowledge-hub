@@ -4,21 +4,21 @@ level: L3
 summary: Was ins Repo gehört, damit jede Person und jeder Agent dieselbe Werkbank vorfindet – Workspace-Settings, empfohlene Erweiterungen, Tasks und Debugging, .editorconfig, Vorlagen, Prüfskript und Devcontainer – und was persönlich bleibt.
 competencies: [ki-dev-05]
 volatility: mittel
-last_verified: 2026-11-27
+last_verified: 2026-12-03
 sources:
   - grundlagen/vs_code.md (Abschnitte 5, 6, 9), Stand 27.11.2026
-  - Skill dev-environment, SKILL.md (Checklisten, Definition of Done) und assets/vscode-settings.json (geprüft 27.11.2026)
+  - Skill dev-environment, SKILL.md v1.5.4 (Checklisten, Definition of Done) und assets/vscode-settings.json (PR #25 «setup.sh als primärer Onboarding-Weg», Stand 03.12.2026)
   - grundlagen/container.md (Abschnitte 6–8 – devcontainer.json, ein Basis-Image für alle Projekte)
   - https://code.visualstudio.com/docs/editing/workspaces/workspaces
   - https://code.visualstudio.com/docs/editor/extension-marketplace#_workspace-recommended-extensions
   - https://editorconfig.org/
   - https://containers.dev/
 prompts: [mehr, beispiele, kundengespraech, pruef-mich]
-prompt_context: "Entwicklungsumgebung im Team standardisieren: User- vs. Workspace-Settings, .vscode/settings.json, extensions.json, tasks.json, launch.json, .editorconfig, .gitattributes, Projektvorlage und Prüfskript, Devcontainer als vollständiger Standard, Profiles und Settings Sync, Definition of Done für eine reproduzierbare Umgebung"
+prompt_context: "Entwicklungsumgebung im Team standardisieren: User- vs. Workspace-Settings, .vscode/settings.json, extensions.json, tasks.json, launch.json, .editorconfig, .gitattributes, committetes setup.sh als primärer Onboarding-Weg, Projektvorlage und Prüfskript, Devcontainer als vollständiger Standard, Profiles und Settings Sync, Definition of Done für eine reproduzierbare Umgebung"
 ---
 
 :::tldr
-Ein Team-Standard ist erreicht, wenn ein **frischer Klon** auf einem fremden Rechner mit **zwei Befehlen** läuft (`uv sync --locked`, `uv run pytest`) und alle denselben Formatierer, dieselben Zeilenenden und dieselben Werkzeuge haben. Dafür gehören **Workspace-Einstellungen**, **empfohlene Erweiterungen**, **Tasks**, **`.editorconfig`**, **`.gitattributes`** und bei Bedarf ein **Devcontainer** ins Repo. Persönliches – Farbschema, Tastenkürzel, Schriftgrösse – bleibt in den **User-Settings**.
+Ein Team-Standard ist erreicht, wenn ein **frischer Klon** auf einem fremden Rechner mit **einem Befehl** läuft: `./setup.sh` (committet, primärer Weg seit Skill-Version 1.5.4). Manuell `uv sync --locked` + `uv run pytest` bleibt als sekundärer Weg verfügbar, z. B. für CI. Dazu haben alle denselben Formatierer, dieselben Zeilenenden und dieselben Werkzeuge. Dafür gehören **Workspace-Einstellungen**, **empfohlene Erweiterungen**, **Tasks**, **`.editorconfig`**, **`.gitattributes`**, ein committetes **`setup.sh`** und bei Bedarf ein **Devcontainer** ins Repo. Persönliches – Farbschema, Tastenkürzel, Schriftgrösse – bleibt in den **User-Settings**.
 :::
 
 ## Drei Stufen der Standardisierung
@@ -105,7 +105,8 @@ Lokal formatiert VS Code beim Speichern, in CI prüft ein Linter, und ein Agent 
 Ein Team, das regelmässig neue Projekte startet, legt eine **Projektvorlage** an: ein Skript, das Ordnerstruktur, `pyproject.toml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example` und `.vscode/` in einem Schritt erzeugt. Ein **Prüfskript** meldet Abweichungen in bestehenden Projekten: Projekt unter `/mnt/c`, `.env` im Git, fehlende `.env.example`, kein Lock, `credential.helper store`.
 
 :::praxis Definition of Done für eine reproduzierbare Umgebung
-- Frischer Klon + `uv sync --locked` + `uv run pytest` läuft auf einem zweiten Rechner oder im Container.
+- Frischer Klon + `./setup.sh` läuft auf einem zweiten Rechner oder im Container durch (primärer Weg); `uv sync --locked` + `uv run pytest` direkt bleibt als sekundärer, manueller Weg verfügbar.
+- `setup.sh` ist im Repo ausführbar committet (`git ls-files -s setup.sh` zeigt Modus `100755`).
 - Keine Secrets im Git (`git ls-files` ohne `.env`), `.env.example` vollständig.
 - Projekt liegt im Linux-Dateisystem, nicht unter `/mnt/c`.
 - Prüfskript ohne Fehler.
@@ -124,7 +125,7 @@ Die Kosten fehlender Standards sieht man selten direkt: Onboarding dauert Tage s
 :::
 
 :::spickzettel
-- Ziel: **frischer Klon + 2 Befehle = läuft**, überall gleich
+- Ziel: **frischer Klon + `./setup.sh` = läuft**, überall gleich; `uv sync --locked`/`uv run` manuell bleibt sekundär
 - Stufen: **Dateien im Repo → Vorlage + Prüfskript → Devcontainer**
 - Workspace (`.vscode/settings.json`, `extensions.json`, `tasks.json`, `launch.json`) ins Git; **User-Settings persönlich**
 - Pfade mit `${workspaceFolder}`, keine persönlichen Pfade

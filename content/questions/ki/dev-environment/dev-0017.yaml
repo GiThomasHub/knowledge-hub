@@ -1,0 +1,21 @@
+id: dev-0017
+topic: dev-environment
+competencies:
+- ki-dev-03
+level: L2
+type: scenario
+situation: Nach einem git pull ist eine neue Abhängigkeit zu pyproject.toml und uv.lock hinzugekommen. Ein Entwickler führt daraufhin erneut ./setup.sh aus, obwohl das Projekt bei ihm schon lief.
+question: Was passiert dabei?
+options:
+- Das Skript bricht ab, weil das Projekt schon eingerichtet ist
+- Es installiert nur die neu hinzugekommene Abhängigkeit nach, Rest bleibt unverändert
+- Es löscht .venv und .env und baut beides komplett neu auf
+- Es überschreibt die lokale .env mit den Platzhaltern aus .env.example
+answer:
+- 1
+explanation: "setup.sh ist idempotent, weil es intern auf uv sync setzt – das synchronisiert nur die Differenz zum aktuellen Lock-Stand nach, statt die Umgebung neu aufzubauen. Ein Abbruch wäre kontraproduktiv, und sowohl das Löschen von .venv/.env als auch ein Überschreiben der bestehenden .env widersprechen dem Skript, das eine vorhandene .env nie anfasst."
+source: dev-environment/python-projekt-uv#setup-sh-der-primaere-weg-fuer-einen-frischen-klon
+status: reviewed
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-session
