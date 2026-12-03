@@ -6,7 +6,7 @@ level: L2
 type: scenario
 situation: Eine Kollegin testet ein Basismodell. Auf «Schreib mir eine Absage an den Lieferanten» antwortet es nicht
   mit einem Brief, sondern hängt weitere ähnliche Aufforderungen an.
-question: Wie erklärst du den Unterschied richtig?
+question: Wie erklärst du dieses Verhalten richtig?
 options:
 - Dem Modell fehlt Wissen; ein Pretraining mit mehr Text würde daraus von selbst einen Assistenten machen.
 - Das Modell setzt Texte fort; Anweisungen zu befolgen lernt es erst im anschliessenden Post-Training.
@@ -19,7 +19,7 @@ explanation: Ein Basismodell aus dem Pretraining setzt Texte fort; erst Supervis
   also nicht in erster Linie Wissen, und ein grösseres Pretraining allein ändert das Verhalten nicht. Während der
   Nutzung lernt das Modell nicht dazu, auch nicht durch wiederholtes Fragen.
 source: ki-grundlagen/wie-modelle-entstehen#die-phasen-im-ueberblick
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-weekly

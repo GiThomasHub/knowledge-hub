@@ -10,16 +10,16 @@ question: Welche Einschätzung gibst du ab?
 options:
 - Richtig, denn mit der Wahl einer Schweizer Region sind die Pflichten nach revDSG erfüllt.
 - Falsch, denn Personendaten dürfen grundsätzlich bei keinem US-Anbieter gespeichert werden.
-- Richtig, sofern öffentliche Inhalte und Datenbank über ein globales Netzwerk laufen.
-- 'Zu kurz: Vertrag, Auftragsbearbeitung und mögliche Behördenzugriffe sind separat zu prüfen.'
+- Richtig, sofern zusätzlich auch die Backups in derselben Schweizer Region gespeichert werden.
+- Falsch, denn Vertrag, Auftragsbearbeitung und Behördenzugriffe sind separat zu prüfen.
 answer:
 - 3
 explanation: Die Region legt den Speicherort fest, beantwortet aber nicht Vertrag, Auftragsbearbeitung, Unterauftragnehmer
   und mögliche Behördenzugriffe; diese sind bei US-Anbietern separat zu prüfen. Daraus folgt weder, dass alles erledigt
-  ist, noch, dass ein US-Anbieter in jedem Fall ausscheidet. Ein vorgeschaltetes globales Netzwerk löst die Frage
-  ebenfalls nicht.
+  ist, noch, dass ein US-Anbieter in jedem Fall ausscheidet. Auch Backups in derselben Region betreffen nur den
+  Speicherort und lösen diese Punkte nicht.
 source: cloud-hosting/hosting-beraten#datenstandort-und-anbieter
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-weekly

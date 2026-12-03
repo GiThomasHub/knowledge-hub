@@ -17,7 +17,7 @@ explanation: Managed Settings werden zentral gesetzt und sind nur mit Adminrecht
   und die Bash-Sandbox begrenzt, was Shell-Befehle erreichen; beide beantworten nicht, wer die Konfiguration ändern
   darf.
 source: ai-security/ueberblick#die-acht-schutzschichten
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-weekly

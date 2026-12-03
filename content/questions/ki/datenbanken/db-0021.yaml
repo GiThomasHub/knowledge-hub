@@ -20,7 +20,7 @@ explanation: Standard-PostgreSQL lässt sich mit pg_dump zu einem anderen Anbiet
   den Umbau der Anwendung nicht, und proprietäre Dienste pauschal auszuschliessen ignoriert, dass Tempo manchmal
   wichtiger ist.
 source: datenbanken/datenbank-strategie#lizenz-und-ausstieg
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-weekly

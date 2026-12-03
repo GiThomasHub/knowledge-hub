@@ -26,7 +26,7 @@ explanation: Eine gute Antwort erklärt den Mechanismus (Patch-Diffing durch Age
   Spuren, regelt die organisatorischen Zuständigkeiten für die 24 Stunden und vergisst die Grundhygiene nicht. Ein
   blosses «häufiger patchen» oder der Kauf eines Werkzeugs genügt nicht.
 source: ai-security/ki-beschleunigte-angriffe#was-du-daraus-fuer-ein-patch-regime-machst
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-weekly

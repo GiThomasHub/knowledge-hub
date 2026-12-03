@@ -19,7 +19,7 @@ explanation: Der Verbrauch hängt stark von Codebasis, Modellwahl und Arbeitswei
   Richtwert aus der Doku ist ein Anhaltspunkt, keine Zusage für die eigene Firma. Breit ausrollen und erst nach
   der Jahresrechnung steuern kommt zu spät, und ein einheitliches Modell für alle ersetzt keine Messung.
 source: claude-code/team-setup#kosten-messen-und-steuern
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-weekly

@@ -11,7 +11,7 @@ explanation: Wahr. Die Sandbox begrenzt Schreiben und Netz für Shell-Befehle un
   Hooks und MCP-Server liegen ausserhalb; wer den ganzen Prozess umschliessen will, braucht einen Container oder
   eine VM. Die Annahme «Sandbox an, also ist alles geschützt» ist deshalb falsch.
 source: ai-security/ueberblick#die-acht-schutzschichten
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-weekly

@@ -6,7 +6,7 @@ level: L4
 type: scenario
 situation: Beim Aufbau des Agenten-Inventars findest du einen produktiven Agenten mit Schreibrechten, der mit dem
   persönlichen API-Schlüssel eines Mitarbeiters läuft, der das Unternehmen vor drei Monaten verlassen hat.
-question: Was empfiehlst du als Erstes und als Regel für die Zukunft?
+question: Was empfiehlst du?
 options:
 - Den Agenten stoppen, Schlüssel sperren und nur mit neuem Owner und Service-Account wieder freigeben.
 - Den Agenten weiterlaufen lassen, ihn im Inventar erfassen und beim nächsten Jahresreview neu beurteilen.
@@ -20,7 +20,7 @@ explanation: Ein Agent ohne verantwortliche Person gehört stillgelegt oder ausd
   ohne es zu lösen; den persönlichen Schlüssel weiterzugeben verschleiert, wer handelt; ein pauschales Verbot aller
   Agenten treibt Fachabteilungen eher in Schatten-Lösungen.
 source: ki-beratung/agenten-inventar-und-governance#vom-inventar-zur-governance
-status: draft
+status: reviewed
 created: '2026-12-03'
 last_verified: '2026-12-03'
 author: claude-weekly
