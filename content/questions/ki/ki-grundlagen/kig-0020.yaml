@@ -1,0 +1,25 @@
+id: kig-0020
+topic: ki-grundlagen
+competencies:
+- ki-kig-04
+level: L2
+type: scenario
+situation: Eine Kollegin testet ein Basismodell. Auf «Schreib mir eine Absage an den Lieferanten» antwortet es nicht
+  mit einem Brief, sondern hängt weitere ähnliche Aufforderungen an.
+question: Wie erklärst du dieses Verhalten richtig?
+options:
+- Dem Modell fehlt Wissen; ein Pretraining mit mehr Text würde daraus von selbst einen Assistenten machen.
+- Das Modell setzt Texte fort; Anweisungen zu befolgen lernt es erst im anschliessenden Post-Training.
+- Das Modell muss die Aufforderung öfter sehen; es lernt während der Nutzung, wie man sie beantwortet.
+- Das Modell wurde mit RLHF übertrainiert und weicht deshalb Aufträgen aus, die Verantwortung verlangen.
+answer:
+- 1
+explanation: Ein Basismodell aus dem Pretraining setzt Texte fort; erst Supervised Fine-Tuning mit Beispielen «Anweisung,
+  gute Antwort» und anschliessendes RLHF bzw. Constitutional AI machen daraus einen Assistenten. Dem Modell fehlt
+  also nicht in erster Linie Wissen, und ein grösseres Pretraining allein ändert das Verhalten nicht. Während der
+  Nutzung lernt das Modell nicht dazu, auch nicht durch wiederholtes Fragen.
+source: ki-grundlagen/wie-modelle-entstehen#die-phasen-im-ueberblick
+status: reviewed
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly

@@ -1,0 +1,23 @@
+id: sec-0036
+topic: ai-security
+competencies:
+- ki-sec-02
+level: L1
+type: single
+question: Welche Schutzschicht sorgt für Regeln, die weder ein Repository noch Claude selbst ändern kann?
+options:
+- Der Permission-Modus
+- Die Hooks
+- Die Managed Settings
+- Die Bash-Sandbox
+answer:
+- 2
+explanation: Managed Settings werden zentral gesetzt und sind nur mit Adminrechten änderbar. Der Permission-Modus
+  legt fest, wie viel ohne Rückfrage läuft, und schützt keine Regeln vor Änderungen. Hooks sind eigene Prüfskripte
+  und die Bash-Sandbox begrenzt, was Shell-Befehle erreichen; beide beantworten nicht, wer die Konfiguration ändern
+  darf.
+source: ai-security/ueberblick#die-acht-schutzschichten
+status: reviewed
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly

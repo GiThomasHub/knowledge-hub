@@ -1,0 +1,26 @@
+id: ctr-0017
+topic: container
+competencies:
+- ki-ctr-05
+level: L4
+type: scenario
+situation: Ein Entwicklungsteam will festlegen, wann Claude Code nur noch im Devcontainer arbeiten darf. Sensible
+  Daten liegen in keinem der vier Fälle auf den Rechnern.
+question: Für welche dieser Aufgaben sollte der Devcontainer Pflicht sein?
+options:
+- Der Agent soll ein unbekanntes Repository samt Paketen installieren und dessen Tests ausführen.
+- Der Agent soll im eigenen Repository mit Rückfragen eine grössere Umbenennung über viele Dateien machen.
+- Der Agent soll unter Aufsicht ein Shell-Skript des eigenen Teams überarbeiten und gleich ausprobieren.
+- Der Agent soll im eigenen Projekt mit Rückfragen die gewohnten Tests starten und einen Fehler beheben.
+answer:
+- 0
+explanation: Fremder, ungeprüfter Code samt Install-Skripten ist ein Pflichtfall, ebenso lange unbeaufsichtigte
+  Läufe und strikte Kundentrennung. Eine grosse Umbenennung, ein Skript des eigenen Teams oder die gewohnten Tests
+  führen keinen fremden Code ein, und der Mensch ist mit Rückfragen oder Aufsicht dabei; dort genügen in der Regel
+  Regeln und Sandbox, sofern keine sensiblen Daten betroffen sind. Viele geänderte Dateien oder das Ausführen eigener
+  Befehle allein machen den Container noch nicht zur Pflicht.
+source: container/haerten-und-ki-agenten#ki-agenten-im-container
+status: reviewed
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly

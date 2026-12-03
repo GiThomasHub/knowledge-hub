@@ -1,0 +1,26 @@
+id: ber-0023
+topic: ki-beratung
+competencies:
+- ki-ber-07
+level: L4
+type: scenario
+situation: Beim Aufbau des Agenten-Inventars findest du einen produktiven Agenten mit Schreibrechten, der mit dem
+  persönlichen API-Schlüssel eines Mitarbeiters läuft, der das Unternehmen vor drei Monaten verlassen hat.
+question: Was empfiehlst du?
+options:
+- Den Agenten stoppen, Schlüssel sperren und nur mit neuem Owner und Service-Account wieder freigeben.
+- Den Agenten weiterlaufen lassen, ihn im Inventar erfassen und beim nächsten Jahresreview neu beurteilen.
+- Den Schlüssel an die Teamleitung weitergeben, damit der Betrieb ohne Unterbruch dokumentiert weiterläuft.
+- Alle Agenten im Unternehmen verbieten, bis ein vollständiges Register mit sämtlichen Feldern vorliegt.
+answer:
+- 0
+explanation: Ein Agent ohne verantwortliche Person gehört stillgelegt oder ausdrücklich neu zugeteilt und freigegeben,
+  und sein Schlüssel muss unter Kontrolle gebracht werden. Künftig gehören ein Service-Account mit benanntem Owner,
+  eine Review-Frist und die Stilllegung ins Inventar. Weiterlaufenlassen und nur eintragen dokumentiert das Problem,
+  ohne es zu lösen; den persönlichen Schlüssel weiterzugeben verschleiert, wer handelt; ein pauschales Verbot aller
+  Agenten treibt Fachabteilungen eher in Schatten-Lösungen.
+source: ki-beratung/agenten-inventar-und-governance#vom-inventar-zur-governance
+status: reviewed
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly

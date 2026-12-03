@@ -1,0 +1,26 @@
+id: db-0021
+topic: datenbanken
+competencies:
+- ki-db-07
+level: L4
+type: scenario
+situation: Ein Startup will für sein Produkt eine proprietäre Dokument-Datenbank eines grossen Anbieters einsetzen,
+  weil das Team damit am schnellsten ist. Ein Investor fragt, wie leicht man wieder wechseln kann.
+question: Welche Beratung zum Ausstieg ist richtig?
+options:
+- Der Wechsel ist problemlos, sofern die Datenbank von Anfang an in der Region Zürich liegt.
+- Ein Wechsel braucht Umbau; das bewusst entscheiden, dokumentieren und gegen PostgreSQL abwägen.
+- Proprietäre Dienste sind für Produkte ungeeignet und sollten in jedem Fall ausgeschlossen werden.
+- Ein monatlicher Datenexport genügt, damit die Anwendung jederzeit ohne Anpassung umziehen kann.
+answer:
+- 1
+explanation: Standard-PostgreSQL lässt sich mit pg_dump zu einem anderen Anbieter umziehen; bei proprietären Diensten
+  bedeutet ein Wechsel Umbau. Das ist nicht verboten, gehört aber bewusst entschieden und dokumentiert. Eine Schweizer
+  Region sagt etwas über den Speicherort, nichts über die Portabilität. Ein regelmässiger Export allein ersetzt
+  den Umbau der Anwendung nicht, und proprietäre Dienste pauschal auszuschliessen ignoriert, dass Tempo manchmal
+  wichtiger ist.
+source: datenbanken/datenbank-strategie#lizenz-und-ausstieg
+status: reviewed
+created: '2026-12-03'
+last_verified: '2026-12-03'
+author: claude-weekly
