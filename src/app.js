@@ -35,6 +35,8 @@ function recordAnswer(qid, ok) {
 }
 function markRead(lid) { P.lessons[lid] = { read: new Date().toISOString() }; saveProgress(); }
 function unmarkRead(lid) { delete P.lessons[lid]; saveProgress(); }
+// Zuletzt geöffnete Lektion (unabhängig vom "Als gelesen markieren") für den Weiterlesen-Button auf der Startseite.
+function trackVisit(lid) { P.lastLesson = { id: lid, at: new Date().toISOString() }; saveProgress(); }
 function mergeProgress(a, b) {
   if (!b) return a; const out = { ...a, v: 1, q: { ...a.q }, lessons: { ...a.lessons } };
   for (const [k, v] of Object.entries(b.q || {})) if (!out.q[k] || (v.last || "") > (out.q[k].last || "")) out.q[k] = v;
@@ -223,10 +225,21 @@ function dueList() {
   return reviewed().filter((q) => P.q[q.id] && P.q[q.id].due <= d).sort((a, b) => P.q[a.id].due.localeCompare(P.q[b.id].due));
 }
 function dailyFive() {
-  const due = dueList();
+  // Fälligkeit entscheidet, OB eine Frage in Frage kommt – die Reihenfolge innerhalb von "fällig"
+  // und "neu" wird gemischt, damit nicht jeden Tag dieselben zuerst drankommen.
+  const due = shuffle(dueList());
   const started = new Set(Object.keys(P.lessons).map((l) => l.split("/")[0]));
-  const fresh = shuffle(reviewed().filter((q) => !P.q[q.id])).sort((a, b) => (started.has(b.topic) - started.has(a.topic)) || a.level.localeCompare(b.level));
-  return [...due, ...fresh].slice(0, 5);
+  // Noch nie gezeigte neue Fragen haben Vorrang vor solchen, die schon mal in einem Daily 5
+  // auftauchten, aber nie beantwortet wurden (abgebrochen o. Ä.) – so wiederholen sich
+  // unbeantwortete Fragen nicht sofort wieder.
+  const shownBefore = (q) => (P.shown?.[q.id] ? 1 : 0);
+  const fresh = shuffle(reviewed().filter((q) => !P.q[q.id]))
+    .sort((a, b) => shownBefore(a) - shownBefore(b) || (started.has(b.topic) - started.has(a.topic)) || a.level.localeCompare(b.level));
+  const list = [...due, ...fresh].slice(0, 5);
+  P.shown = P.shown || {};
+  const d = today();
+  for (const q of list) if (!P.q[q.id]) P.shown[q.id] = d;
+  return list;
 }
 // Die Tagesauswahl liegt für den ganzen Tag fest (in P.daily), statt bei jedem Aufruf neu
 // aus dem Pool der noch nie gesehenen Fragen zu ziehen – sonst gäbe es nie ein Ende.
@@ -243,13 +256,13 @@ const answeredToday = (q) => { const e = P.q[q.id]; return !!e && (e.last || "")
 const views = {
   home() {
     const dom = S.site.domains;
-    const due = dueList().length;
-    const last = Object.entries(P.lessons).sort((a, b) => b[1].read.localeCompare(a[1].read))[0];
+    const dailyOpen = todaysDaily().filter((q) => !answeredToday(q)).length > 0;
+    const last = P.lastLesson?.id && S.site.lessons[P.lastLesson.id] ? [P.lastLesson.id] : null;
     const allT = dom.flatMap((d) => d.topics);
     app.innerHTML = `
       <section class="hero"><h1>Vom Anfänger zum AI-Profi</h1>
         <p class="summary">Lektionen mit Bildern und Hidden Gems, ein Fragekatalog mit Karteikasten und Prompts, mit denen du in jedem LLM tiefer gehst. Die Kompetenzmatrix zeigt, was auf jeder Stufe sitzen muss – von den Grundlagen (L1) bis zur Beratung auf Senior-Consultant-Niveau (L4).</p>
-        <div class="row"><a class="btn primary" href="#/daily">▶ Daily 5 ${due ? `(${due} fällig)` : ""}</a>${last ? `<a class="btn" href="#/l/${last[0]}">Weiterlesen: ${esc(S.site.lessons[last[0]]?.title || "")}</a>` : `<a class="btn" href="#/pfade">Lernpfad wählen</a>`}<a class="btn" href="#/pruefung">Prüfung</a></div></section>
+        <div class="row">${dailyOpen ? `<a class="btn primary" href="#/daily">▶ Daily 5</a>` : ""}${last ? `<a class="btn" href="#/l/${last[0]}">Weiterlesen: ${esc(S.site.lessons[last[0]]?.title || "")}</a>` : `<a class="btn" href="#/pfade">Lernpfad wählen</a>`}<a class="btn" href="#/pruefung">Prüfung</a></div></section>
       <div class="home-grid">
         <div>${dom.map((d) => `<div class="section-title"><h2>${d.icon} ${esc(d.title)}</h2><a class="small" href="#/abdeckung">Abdeckung</a></div><div class="grid">${d.topics.map(topicCard).join("")}</div>`).join("")}</div>
         <aside><div class="card"><h3>Kompetenz-Radar</h3><p class="small muted">Je Thema 0–4 Stufen, gemessen an gemeisterten Fragen (Fach ≥ ${MASTERED_BOX}).</p><div class="radar-wrap">${radar(allT)}</div></div>
@@ -278,6 +291,7 @@ const views = {
   },
   async lesson(lid, anchor) {
     const meta = S.site.lessons[lid]; if (!meta) return views.notfound();
+    trackVisit(lid);
     const L = S.lessons[lid] || (S.lessons[lid] = await getJSON(`data/lessons/${lid.replace("/", "__")}.json`));
     const t = S.site.topics[L.topic]; const ctx = promptContext(L, t);
     const idx = t.lessons.indexOf(lid); const prev = t.lessons[idx - 1], next = t.lessons[idx + 1];
