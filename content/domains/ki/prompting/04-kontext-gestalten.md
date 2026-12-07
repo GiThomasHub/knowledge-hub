@@ -51,7 +51,7 @@ Claude kann den **unveränderten Anfang** eines Prompts zwischenspeichern. Folgt
 | Cache schreiben, Lebensdauer 1 Stunde | 2× |
 | Cache lesen | 0,1× oder weniger (je nach Modell) |
 
-Ein Präfix, das **einmal** innerhalb von fünf Minuten wiederverwendet wird, lohnt sich bereits (1,25 + 0,1 < 2). Jeder Treffer verlängert die Lebensdauer.
+Ein Präfix, das **einmal** innerhalb von fünf Minuten wiederverwendet wird, lohnt sich bereits (1,25 + 0,1 < 2). Beim 1-Stunden-Cache braucht es **zwei** Wiederverwendungen (nach einer: 2 + 0,1 > 2; nach zwei: 2 + 0,2 < 3; Stand 07.12.2026). Jeder Treffer verlängert die Lebensdauer.
 
 :::falle Ein Datum im System-Prompt zerstört den Cache
 Der Cache greift nur, wenn **jedes Zeichen bis zur Cache-Grenze identisch** ist – in der Reihenfolge Werkzeuge → System → Nachrichten. Typische Cache-Killer: das heutige Datum oder eine Anfrage-ID im System-Prompt, Benutzernamen in den Regeln, abgerufene Suchtreffer **vor** den festen Anweisungen, JSON mit wechselnder Schlüsselreihenfolge, Werkzeuge, die je nach Anfrage ein- und ausgeblendet werden, und Gesprächsverläufe, die **vorne gekürzt** werden. Alles Veränderliche gehört **hinter** die letzte Cache-Grenze.
@@ -88,7 +88,7 @@ Eine Zusammenfassung wirkt vollständig, auch wenn die entscheidende Kündigungs
 - Kontextfenster = **Arbeitstisch**: begrenzt, jedes Mal bezahlt, voll = schlechter (**Context Rot**)
 - Reihenfolge: **Werkzeuge → System → Dokumente → Verlauf → Frage**
 - **Lange Dokumente oben, Frage und kritische Anweisungen am Ende**; Mitte wird schlechter gefunden
-- **Caching**: Schreiben 1,25× (5 Min.) / 2× (1 Std.), Lesen ≤ 0,1×; lohnt ab 1 Wiederverwendung
+- **Caching**: Schreiben 1,25× (5 Min.) / 2× (1 Std.), Lesen ≤ 0,1×; lohnt ab 1 Wiederverwendung (5 Min.) bzw. 2 (1 Std.)
 - Cache-Killer: **Datum/IDs im System-Prompt**, Suchtreffer vor Regeln, vorne kürzen
 - Prüfen mit `cache_creation_input_tokens` / `cache_read_input_tokens`
 - Hebel: **Referenzen statt Inhalt → maskieren → zusammenfassen → frische Daten verdichten**
