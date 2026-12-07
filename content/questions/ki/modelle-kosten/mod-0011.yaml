@@ -12,7 +12,7 @@ options:
 - 0,3× statt 3,0× – neun Zehntel gespart
 answer:
 - 0
-explanation: 1,25 + 0,1 + 0,1 = 1,45 gegenüber 3,0. Caching lohnt sich ab der ersten Wiederverwendung. 0,3× würde das einmalige Schreiben vergessen.
+explanation: 1,25 + 0,1 + 0,1 = 1,45 gegenüber 3,0. Mit 5 Minuten Lebensdauer lohnt sich Caching ab der ersten Wiederverwendung (beim 1-Stunden-Cache mit 2× Schreibpreis erst ab der zweiten). 0,3× würde das einmalige Schreiben vergessen.
 source: modelle-kosten/caching-und-batch#prompt-caching
 status: reviewed
 created: '2026-11-27'

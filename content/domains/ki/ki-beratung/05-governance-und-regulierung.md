@@ -8,13 +8,16 @@ last_verified: 2026-11-28
 sources:
   - https://www.fedlex.admin.ch/eli/cc/2022/491/de (DSG, u. a. Art. 21 automatisierte Einzelentscheidung)
   - https://www.bj.admin.ch/de/kuenstliche-intelligenz (Stand Schweizer KI-Regulierung; geprüft 28.11.2026)
+  - https://www.uvek.admin.ch/de/newnsb/s2TQiUUjrA5D (Zwischenstand KI-Regulierung, 28.10.2026; geprüft 07.12.2026)
+  - https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act (Art. 50 und Übergangsfrist; geprüft 07.12.2026)
+  - https://ai-act-service-desk.ec.europa.eu/en/faq (Anwendungsfristen, neue Verbote; geprüft 07.12.2026)
   - https://www.kmu.admin.ch/de/bis-anfang-2027-soll-ein-vorentwurf-zur-ki-regulierung-ausgearbeitet-werden (23.09.2026)
   - https://eeas.europa.eu/delegations/chile/artificial-intelligence-council-gives-final-green-light-simplify-and-streamline-rules_en (Digital Omnibus on AI, neue Fristen)
   - https://www.cuatrecasas.com/en/portugal/intellectual-property/art/digital-omnibus-ai-has-been-published (Publikation 24.07.2026, KI-Kompetenz Art. 4)
   - Skill ai-security-privacy, references/schweiz.md (Datenfrage Schweiz; geprüft 27.11.2026)
   - claude_financial_services_masterclass (1).docx (Kapitel 9.5 – Daten-Governance vor Go-Live)
 prompts: [mehr, beispiele, finde-den-fehler, pruef-mich]
-prompt_context: "KI-Governance schlank: Datenklassen-Regel (erlaubt, mit Auflagen, verboten) je Werkzeug und Kontotyp; Freigabe für Werkzeuge (Vertrag, Datenstandort, Training, Admin) und für Use Cases (Steckbrief, Risiko, Prüfschritt); Rollen: Geschäftsleitung (Verantwortung, Risikobereitschaft), KI-Verantwortliche (Koordination), Datenschutz (Beurteilung), IT/Sicherheit (Einstellungen, Konten), Fachbereich (Use-Case-Verantwortung, Prüfung), Champions; Inventar der Use Cases; Weisung/Nutzungsrichtlinie; Recht Schweiz Stand 28.11.2026: keine spezifische KI-Gesetzgebung, geltendes Recht (revDSG, Berufsgeheimnis, Urheberrecht, Arbeitsrecht, Branchenregeln wie FINMA) gilt; Bundesrat Februar 2025: Europaratskonvention ratifizieren, sektorspezifisch, Vernehmlassungsvorlage erwartet Frühjahr 2027 zu Transparenz, Datenschutz, Nichtdiskriminierung, Aufsicht; Konvention unterzeichnet 27.03.2025; DSG Art. 21 automatisierte Einzelentscheidung; EU AI Act gilt für Schweizer Firmen, wenn Systeme in der EU angeboten oder Ergebnisse dort genutzt werden; verbotene Praktiken und KI-Kompetenz (Art. 4) seit 2.2.2025, GPAI seit 2.8.2025, Transparenzpflichten seit August 2026; Digital Omnibus on AI (publiziert 24.07.2026): Hochrisiko Anhang III ab 2.12.2027, Anhang I ab 2.8.2028; Art. 4 KI-Kompetenz bleibt als organisatorische Pflicht; keine Rechtsberatung, Fachpersonen beiziehen"
+prompt_context: "KI-Governance schlank: Datenklassen-Regel (erlaubt, mit Auflagen, verboten) je Werkzeug und Kontotyp; Freigabe für Werkzeuge (Vertrag, Datenstandort, Training, Admin) und für Use Cases (Steckbrief, Risiko, Prüfschritt); Rollen: Geschäftsleitung (Verantwortung, Risikobereitschaft), KI-Verantwortliche (Koordination), Datenschutz (Beurteilung), IT/Sicherheit (Einstellungen, Konten), Fachbereich (Use-Case-Verantwortung, Prüfung), Champions; Inventar der Use Cases; Weisung/Nutzungsrichtlinie; Recht Schweiz Stand 28.11.2026: keine spezifische KI-Gesetzgebung, geltendes Recht (revDSG, Berufsgeheimnis, Urheberrecht, Arbeitsrecht, Branchenregeln wie FINMA) gilt; Bundesrat Februar 2025: Europaratskonvention ratifizieren, sektorspezifisch, Vernehmlassung geplant Frühling 2027 zu Transparenz, Datenschutz, Nichtdiskriminierung, Aufsicht, Risikoabschätzung; Konvention unterzeichnet 27.03.2025; DSG Art. 21 automatisierte Einzelentscheidung; EU AI Act gilt für Schweizer Firmen, wenn Systeme in der EU angeboten oder Ergebnisse dort genutzt werden; verbotene Praktiken und KI-Kompetenz (Art. 4) seit 2.2.2025, GPAI seit 2.8.2025, Transparenzpflichten seit 2.8.2026, Übergangsfrist zur Kennzeichnung für ältere Systeme am 2.12.2026 abgelaufen; neue Verbote (nicht einvernehmliche intime Inhalte, Missbrauchsdarstellungen von Kindern) ab 2.12.2026; Digital Omnibus on AI (publiziert 24.07.2026): Hochrisiko Anhang III ab 2.12.2027, Anhang I ab 2.8.2028; Art. 4 KI-Kompetenz bleibt als organisatorische Pflicht; keine Rechtsberatung, Fachpersonen beiziehen"
 ---
 
 :::tldr
@@ -60,17 +63,19 @@ Ein typischer Auslöser für Governance ist [[Schatten-KI]]: Mitarbeitende nutze
 
 - **Keine spezifische KI-Gesetzgebung.** Es gelten das **revDSG**, das **Berufsgeheimnis**, Urheber-, Arbeits- und Wettbewerbsrecht sowie **Branchenregeln** (z. B. Vorgaben der FINMA für Finanzinstitute).
 - **revDSG** im KI-Kontext: Transparenz gegenüber Betroffenen, Datensicherheit, Bekanntgabe ins Ausland, und bei **automatisierten Einzelentscheidungen** mit Rechtsfolge oder erheblicher Beeinträchtigung eine Informationspflicht samt Möglichkeit, eine Überprüfung durch einen Menschen zu verlangen (**Art. 21 DSG**).
-- **Geplante Regulierung:** Die Schweiz hat die **KI-Konvention des Europarats** am **27.03.2025 unterzeichnet**. Der Bundesrat setzt auf einen **sektorspezifischen** Ansatz; eine **Vernehmlassungsvorlage** zu Transparenz, Datenschutz, Nichtdiskriminierung und Aufsicht wird für **Frühjahr 2027** erwartet.
+- **Geplante Regulierung:** Die Schweiz hat die **KI-Konvention des Europarats** am **27.03.2025 unterzeichnet**. Der Bundesrat setzt auf einen **sektorspezifischen** Ansatz; die **Vernehmlassung** zu Transparenz, Datenschutz, Nichtdiskriminierung, Aufsicht und Risikoabschätzung ist für den **Frühling 2027** geplant (Stand 28.10.2026). Daneben liegt seit Oktober 2026 eine **Handreichung für einen KI-Kodex** zur Selbstregulierung vor.
 
 ## Der EU AI Act für Schweizer Unternehmen
 
-Der AI Act gilt für Schweizer Firmen, wenn sie KI-Systeme **in der EU anbieten** oder deren **Ergebnisse in der EU verwendet** werden. Stand 28.11.2026:
+Der AI Act gilt für Schweizer Firmen, wenn sie KI-Systeme **in der EU anbieten** oder deren **Ergebnisse in der EU verwendet** werden. Stand 07.12.2026:
 
 | Was | Seit bzw. ab |
 |---|---|
 | Verbotene Praktiken und **KI-Kompetenz** der Mitarbeitenden (Art. 4) | 2. Februar 2025 |
 | Pflichten für Allzweck-Modelle (GPAI) | 2. August 2025 |
-| Transparenzpflichten (z. B. Hinweis bei Chatbots, Kennzeichnung von Deepfakes) | August 2026, mit Übergangsfristen für bestehende Systeme |
+| Transparenzpflichten (Art. 50, z. B. Hinweis bei Chatbots, Kennzeichnung von Deepfakes) | 2. August 2026 |
+| Maschinenlesbare Kennzeichnung KI-erzeugter Inhalte (Art. 50 Abs. 2) bei Systemen, die vor dem 2. August 2026 auf dem Markt waren | 2. Dezember 2026 (Übergangsfrist abgelaufen) |
+| Neue Verbote: nicht einvernehmliche intime Inhalte und Missbrauchsdarstellungen von Kindern | 2. Dezember 2026 |
 | **Hochrisiko-Systeme** nach Anhang III (z. B. Personalauswahl, Kreditwürdigkeit) | **2. Dezember 2027** (verschoben durch den Digital Omnibus on AI) |
 | Hochrisiko-KI in regulierten Produkten (Anhang I) | 2. August 2028 |
 
@@ -94,8 +99,8 @@ Viele Firmen erwarten ein 40-seitiges KI-Reglement. Wirksamer ist ein **Starterp
 - **Privatkonten** für interne und vertrauliche Daten **verboten**
 - Schweiz (Stand 28.11.2026): **keine KI-Gesetzgebung**, es gelten **revDSG**, Berufsgeheimnis, Branchenregeln
 - **Art. 21 DSG**: automatisierte Einzelentscheidung → informieren, Überprüfung durch Menschen
-- KI-Konvention des Europarats **unterzeichnet 27.03.2025**; Vernehmlassung erwartet **Frühjahr 2027**
-- **EU AI Act**: gilt bei Angebot oder Nutzung **in der EU**; KI-Kompetenz seit 2.2.2025; **Hochrisiko ab 2.12.2027**
+- KI-Konvention des Europarats **unterzeichnet 27.03.2025**; Vernehmlassung geplant **Frühling 2027**
+- **EU AI Act**: gilt bei Angebot oder Nutzung **in der EU**; KI-Kompetenz seit 2.2.2025; Transparenz seit 2.8.2026 (**Übergangsfrist am 2.12.2026 abgelaufen**); **Hochrisiko ab 2.12.2027**
 - **Keine Rechtsberatung** – Fachpersonen beiziehen
 :::
 
