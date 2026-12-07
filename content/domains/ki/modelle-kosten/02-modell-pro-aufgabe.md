@@ -4,9 +4,14 @@ level: L2
 summary: Kleine, mittlere und grosse Modelle im Vergleich, welche Aufgabe auf welche Stufe gehört, wann man eskaliert und wie max_tokens Kosten begrenzt, ohne Antworten abzuschneiden.
 competencies: [ki-mod-02]
 volatility: hoch
-last_verified: 2026-11-27
+last_verified: 2026-12-07
 sources:
   - https://platform.claude.com/docs/en/models/opus-5-5/overview (Modellvergleich, Default effort)
+  - https://platform.claude.com/docs/en/about-claude/pricing (Preise, Tokenizer; geprüft 07.12.2026)
+  - https://platform.claude.com/docs/en/models/overview (Modellpalette, Startempfehlung, Standard-Aufwand; geprüft 07.12.2026)
+  - https://platform.claude.com/docs/en/build-with-claude/effort (Aufwandsstufen, Denken abschalten; geprüft 07.12.2026)
+  - https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence (max_tokens für Agenten, Kosten pro gelöster Aufgabe; geprüft 07.12.2026)
+  - https://platform.claude.com/docs/en/release-notes/overview (Abkündigungen, Änderungen Haiku 5.5; geprüft 07.12.2026)
   - Skill llm-engineering, references/model-and-effort.md (Abschnitt 2 – Routing-Matrix, Abschnitt 3 – Eskalationsregel, max_tokens; geprüft 27.11.2026)
   - Skill llm-engineering, references/effort-and-thinking.md (Beispiel C – Kundenmails sortieren; geprüft 27.11.2026)
   - ai_agent_masterclass (2).docx (Modellwahl im Agenten)
@@ -22,14 +27,19 @@ Nicht jede Aufgabe braucht das grösste Modell. **Klein** (Haiku 5.5) für Einor
 In einer Anwaltskanzlei sortiert nicht die Partnerin die Post. Die **Sachbearbeitung** (klein) ordnet Eingänge zu und erfasst Daten. Die **Associates** (mittel) schreiben Entwürfe und Analysen. Die **Partnerin** (gross) entscheidet die heiklen Fälle und unterschreibt das Gutachten. Wer alles der Partnerin gibt, zahlt Partnerinnen-Honorare für Postsortierung – und wartet länger.
 :::
 
-## Die Modellstufen (Stand 27.11.2026)
+## Die Modellstufen (Stand 07.12.2026)
 
-| Stufe | Modell | Preis USD/MTok (ein/aus) | Stärke |
-|---|---|---|---|
-| **klein** | Claude Haiku 5.5 | 0.10 / 0.50 (Prompt bis 100 000 Tokens) | am schnellsten, sehr günstig, hohe Mengen |
-| **mittel** | Claude Sonnet 5.5 | 2 / 10 | beste Kombination aus Tempo und Können |
-| **gross** | Claude Opus 5.5 | 4 / 20 | lange, anspruchsvolle Arbeit, Agenten, Planung |
-| **Spitze** | Claude Fable 5.2 | 8 / 40 | schwierigste Fälle – nur mit Nachweis, nie als Standard |
+| Stufe | Modell | Preis USD/MTok (ein/aus) | Standard-Aufwand | Stärke |
+|---|---|---|---|---|
+| **klein** | Claude Haiku 5.5 | 0.10 / 0.50 (Prompt bis 100 000 Tokens) | medium | am schnellsten, sehr günstig, hohe Mengen |
+| **mittel** | Claude Sonnet 5.5 | 2 / 10 | high | beste Kombination aus Tempo und Können |
+| **gross** | Claude Opus 5.5 | 4 / 20 | medium | lange, anspruchsvolle Arbeit, Agenten, Planung |
+| **Spitze** | Claude Fable 5.2 | 8 / 40 | high | schwierigste Fälle – nur mit Nachweis, nie als Standard |
+
+**Zwei Dinge, die man wissen muss** (Stand 07.12.2026):
+
+- **Wer den Aufwand weglässt, bekommt je nach Modell etwas anderes.** Opus 5 und ältere Opus-Modelle liefen ohne Angabe mit `high`, Opus 5.5 läuft mit `medium`. Darum den Aufwand ausdrücklich setzen.
+- **Anthropic empfiehlt im Zweifel Opus 5.5 als Startpunkt** für die meisten Arbeitslasten, für prüfbare Massenaufgaben zuerst Haiku 5.5. Die Zuordnung unten ist eine kostenbewusste Arbeitsregel; ob die kleinere Stufe reicht, zeigt der Vergleich auf eigenen Fällen – gerechnet in **Kosten pro gelöster Aufgabe**, nicht pro Token.
 
 ## Welche Aufgabe auf welche Stufe
 
@@ -54,16 +64,17 @@ Scheitert eine Aufgabe, lohnt die Diagnose: Hat das Modell **zu oberflächlich**
 - `max_tokens` **enthält die Denk-Tokens**. Hoher Aufwand mit kleinem Limit führt dazu, dass das Modell nach dem Denken keinen Platz mehr für die Antwort hat.
 - Wird das Limit erreicht, endet die Antwort mit `stop_reason: "max_tokens"` – **mitten im Satz** oder mitten im JSON.
 - Darum **pro Aufgabe** setzen: klein für Einordnen (die Antwort ist ein Wort), grosszügig für Entwürfe und Agenten-Schritte.
+- Bei Opus 5.5 und Fable 5.2 lässt sich das Denken **nicht abschalten** – den Platz dafür immer einrechnen (Stand 07.12.2026).
 
 | Aufgabe | sinnvolle Grössenordnung |
 |---|---|
 | Kategorie zurückgeben | wenige hundert Tokens |
 | Daten aus einem Dokument herausziehen | einige tausend |
 | Brief oder Bericht entwerfen | einige tausend bis zehntausend, je nach Aufwand |
-| Agenten-Schritt mit hohem Aufwand | grosszügig; Denk-Tokens einrechnen |
+| Agenten-Schritt mit hohem Aufwand | grosszügig; Anthropic nennt für Agenten-Arbeit 64 000, bei teuren Abbrüchen 128 000 (Stand 07.12.2026) |
 
 :::falle Kleines Modell, langer Prompt
-Haiku 5.5 ist bis 100 000 Tokens Prompt sehr günstig – **darüber werden alle Preise verfünffacht**, und zwar für die ganze Anfrage. Ein Agent, der eine grosse Codebasis oder einen langen Verlauf mitschickt, rutscht unbemerkt über die Grenze. Dann kann ein kleines Modell plötzlich so viel kosten wie ein grösseres. Bei kleinen Modellen deshalb den Prompt kurz halten oder die Grenze bewusst in Kauf nehmen. Ausserdem: Neue Tokenizer zählen für denselben Text oft mehr Tokens – nach einem Modellwechsel neu zählen.
+Haiku 5.5 ist bis 100 000 Tokens Prompt sehr günstig – **darüber werden alle Preise verfünffacht**, und zwar für die ganze Anfrage. Ein Agent, der eine grosse Codebasis oder einen langen Verlauf mitschickt, rutscht unbemerkt über die Grenze. Dann kann ein kleines Modell plötzlich so viel kosten wie ein grösseres. Bei kleinen Modellen deshalb den Prompt kurz halten oder die Grenze bewusst in Kauf nehmen. Ausserdem: Der Tokenizer ab Claude 4.7 zählt für denselben Text rund 30 % mehr Tokens (je nach Inhalt) – nach einem Modellwechsel neu zählen.
 :::
 
 ## Mit Belegen entscheiden
@@ -76,6 +87,16 @@ Ob ein kleineres Modell reicht, entscheidet kein Bauchgefühl, sondern ein kurze
 4. Die **günstigste** Einstellung nehmen, die die Qualitätsschwelle mit etwas Reserve schafft – und Entscheid samt Datum festhalten.
 5. Nach jedem **Modellwechsel** wiederholen, weil die Stufen pro Modell neu kalibriert sind.
 
+## Modellwechsel planen
+
+Modelle werden abgekündigt und neue Modelle verhalten sich anders. Stand 07.12.2026:
+
+- **Claude Sonnet 4.5** ist seit dem 30.11.2026 auf der Claude API abgeschaltet; Anfragen liefern einen Fehler.
+- **Claude Opus 4.5** ist abgekündigt und wird am 22.01.2027 abgeschaltet.
+- Von **Haiku 4.5 auf Haiku 5.5** kann Code brechen: `temperature`, `top_p`, `top_k`, `budget_tokens` und vorausgefüllte Antworten (Prefill) werden mit Fehler 400 abgelehnt.
+
+Zum Betrieb gehört darum ein Inventar, welche Anwendung welche Modell-ID verwendet, und ein Testlauf vor jedem Wechsel.
+
 :::berater Im Kundengespräch
 «Wir nehmen einfach überall das beste Modell» ist bequem und meist der teuerste Fehler. Ein Beispiel aus dem Alltag einer Schreinerei: Eingehende Mails auf Deutsch, Französisch und Italienisch werden von Haiku 5.5 in «Offerte», «Reklamation» oder «Termin» eingeordnet – schnell und für Bruchteile eines Rappens pro Mail. Nur die Antwortentwürfe für Reklamationen schreibt Sonnet 5.5. Gleiche Qualität, ein Bruchteil der Kosten.
 :::
@@ -86,7 +107,8 @@ Ob ein kleineres Modell reicht, entscheidet kein Bauchgefühl, sondern ein kurze
 - Oberflächlich → **Aufwand +1** · fehlendes Wissen/Urteil → **Modell +1** · Formatfehler → **Schema**
 - **`max_tokens`** pro Aufgabe; **enthält Denken**; zu klein → `stop_reason: max_tokens`, Antwort abgeschnitten
 - Haiku 5.5: über **100 000 Tokens Prompt × 5**
-- Nach Modellwechsel **Tokens neu zählen** und **neu vergleichen**
+- **Aufwand ausdrücklich setzen** – der Standard ist je Modell verschieden
+- Nach Modellwechsel **Tokens neu zählen** und **neu vergleichen**; Abkündigungen im Auge behalten
 - Entscheid per **Vergleich auf 10–30 echten Eingaben**
 :::
 
