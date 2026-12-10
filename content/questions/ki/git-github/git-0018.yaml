@@ -4,23 +4,23 @@ competencies:
 - ki-git-01
 level: L1
 type: multi
-question: Welche Aussagen zur Anmeldung bei GitHub unter WSL stimmen? (Mehrere richtig)
+question: Du verbindest einen bestehenden Ordner mit einem leeren Repo auf GitHub. Bisher hast du `git init`, `git
+  add .` und `git remote add origin …` ausgeführt. Was gilt in diesem Moment? (Mehrere richtig)
 options:
-- '`gh auth login` und `gh auth setup-git` richten die Anmeldung für HTTPS ein'
-- Für `git push` über HTTPS genügt das normale Passwort des GitHub-Kontos
-- Beim SSH-Key wird nur der öffentliche Teil (`.pub`) bei GitHub hinterlegt
-- Beim SSH-Key wird die Datei `id_ed25519` bei GitHub hochgeladen
-- '`credential.helper cache` behält das Token nur befristet im Arbeitsspeicher'
+- Mit `git remote add` sind die vorgemerkten Dateien bereits hochgeladen
+- Die Dateien sind vorgemerkt (Staging), aber noch in keinem Commit
+- '`origin` ist ein Spitzname für das Repo auf GitHub'
+- Der Befehl `git init` hat auf GitHub ein neues Repo angelegt
+- Auf GitHub ist von deinen Dateien noch nichts angekommen
 answer:
-- 0
+- 1
 - 2
 - 4
-explanation: '`gh auth login` mit `gh auth setup-git` ist der empfohlene Weg für HTTPS. Beim SSH-Key wird nur die
-  Datei mit der Endung `.pub` hinterlegt, der private Schlüssel verlässt den Rechner nie. `credential.helper cache`
-  hält das Token befristet im Arbeitsspeicher, `store` dagegen legt es im Klartext ab. GitHub akzeptiert für Git
-  keine Passwörter mehr, und wer den privaten Schlüssel weitergibt, gibt seine Identität weiter.'
-source: git-github/einrichten-wsl#bei-github-anmelden
-status: draft
+explanation: '`git add` legt die Änderungen nur in die Staging-Area. Erst `git commit` hält sie im lokalen Repository
+  fest, und erst `git push` überträgt sie zum Remote. `git remote add` speichert lediglich die Adresse unter dem
+  Namen `origin` und lädt nichts hoch. `git init` legt ein lokales Repository an, auf GitHub entsteht dadurch nichts.'
+source: git-github/einrichten-wsl#einen-bestehenden-ordner-mit-github-verbinden
+status: reviewed
 created: '2026-12-10'
 last_verified: '2026-12-10'
 author: claude-weekly

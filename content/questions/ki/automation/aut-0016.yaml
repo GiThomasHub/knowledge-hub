@@ -8,7 +8,7 @@ situation: 'Eine Firma will ein internes Agenten-Werkzeug für 200 Mitarbeitende
   Vorschlag der IT: auf jedem Laptop Claude Code installieren und eine Anleitung verteilen.'
 question: Was empfiehlst du?
 options:
-- Ein eigenes Backend mit Anmeldung, Rechten und Protokoll vor API oder Agenten
+- Eigenes Backend mit Login, Rechten und Protokoll, dahinter API oder Managed Agents
 - Den Vorschlag umsetzen und die Anleitung durch eine Schulung für alle ergänzen
 - Eine GitHub Action einrichten, die jede Anfrage als eigenen Workflow abarbeitet
 - Einen Server mit Terminal bereitstellen, auf dem sich alle ein Konto teilen
@@ -20,7 +20,7 @@ explanation: Claude Code im Terminal ist ein Werkzeug für Entwickler, die selbs
   auf Abläufe eines Entwicklungsteams am Repository ausgelegt. Ein geteiltes Konto verhindert Rechtevergabe und
   Nachvollziehbarkeit.
 source: automation/betriebsform#die-fuenf-betriebsformen
-status: draft
+status: reviewed
 created: '2026-12-10'
 last_verified: '2026-12-10'
 author: claude-weekly

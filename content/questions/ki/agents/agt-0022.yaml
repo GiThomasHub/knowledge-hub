@@ -20,7 +20,7 @@ explanation: Empfohlen wird die einfachste Stufe, die das Problem zuverlässig l
   spätere Aufgaben rechtfertigen kein Multi-Agent-System. Ein autonomer Agent passt zu unvorhersehbaren Wegen, nicht
   zu fünf festen Kategorien. Ein Aufruf je Kategorie vervielfacht die Kosten, ohne dass die Aufgabe das verlangt.
 source: agents/architektur-beraten#die-empfehlung-von-unten-nach-oben-begruenden
-status: draft
+status: reviewed
 created: '2026-12-10'
 last_verified: '2026-12-10'
 author: claude-weekly

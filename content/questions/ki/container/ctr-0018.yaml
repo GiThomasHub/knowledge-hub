@@ -19,7 +19,7 @@ explanation: Der Browser läuft unter Windows, der Empfänger des Rückrufs wart
   in den Container. Das Volume bewahrt den Login von Claude Code über einen Rebuild auf, leitet aber keinen Rückruf
   weiter. Als root zu laufen ändert am Netzweg nichts und schwächt die Isolation.
 source: container/devcontainer#ports-und-oauth
-status: draft
+status: reviewed
 created: '2026-12-10'
 last_verified: '2026-12-10'
 author: claude-weekly

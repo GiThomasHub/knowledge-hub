@@ -11,10 +11,11 @@ question: Wie richtest du den Start sicher und kostenkontrolliert ein? Skizziere
 model_answer: '**Zuerst klären:** Gibt es im Unternehmen schon eine Cloud mit Vertrag und Richtlinien? Kein privates
   Konto für Firmendaten. **Zugänge:** MFA auf dem Owner-Konto, im Alltag persönliche Zugänge über SSO mit Rollen,
   Dienstkonto pro Anwendung mit minimalen Rechten. **Keine Schlüsseldatei:** CI meldet sich per Workload Identity
-  Federation bzw. OIDC an. **Standort:** Region `europe-west6` (Zürich), andere Regionen wo möglich sperren. **Kosten:**
-  Budget-Alarme auf mehreren Stufen an mehrere Empfänger; er meldet nur, darum zusätzlich `--max-instances`, Limits
-  und wo passend Spend Caps. **Secrets:** Secret Manager statt Code, Image oder Repo. **Betrieb:** Audit-Logs aktiv,
-  getrennte Projekte für Entwicklung und Produktion, Infrastruktur als Code, sobald es mehr als ein Experiment ist.'
+  Federation bzw. OIDC an. **Standort:** Region `europe-west6` (Zürich), Datenbank und Speicher ebenfalls dort anlegen,
+  andere Regionen wo möglich sperren. **Kosten:** Budget-Alarme auf mehreren Stufen an mehrere Empfänger; er meldet
+  nur, darum zusätzlich `--max-instances`, Limits und wo passend Spend Caps. **Secrets:** Secret Manager statt Code,
+  Image oder Repo. **Betrieb:** Audit-Logs aktiv, getrennte Projekte für Entwicklung und Produktion, Infrastruktur
+  als Code, sobald es mehr als ein Experiment ist.'
 rubric:
 - Ersetzt privates Konto und Schlüsseldatei durch Firmenzugänge und Workload Identity Federation bzw. OIDC
 - Verlangt MFA, kein Owner-Konto im Alltag und minimale Rechte
@@ -25,7 +26,7 @@ explanation: Eine gute Antwort ersetzt privates Konto und Schlüsseldatei, legt 
   von Anfang an fest und sagt ehrlich, dass ein Budget-Alarm nur meldet. Ein blosses «Budget setzen» oder «MFA aktivieren»
   genügt nicht.
 source: cloud-hosting/aws-und-google-cloud#sicherer-start-in-zehn-schritten
-status: draft
+status: reviewed
 created: '2026-12-10'
 last_verified: '2026-12-10'
 author: claude-weekly

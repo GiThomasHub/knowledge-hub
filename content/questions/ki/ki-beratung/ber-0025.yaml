@@ -19,7 +19,7 @@ explanation: Agenten entstehen oft in Fachabteilungen mit selbst erstellten Schl
   eine Scheinkontrolle, und die übrigen Schlüssel laufen nicht zwingend aus. Alle Schlüssel sofort zu löschen, kann
   produktive Prozesse ungeplant stoppen. Eine zweite Umfrage allein erreicht dieselben blinden Flecken.
 source: ki-beratung/agenten-inventar-und-governance#vom-inventar-zur-governance
-status: draft
+status: reviewed
 created: '2026-12-10'
 last_verified: '2026-12-10'
 author: claude-weekly
