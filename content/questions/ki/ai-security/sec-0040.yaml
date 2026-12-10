@@ -1,0 +1,25 @@
+id: sec-0040
+topic: ai-security
+competencies:
+- ki-sec-10
+level: L3
+type: scenario
+situation: Ein Team führt pro Anwendung einen eigenen Workspace, die Schlüssel haben ein Ablaufdatum, und das monatliche
+  Ausgabenlimit liegt bei USD 2000. Üblich sind rund USD 100 pro Monat.
+question: Was fehlt, damit ein gestohlener Schlüssel früh auffällt?
+options:
+- Die Rolle «Workspace Limited Developer» für alle Personen im Team
+- Ein höheres Ausgabenlimit, damit der Betrieb nie unterbrochen wird
+- Ein Alarm bei ungewöhnlichem Verbrauch, Modellen oder Uhrzeiten
+- Ein zweiter Schlüssel pro Anwendung als Reserve für den Ernstfall
+answer:
+- 2
+explanation: 'Ein Limit deckelt den Schaden, meldet aber erst spät etwas: Zwischen üblichem Verbrauch und Limit
+  bleibt viel Raum für Missbrauch. Ein Alarm bei ungewöhnlichem Verbrauch (Kosten, Anfragen, Modelle, Uhrzeiten)
+  macht ihn früh sichtbar. Workspace-Rollen sind laut Doku keine Sicherheitskontrolle. Ein höheres Limit vergrössert
+  den möglichen Schaden. Ein Reserveschlüssel ist ein zusätzliches Ziel und erkennt nichts.'
+source: ai-security/llmjacking#ein-vorgehen-in-vier-schritten
+status: draft
+created: '2026-12-10'
+last_verified: '2026-12-10'
+author: claude-weekly

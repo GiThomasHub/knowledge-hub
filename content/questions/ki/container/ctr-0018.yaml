@@ -1,0 +1,25 @@
+id: ctr-0018
+topic: container
+competencies:
+- ki-ctr-02
+level: L2
+type: scenario
+situation: Claude Code läuft in einem Devcontainer (VS Code unter Windows, WSL 2). Du meldest dich bei einem MCP-Server
+  per OAuth an. Im Browser bestätigst du, doch der Rückruf auf `http://localhost:41417` kommt nicht an.
+question: Was behebt das Problem?
+options:
+- Den privaten SSH-Schlüssel aus WSL in den Container einbinden
+- Den Port 41417 in `devcontainer.json` unter `forwardPorts` eintragen
+- Ein Volume auf `/home/vscode/.claude` für den Login anlegen
+- Den Container als `root` statt als Benutzer `vscode` betreiben
+answer:
+- 1
+explanation: Der Browser läuft unter Windows, der Empfänger des Rückrufs wartet aber im Container. Deshalb muss
+  genau dieser Port weitergeleitet werden. Der SSH-Schlüssel hat mit OAuth nichts zu tun und gehört ohnehin nicht
+  in den Container. Das Volume bewahrt den Login von Claude Code über einen Rebuild auf, leitet aber keinen Rückruf
+  weiter. Als root zu laufen ändert am Netzweg nichts und schwächt die Isolation.
+source: container/devcontainer#ports-und-oauth
+status: draft
+created: '2026-12-10'
+last_verified: '2026-12-10'
+author: claude-weekly

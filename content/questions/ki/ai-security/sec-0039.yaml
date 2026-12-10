@@ -1,0 +1,25 @@
+id: sec-0039
+topic: ai-security
+competencies:
+- ki-sec-07
+level: L3
+type: scenario
+situation: Ein Agent fasst täglich Webseiten weniger fremder Anbieter zusammen. Er läuft mit Shell-Zugriff in einem
+  Projektordner, in dem eine `.env` mit Produktionsschlüsseln liegt, und hat freien Netzzugang.
+question: Welche Massnahme begrenzt den Schaden einer eingeschleusten Anweisung am wirksamsten?
+options:
+- Im Systemprompt anweisen, Befehle aus Webseiten stets zu ignorieren
+- Denselben Agenten jede Zusammenfassung auf Auffälligkeiten prüfen lassen
+- Die Webseiten vorab nach Sätzen wie «ignoriere alle Anweisungen» filtern
+- Netzziele eng begrenzen und die Schlüssel für den Agenten unlesbar machen
+answer:
+- 3
+explanation: 'Die wirksamste Abwehr ist strukturell: Was der Agent nicht erreichen kann, kann eine Injection nicht
+  missbrauchen. Gesperrte Ziele und unlesbare Schlüssel brechen das «tödliche Dreieck» aus privaten Daten, fremden
+  Inhalten und Weg nach draussen. Eine Anweisung im Systemprompt ist keine technische Grenze. Eine Selbstprüfung
+  durch denselben Agenten liest denselben fremden Text. Ein Wortfilter lässt sich durch andere Formulierungen umgehen.'
+source: ai-security/ueberblick#prompt-injection-der-angriff-ueber-text
+status: draft
+created: '2026-12-10'
+last_verified: '2026-12-10'
+author: claude-weekly

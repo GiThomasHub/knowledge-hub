@@ -1,0 +1,26 @@
+id: git-0018
+topic: git-github
+competencies:
+- ki-git-01
+level: L1
+type: multi
+question: Welche Aussagen zur Anmeldung bei GitHub unter WSL stimmen? (Mehrere richtig)
+options:
+- '`gh auth login` und `gh auth setup-git` richten die Anmeldung für HTTPS ein'
+- Für `git push` über HTTPS genügt das normale Passwort des GitHub-Kontos
+- Beim SSH-Key wird nur der öffentliche Teil (`.pub`) bei GitHub hinterlegt
+- Beim SSH-Key wird die Datei `id_ed25519` bei GitHub hochgeladen
+- '`credential.helper cache` behält das Token nur befristet im Arbeitsspeicher'
+answer:
+- 0
+- 2
+- 4
+explanation: '`gh auth login` mit `gh auth setup-git` ist der empfohlene Weg für HTTPS. Beim SSH-Key wird nur die
+  Datei mit der Endung `.pub` hinterlegt, der private Schlüssel verlässt den Rechner nie. `credential.helper cache`
+  hält das Token befristet im Arbeitsspeicher, `store` dagegen legt es im Klartext ab. GitHub akzeptiert für Git
+  keine Passwörter mehr, und wer den privaten Schlüssel weitergibt, gibt seine Identität weiter.'
+source: git-github/einrichten-wsl#bei-github-anmelden
+status: draft
+created: '2026-12-10'
+last_verified: '2026-12-10'
+author: claude-weekly

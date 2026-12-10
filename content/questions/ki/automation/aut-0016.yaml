@@ -1,0 +1,26 @@
+id: aut-0016
+topic: automation
+competencies:
+- ki-aut-05
+level: L4
+type: scenario
+situation: 'Eine Firma will ein internes Agenten-Werkzeug für 200 Mitarbeitende ohne Entwicklerhintergrund. Der
+  Vorschlag der IT: auf jedem Laptop Claude Code installieren und eine Anleitung verteilen.'
+question: Was empfiehlst du?
+options:
+- Ein eigenes Backend mit Anmeldung, Rechten und Protokoll vor API oder Agenten
+- Den Vorschlag umsetzen und die Anleitung durch eine Schulung für alle ergänzen
+- Eine GitHub Action einrichten, die jede Anfrage als eigenen Workflow abarbeitet
+- Einen Server mit Terminal bereitstellen, auf dem sich alle ein Konto teilen
+answer:
+- 0
+explanation: Claude Code im Terminal ist ein Werkzeug für Entwickler, die selbst damit arbeiten. Ein Werkzeug für
+  viele Nutzer braucht ein eigenes Backend mit Anmeldung, Rechten pro Person und Protokollierung, dahinter die API
+  oder Managed Agents. Eine Schulung ändert nichts an der fehlenden zentralen Steuerung. Eine GitHub Action ist
+  auf Abläufe eines Entwicklungsteams am Repository ausgelegt. Ein geteiltes Konto verhindert Rechtevergabe und
+  Nachvollziehbarkeit.
+source: automation/betriebsform#die-fuenf-betriebsformen
+status: draft
+created: '2026-12-10'
+last_verified: '2026-12-10'
+author: claude-weekly
