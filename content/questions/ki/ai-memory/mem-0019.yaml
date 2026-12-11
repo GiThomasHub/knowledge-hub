@@ -1,0 +1,26 @@
+id: mem-0019
+topic: ai-memory
+competencies:
+- ki-mem-06
+level: L4
+type: scenario
+situation: Eine Beratungsfirma betreibt ein RAG über ihre Mandatsablage. Eine betroffene Person verlangt die Löschung
+  ihrer Daten, und die Firma bejaht den Anspruch. Das Team hat die Originaldokumente in der Ablage gelöscht. Der
+  Suchindex wird nicht automatisch nachgeführt.
+question: Was fehlt, damit die Löschung vollständig ist?
+options:
+- Nichts, denn Embeddings sind Zahlenreihen und damit anonymisiert
+- Index und Embeddings der betroffenen Dokumente ebenfalls löschen
+- Im Systemprompt verbieten, diese Person weiterhin zu erwähnen
+- Das Sprachmodell wechseln, damit es die Angaben wieder vergisst
+answer:
+- 1
+explanation: Der Löschweg muss neben den Originalen auch den abgeleiteten Index und die Embeddings erfassen. Embeddings
+  sind nicht anonym, und die Textstücke im Index würden weiterhin gefunden und ausgegeben. Eine Anweisung im Systemprompt
+  verbirgt Daten höchstens, sie löscht nichts. Ein Modellwechsel ändert nichts am Inhalt des Index, aus dem die
+  Antworten gespeist werden.
+source: ai-memory/wissensarchitektur#pflegeprozess
+status: reviewed
+created: '2026-12-10'
+last_verified: '2026-12-10'
+author: claude-weekly

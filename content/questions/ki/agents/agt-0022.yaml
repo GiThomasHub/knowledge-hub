@@ -1,0 +1,26 @@
+id: agt-0022
+topic: agents
+competencies:
+- ki-agt-07
+level: L4
+type: scenario
+situation: Ein Kunde will eingehende Mails mit einem Multi-Agent-System (Orchestrator, drei Spezialisten, Prüfagent)
+  in fünf feste Kategorien einordnen. Im Test erreicht ein einzelner Aufruf mit wenigen Beispielen 97 % richtige
+  Zuordnungen, gefordert sind 95 %.
+question: Was empfiehlst du dem Kunden?
+options:
+- Das Multi-Agent-System bauen, damit später weitere Aufgaben Platz haben
+- Einen autonomen Agenten bauen, der bei Bedarf selbst Spezialisten startet
+- Einen Workflow bauen, der jede Kategorie in einem eigenen Schritt prüft
+- Beim einzelnen Aufruf bleiben und erst bei gemessenem Bedarf ausbauen
+answer:
+- 3
+explanation: Empfohlen wird die einfachste Stufe, die das Problem zuverlässig löst. Der einzelne Aufruf übertrifft
+  die Anforderung bereits, jede weitere Stufe kostet Latenz, Geld und Fehlersuche ohne gemessenen Nutzen. Mögliche
+  spätere Aufgaben rechtfertigen kein Multi-Agent-System. Ein autonomer Agent passt zu unvorhersehbaren Wegen, nicht
+  zu fünf festen Kategorien. Ein Aufruf je Kategorie vervielfacht die Kosten, ohne dass die Aufgabe das verlangt.
+source: agents/architektur-beraten#die-empfehlung-von-unten-nach-oben-begruenden
+status: reviewed
+created: '2026-12-10'
+last_verified: '2026-12-10'
+author: claude-weekly

@@ -1,0 +1,25 @@
+id: sec-0040
+topic: ai-security
+competencies:
+- ki-sec-10
+level: L3
+type: scenario
+situation: Ein Team führt pro Anwendung einen eigenen Workspace, die Schlüssel haben ein Ablaufdatum, und das monatliche
+  Ausgabenlimit liegt bei USD 2000. Üblich sind rund USD 100 pro Monat.
+question: Was fehlt, damit ein gestohlener Schlüssel früh auffällt?
+options:
+- Die Rolle «Workspace Limited Developer» für alle Personen im Team
+- Eine monatliche Prüfung der Abrechnung durch die Finanzabteilung
+- Ein Alarm bei ungewöhnlichen Kosten, Modellen oder Uhrzeiten
+- Ein Ablaufdatum von 7 statt 30 Tagen für sämtliche Schlüssel
+answer:
+- 2
+explanation: 'Ein Limit deckelt den Schaden, schlägt aber erst beim Erreichen an: Zwischen üblichem Verbrauch und
+  Limit bleibt viel Raum für Missbrauch. Ein Alarm bei ungewöhnlichem Verbrauch (Kosten, Anfragen, Modelle, Uhrzeiten)
+  macht ihn früh sichtbar. Workspace-Rollen sind laut Doku keine Sicherheitskontrolle. Eine monatliche Prüfung der
+  Abrechnung kommt zu spät. Ein kürzeres Ablaufdatum verkleinert das Zeitfenster, meldet aber keinen Missbrauch.'
+source: ai-security/llmjacking#ein-vorgehen-in-vier-schritten
+status: reviewed
+created: '2026-12-10'
+last_verified: '2026-12-10'
+author: claude-weekly

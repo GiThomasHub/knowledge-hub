@@ -1,0 +1,25 @@
+id: ber-0025
+topic: ki-beratung
+competencies:
+- ki-ber-07
+level: L4
+type: scenario
+situation: Du baust bei einem KMU das Agenten-Inventar auf. Eine Umfrage in allen Abteilungen ergibt vier Agenten.
+  Die Übersicht der API zeigt jedoch elf aktive Schlüssel mit laufenden Kosten, mehrere ohne erkennbaren Zweck.
+question: Was ist der beste nächste Schritt?
+options:
+- Die offenen Schlüssel zuordnen und so weitere Agenten und Owner finden
+- Die vier gemeldeten Agenten erfassen und die übrigen Schlüssel auslaufen lassen
+- Alle elf Schlüssel sofort löschen und danach neu beantragen lassen
+- Die Umfrage wiederholen und bis zur vollständigen Antwort abwarten
+answer:
+- 0
+explanation: Agenten entstehen oft in Fachabteilungen mit selbst erstellten Schlüsseln. Erst der Abgleich mit Schlüssel-
+  und Kostenübersichten findet diese Schatten-Agenten und ihre Owner. Nur die gemeldeten Agenten zu erfassen, erzeugt
+  eine Scheinkontrolle, und die übrigen Schlüssel laufen nicht zwingend aus. Alle Schlüssel sofort zu löschen, kann
+  produktive Prozesse ungeplant stoppen. Eine zweite Umfrage allein erreicht dieselben blinden Flecken.
+source: ki-beratung/agenten-inventar-und-governance#vom-inventar-zur-governance
+status: reviewed
+created: '2026-12-10'
+last_verified: '2026-12-10'
+author: claude-weekly
