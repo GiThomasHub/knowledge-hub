@@ -148,13 +148,13 @@
   lesson: claude-code/befehle-und-modi#die-rechte-modi
 - term: Auto-Modus
   aliases: [Auto Mode]
-  definition: Rechte-Modus von Claude Code, in dem ein separates Klassifikator-Modell die Aktionen prüft und nur Riskantes blockiert. Seit v2.1.283 Standard in Terminal und VS Code (Stand 27.11.2026).
+  definition: Rechte-Modus von Claude Code, in dem ein separates Klassifikator-Modell die Aktionen prüft und nur Riskantes blockiert. Seit v2.1.283 Standard in interaktiven Sessions in Terminal und VS Code (Stand 14.12.2026).
   lesson: claude-code/befehle-und-modi#die-rechte-modi
 - term: Auto Memory
   definition: Notizen, die Claude Code selbst pro Projekt in ~/.claude/projects/<projekt>/memory/ führt. Die ersten 200 Zeilen bzw. 25 KB von MEMORY.md werden bei jedem Start geladen.
   lesson: claude-code/claude-md#auto-memory-was-claude-sich-selbst-merkt
 - term: Checkpoint
-  definition: Automatischer Sicherungspunkt von Claude Code vor Dateiänderungen. Mit Esc Esc oder /rewind lassen sich Gespräch und Code zurücksetzen. Erfasst keine Änderungen durch Bash-Befehle und ersetzt Git nicht.
+  definition: Automatischer Sicherungspunkt von Claude Code vor Dateiänderungen. Mit /rewind (oder Esc Esc bei leerer Eingabe) lassen sich Gespräch und Code zurücksetzen. Erfasst Änderungen, die nur ein Bash-Befehl macht, nicht und ersetzt Git nicht.
   lesson: claude-code/befehle-und-modi#tastenkuerzel-und-eingaben
 - term: Cron
   aliases: [Cron-Ausdruck]

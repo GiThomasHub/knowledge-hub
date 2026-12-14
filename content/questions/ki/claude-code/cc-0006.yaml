@@ -8,14 +8,14 @@ question: Was stimmt zu Esc, Esc Esc und Checkpoints? (mehrere richtig)
 options:
 - Checkpoints erfassen auch Änderungen, die ein Bash-Befehl gemacht hat.
 - Checkpoints ersetzen Git.
-- Esc Esc öffnet das Menü zum Zurückspulen von Gespräch und/oder Code.
+- Esc Esc öffnet bei leerer Eingabe das Menü zum Zurückspulen.
 - Esc stoppt Claude sofort, der Kontext bleibt erhalten.
 answer:
 - 2
 - 3
-explanation: Esc unterbricht ohne Kontextverlust, Esc Esc bzw. /rewind setzt auf einen Checkpoint zurück. Checkpoints erfassen aber nur Änderungen über Claudes Datei-Werkzeuge, nicht über Bash, und ersetzen Git deshalb nicht.
+explanation: Esc unterbricht ohne Kontextverlust, Esc Esc öffnet bei leerer Eingabe (mit Text löscht es diesen) wie /rewind das Menü, um auf einen Checkpoint zurückzuspulen. Checkpoints erfassen aber nur Änderungen über Claudes Datei-Werkzeuge, nicht über Bash, und ersetzen Git deshalb nicht.
 source: claude-code/befehle-und-modi#tastenkuerzel-und-eingaben
 status: reviewed
 created: '2026-11-27'
-last_verified: '2026-11-28'
+last_verified: '2026-12-14'
 author: claude-session
