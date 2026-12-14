@@ -4,7 +4,7 @@ competencies:
 - ki-cc-02
 level: L1
 type: single
-question: In welchem Rechte-Modus liest Claude nur und erstellt einen Plan, ohne etwas zu ändern?
+question: In welchem Rechte-Modus erkundet Claude die Codebasis und erstellt einen Plan, ohne Dateien zu ändern?
 options:
 - auto
 - dontAsk
@@ -12,9 +12,9 @@ options:
 - plan
 answer:
 - 3
-explanation: Im Plan-Modus liest Claude und plant, ändert aber nichts – ideal zum Erkunden. acceptEdits erlaubt Dateiänderungen ohne Rückfrage, auto lässt fast alles mit Hintergrundprüfung zu, und dontAsk erlaubt nur vorab freigegebene Werkzeuge.
+explanation: Im Plan-Modus liest Claude und plant, ändert aber keine Dateien – ideal zum Erkunden. acceptEdits erlaubt Dateiänderungen ohne Rückfrage, auto lässt fast alles mit Hintergrundprüfung zu, und dontAsk erlaubt nur vorab freigegebene Werkzeuge.
 source: claude-code/befehle-und-modi#die-rechte-modi
 status: reviewed
 created: '2026-11-27'
-last_verified: '2026-11-28'
+last_verified: '2026-12-14'
 author: claude-session

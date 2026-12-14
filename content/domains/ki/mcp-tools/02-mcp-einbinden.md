@@ -4,10 +4,10 @@ level: L2
 summary: MCP-Server mit claude mcp add hinzufügen, den richtigen Scope wählen (local, project, user), die Vorrangregeln kennen und Secrets aus der Konfiguration heraushalten.
 competencies: [ki-mcp-02]
 volatility: hoch
-last_verified: 2026-11-27
+last_verified: 2026-12-14
 sources:
-  - https://code.claude.com/docs/en/mcp
-  - https://code.claude.com/docs/en/mcp-quickstart
+  - https://code.claude.com/docs/en/mcp (abgerufen 14.12.2026)
+  - https://code.claude.com/docs/en/mcp-quickstart (abgerufen 14.12.2026)
   - Skill ai-security-privacy, references/schichten.md (Abschnitt 5 – MCP-Steuerung; geprüft 27.11.2026)
   - Skill agents-automation, references/tools-und-mcp.md (Eigener MCP-Server; geprüft 27.11.2026)
   - claude_code_masterclass (1).docx (MCP in Claude Code)
@@ -39,9 +39,19 @@ claude mcp add --transport http sentry --scope project https://mcp.sentry.dev/mc
 claude mcp list          # alle Server und ihr Zustand
 claude mcp get notion    # Details und Scope
 claude mcp remove notion
+
+# OAuth aus der Shell
+claude mcp login notion    # anmelden
+claude mcp logout notion   # Anmeldung löschen bzw. Token widerrufen
 ```
 
 In der Session zeigt `/mcp` den Status aller Server; dort meldest du dich bei Servern mit **OAuth** im Browser an. Die Tokens werden sicher gespeichert und automatisch erneuert.
+
+Der ältere Transport **SSE ist veraltet** – wo verfügbar, HTTP verwenden (Stand 14.12.2026).
+
+:::falle `remove` widerruft keine Tokens
+`claude mcp remove` löscht die lokal gespeicherten OAuth-Tokens, **widerruft** sie aber nicht beim Dienst, der sie ausgestellt hat. Beim Offboarding oder bei Verdacht auf Missbrauch zuerst `claude mcp logout <name>` (widerruft, sofern der Dienst das unterstützt), erst danach `remove`.
+:::
 
 ## Die drei Scopes
 
@@ -51,10 +61,10 @@ In der Session zeigt `/mcp` den Status aller Server; dort meldest du dich bei Se
 | **project** | alle im Projekt | ja, über Git | `.mcp.json` im Projektordner |
 | **user** | dich, alle Projekte | nein | `~/.claude.json` |
 
-**Vorrang** bei gleichem Namen: **local → project → user → Plugin-Server → claude.ai-Connectors**. Gewinnt eine Quelle, wird **ihr ganzer Eintrag** verwendet; Felder werden nicht zwischen Scopes gemischt.
+**Vorrang** bei gleichem Namen: **local → project → user → Plugin-Server → claude.ai-Connectors**. Gewinnt eine Quelle, wird **ihr ganzer Eintrag** verwendet; Felder werden nicht zwischen Scopes gemischt. Noch darüber stehen Server, welche die Organisation über die Managed Setting `managedMcpServers` vorgibt (ab v2.1.259). Plugins und Connectors gelten als Duplikat, wenn sie auf denselben Endpunkt zeigen; in `claude -p`, Agent SDK und VS Code stehen die claude.ai-Connectors **vor** den Plugin-Servern (Stand 14.12.2026).
 
 :::falle Projekt-Server laufen nicht immer erst nach Freigabe
-In einer **interaktiven** Session fragt Claude Code, bevor Server aus einer `.mcp.json` des Projekts genutzt werden – denn ein geklontes Repo könnte einen beliebigen Prozess als «MCP-Server» eintragen. In **`claude -p`**, im Agent SDK und in Cloud-Sessions werden Projekt-Server dagegen **ohne Rückfrage** geladen (Stand 27.11.2026). Wer `claude -p` in einem fremden Repository laufen lässt, startet damit womöglich fremden Code. Einzelne Server blockierst du mit `disabledMcpjsonServers`; für unbeaufsichtigte Läufe in fremden Repos gehört die Konfiguration bewusst eingeschränkt (Lektion [Headless](#/l/automation/headless)).
+In einer **interaktiven** Session fragt Claude Code, bevor Server aus einer `.mcp.json` des Projekts genutzt werden – denn ein geklontes Repo könnte einen beliebigen Prozess als «MCP-Server» eintragen. In **`claude -p`**, im Agent SDK und in Cloud-Sessions (ausserhalb der Threads eines Projekts) werden Projekt-Server dagegen **ohne Rückfrage** geladen (Stand 14.12.2026). Auch eine im Modus `bypassPermissions` gestartete Session überspringt die Rückfrage, wenn `skipDangerousModePermissionPrompt` in den User- oder Managed Settings gesetzt ist. Wer `claude -p` in einem fremden Repository laufen lässt, startet damit womöglich fremden Code. Einzelne Server blockierst du mit `disabledMcpjsonServers`, alle Projekt- und sonstigen nicht übergebenen Server mit `--strict-mcp-config`; für unbeaufsichtigte Läufe in fremden Repos gehört die Konfiguration bewusst eingeschränkt (Lektion [Headless](#/l/automation/headless)).
 :::
 
 ## Secrets aus der Konfiguration halten
@@ -97,7 +107,8 @@ Bei der Prüfung eines Repos lohnt ein Blick in die `.mcp.json`: Stehen dort Tok
 - `claude mcp add --transport http <name> <url>`; lokal: `--transport stdio <name> -- <befehl>`
 - `claude mcp list | get | remove`; in der Session **`/mcp`** (Status, OAuth-Login)
 - Scopes: **local** (Standard, nur du, dieses Projekt) · **project** (`.mcp.json`, Team) · **user** (du, alle Projekte)
-- Vorrang: **local > project > user > Plugin > claude.ai-Connector**, ganzer Eintrag gewinnt
+- Vorrang: **local > project > user > Plugin > claude.ai-Connector**, ganzer Eintrag gewinnt; `managedMcpServers` steht darüber
+- **SSE veraltet** → HTTP · vor `remove` bei Bedarf `claude mcp logout`
 - Projekt-Server: interaktiv mit **Freigabe**, in `claude -p` **ohne** Rückfrage
 - Secrets: **`${VAR}`** / **`${VAR:-standard}`**, besser **OAuth**; nie Klartext in `.mcp.json`
 - Werkzeug **einmal aufrufen**, bevor du Code dagegen schreibst

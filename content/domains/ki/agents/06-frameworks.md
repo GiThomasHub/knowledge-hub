@@ -4,13 +4,21 @@ level: L3
 summary: Wann die Messages API direkt reicht, wann LangChain, LangGraph, das Claude Agent SDK oder Claude Managed Agents passen, was Pydantic AI, CrewAI und DSPy leisten und warum die Form des Ablaufs die Wahl bestimmt, nicht die Beliebtheit.
 competencies: [ki-agt-06]
 volatility: hoch
-last_verified: 2026-11-27
+last_verified: 2026-12-14
 sources:
   - Skill agents-automation, references/frameworks.md (geprüft 27.11.2026)
   - Harness.docx (Teil E/H – LangChain vs. LangGraph, Entscheidungshilfe)
   - https://www.anthropic.com/engineering/building-effective-agents (Abschnitt When and how to use frameworks)
-  - https://code.claude.com/docs/en/agent-sdk/overview
-  - https://docs.langchain.com/oss/python/langgraph/overview
+  - https://code.claude.com/docs/en/agent-sdk/overview (abgerufen 14.12.2026)
+  - https://code.claude.com/docs/en/agent-sdk/python (abgerufen 14.12.2026)
+  - https://code.claude.com/docs/en/agent-sdk/typescript (abgerufen 14.12.2026)
+  - https://platform.claude.com/docs/en/managed-agents/overview (abgerufen 14.12.2026)
+  - https://platform.claude.com/docs/en/managed-agents/self-hosted (abgerufen 14.12.2026)
+  - https://platform.claude.com/docs/en/release-notes/overview (abgerufen 14.12.2026)
+  - https://docs.langchain.com/oss/python/langgraph/overview (abgerufen 14.12.2026)
+  - https://docs.langchain.com/oss/python/releases/langchain-v1 (abgerufen 14.12.2026)
+  - https://pydantic.dev/docs/ai/project/changelog/ (abgerufen 14.12.2026)
+  - https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/ (abgerufen 14.12.2026)
   - Github_TradingAgents.docx (Kapitel 4.1 – LangGraph als Rückgrat)
 prompts: [mehr, beispiele, kundengespraech, pruef-mich, was-ist-neu]
 prompt_context: "Agenten-Frameworks auswählen nach Ablaufform: Messages API mit Tool Use, LangChain (LCEL, create_agent, Middleware), LangGraph (StateGraph, Nodes, Edges, Conditional Edges, Reducer, Checkpointing, Human-in-the-Loop), Claude Agent SDK (query, ClaudeSDKClient, Hooks, eigene Tools), Claude Managed Agents, Pydantic AI, CrewAI, Microsoft Agent Framework, DSPy, LlamaIndex/Haystack; Abstraktionskosten"
@@ -73,30 +81,34 @@ In LangGraph-Systemen ist das Rückgrat **gewöhnlicher Code**: Routing, Bedingu
 
 ## Claude Agent SDK
 
-Die Bausteine von Claude Code als Bibliothek – für Python und TypeScript (Stand 27.11.2026):
+Die Bausteine von Claude Code als Bibliothek – für Python und TypeScript (Stand 14.12.2026):
 
-- **`query()`** für einen einmaligen Auftrag mit einem Strom von Nachrichten; **`ClaudeSDKClient`** für fortlaufende Gespräche.
-- Eingebaute Werkzeuge für Dateien und Shell, Subagenten, **Hooks** als Python-Funktionen, eigene Werkzeuge prozessintern (`@tool` + `create_sdk_mcp_server`).
-- Rechte, Settings und Sandbox funktionieren wie in Claude Code; Obergrenzen über `max_turns` und `max_budget_usd`.
+- **`query()`** für einen Auftrag mit einem Strom von Nachrichten. Für fortlaufende Gespräche gibt es in Python **`ClaudeSDKClient`**; in TypeScript setzt man eine Session mit den `query()`-Optionen `continue` oder `resume` fort.
+- Eingebaute Werkzeuge für Dateien und Shell, Subagenten, **Hooks** als eigene Funktionen, eigene Werkzeuge prozessintern (Python: `@tool` + `create_sdk_mcp_server`; TypeScript: `tool()` + `createSdkMcpServer()`).
+- Rechte, Settings und Sandbox funktionieren wie in Claude Code; Obergrenzen über `max_turns` und `max_budget_usd` (TypeScript: `maxTurns`, `maxBudgetUsd`). Das Budget beruht auf einer Kostenschätzung im Client und kann überschritten werden – Reserve einplanen.
 - Grundlage auch der GitHub Action `anthropics/claude-code-action`.
 
 Passt, wenn dein Agent **in einer Codebasis oder einem Dateisystem arbeiten** soll – Code prüfen, Berichte aus Dateien erstellen, Migrationen durchführen.
 
 ## Claude Managed Agents
 
-Anthropic betreibt Schleife, Sandbox und Werkzeuge; du konfigurierst den Agenten und rufst ihn per API auf. Dazu kommen gehostetes Gedächtnis (Memory Stores), Ergebnisdefinitionen, Multi-Agent-Orchestrierung und Webhooks bei Abschluss (Stand 27.11.2026). Passt für **Produkte mit vielen Nutzern** und lange, autonome Aufgaben ohne eigene Infrastruktur.
+Anthropic betreibt Schleife, Sandbox und Werkzeuge; du konfigurierst den Agenten und rufst ihn per API auf. Dazu kommen gehostetes Gedächtnis (Memory Stores), Ergebnisdefinitionen, Multi-Agent-Orchestrierung und Webhooks. Der Dienst ist noch **Beta** (Stand 14.12.2026). Passt für **Produkte mit vielen Nutzern** und lange, autonome Aufgaben ohne eigene Infrastruktur.
 
 :::falle Datenfrage bei gehosteten Agenten
-Bei Managed Agents laufen Daten und Ausführung in der Infrastruktur des Anbieters. Für Kundendaten, Berufsgeheimnisse oder Personendaten gelten deshalb die Fragen aus der Lektion [Datenfrage Schweiz](#/l/ai-security/datenfrage-schweiz): Vertrag (DPA), Kontotyp, Datenstandort, Pseudonymisierung. Bequemlichkeit ersetzt keine Datenschutzprüfung.
+Beim gehosteten Managed Agents laufen Daten und Ausführung in der Infrastruktur des Anbieters. Der Dienst ist derzeit **weder für Zero Data Retention (ZDR) noch für HIPAA** zugelassen (Stand 14.12.2026). Für Kundendaten, Berufsgeheimnisse oder Personendaten gelten deshalb die Fragen aus der Lektion [Datenfrage Schweiz](#/l/ai-security/datenfrage-schweiz): Vertrag (DPA), Kontotyp, Datenstandort, Pseudonymisierung. Bequemlichkeit ersetzt keine Datenschutzprüfung.
+:::
+
+:::gem Selbst betreiben geht auch – löst aber nicht alles
+Seit dem 12.11.2026 gibt es **self-hosted Claude Managed Agents** (Zugang auf Anfrage): Dienst, Sandboxes und Sitzungsverläufe liegen auf eigener Infrastruktur. Für jeden Modellaufruf geht aber weiterhin das **ganze bisherige Gespräch** samt Werkzeug-Ergebnissen an den gewählten Inferenz-Anbieter (Standard: Claude API). Wer «selbst gehostet» verkauft, muss diesen Datenfluss mit erklären. Beim ZDR nennt die Doku nur die selbst betriebene Variante als Ausnahme (unter «Legacy ZDR») – die Bedingungen gehören vertraglich geklärt.
 :::
 
 ## Die weiteren
 
 | Framework | Stärke | Hinweis |
 |---|---|---|
-| **Pydantic AI** | typsichere Agenten, Ausgaben als validierte Objekte | gut, wenn das Team ohnehin mit Pydantic arbeitet |
+| **Pydantic AI** | typsichere Agenten, Ausgaben als validierte Objekte | gut, wenn das Team ohnehin mit Pydantic arbeitet; V2 seit 23.06.2026 mit Breaking Changes |
 | **CrewAI** | Agenten als Team mit Rollen (Recherche, Schreiben, Review) | schnell im Prototyp; Übergaben trotzdem per Schema festlegen |
-| **Microsoft Agent Framework** | vereint AutoGen und Semantic Kernel (v1.0 seit 03.04.2026) | im Microsoft-Stack; AutoGen und Semantic Kernel gelten als Altbestand |
+| **Microsoft Agent Framework** | vereint AutoGen und Semantic Kernel (v1.0 seit 03.04.2026) | im Microsoft-Stack; Microsoft rät, von AutoGen und Semantic Kernel dorthin zu migrieren |
 | **DSPy** | Ziel als Signatur, Optimierer sucht beste Anweisungen und Beispiele | lohnt sich, wenn es eine Metrik gibt und Prompt-Tuning zäh wird |
 | **LlamaIndex, Haystack** | Dokument- und RAG-Pipelines | Schwerpunkt Wissen, weniger Agentensteuerung |
 
@@ -127,7 +139,7 @@ Kunden fragen oft «LangChain oder etwas anderes?», bevor der Ablauf klar ist. 
 :::spickzettel
 - Wahl nach **Ablaufform**, nicht nach Bekanntheit
 - Ein Aufruf → **API** · linear → **Code / LangChain** · Schleifen + Zustand + Freigaben → **LangGraph**
-- Arbeitet wie Claude Code in Dateien/Shell → **Claude Agent SDK** · gehostet, viele Nutzer → **Managed Agents**
+- Arbeitet wie Claude Code in Dateien/Shell → **Claude Agent SDK** · gehostet, viele Nutzer → **Managed Agents** (Beta, nicht ZDR)
 - LangGraph: **State, Nodes, Edges, Conditional Edge, Reducer, Checkpointer**
 - `create_agent` zuerst, eigener StateGraph erst bei Bedarf
 - Pydantic AI (typsicher) · CrewAI (Rollen) · DSPy (Prompt-Optimierung) · LlamaIndex/Haystack (RAG)
