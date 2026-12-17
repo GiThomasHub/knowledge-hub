@@ -15,7 +15,7 @@ answer:
 - 2
 explanation: Jede Serverless-Instanz öffnet eine eigene Verbindung, und die Zahl gleichzeitiger Verbindungen ist begrenzt. Ein Pooler teilt wenige echte Verbindungen auf viele Anfragen auf. Eager Loading behebt das N+1-Problem, nicht die Verbindungszahl; TLS abzuschalten spart keine Verbindungen und gefährdet die Daten; im Browser wäre der Verbindungsstring mit Passwort öffentlich.
 source: datenbanken/zugriff-web-und-code#connection-pooling
-status: draft
+status: reviewed
 created: '2026-12-17'
 last_verified: '2026-12-17'
 author: claude-weekly

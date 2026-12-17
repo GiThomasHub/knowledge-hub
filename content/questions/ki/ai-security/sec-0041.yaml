@@ -12,7 +12,7 @@ answer:
 - 0
 explanation: Wahr. Der Agent läuft als Prozess unter deinem Benutzerkonto und sieht damit auch SSH-Schlüssel und `.env`-Dateien. Das Arbeitsverzeichnis ordnet nur, es sperrt nichts; echte Grenzen setzen Regeln, Sandbox oder Container.
 source: ai-security/ueberblick#vom-chatbot-zum-agenten-was-sich-aendert
-status: draft
+status: reviewed
 created: '2026-12-17'
 last_verified: '2026-12-17'
 author: claude-weekly

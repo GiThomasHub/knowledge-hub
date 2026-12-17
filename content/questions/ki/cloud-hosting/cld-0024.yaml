@@ -17,7 +17,7 @@ answer:
 - 3
 explanation: Quick Tunnels brauchen kein Konto, vergeben eine zufällige Adresse und sind laut Cloudflare nur für Tests gedacht. Server-Sent Events werden nicht unterstützt. Eine feste eigene Domain und Zugriffsschutz bietet erst der benannte Tunnel.
 source: cloud-hosting/tunnel-lokal-online#cloudflare-tunnel
-status: draft
+status: reviewed
 created: '2026-12-17'
 last_verified: '2026-12-17'
 author: claude-weekly

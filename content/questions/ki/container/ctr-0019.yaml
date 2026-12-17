@@ -7,15 +7,15 @@ type: scenario
 situation: Du startest ein Node-Projekt mit Compose und `.:/app` als Bind Mount. Der Container bricht mit `invalid ELF header` ab. Auf deinem Windows-Host liegt ein `node_modules`, das dort installiert wurde.
 question: Wie behebst du das?
 options:
-- Die App auf `0.0.0.0` lauschen lassen
-- Ein benanntes Volume genau auf `/app/node_modules` legen
-- Das Projekt nach `/mnt/c` verschieben
-- Das Image mit `docker system prune -a` aufräumen
+- Die App mit `--host 0.0.0.0` lauschen lassen
+- Ein benanntes Volume auf `/app/node_modules` legen
+- Das Projekt in ein Windows-Verzeichnis unter `/mnt/c` verschieben
+- Alle ungenutzten Images mit `docker system prune -a` aufräumen
 answer:
 - 1
 explanation: Das Windows-`node_modules` enthält für Windows kompilierte Programmteile, die Linux nicht ausführen kann. Ein zweites, benanntes Volume auf `/app/node_modules` überdeckt den Bind Mount an dieser Stelle, weil der spezifischere Pfad gewinnt. `0.0.0.0` betrifft die Erreichbarkeit, `/mnt/c` verschlimmert die Langsamkeit, und `prune` räumt nur Ungenutztes auf.
 source: container/alltag-und-fehler#2-invalid-elf-header-bei-node
-status: draft
+status: reviewed
 created: '2026-12-17'
 last_verified: '2026-12-17'
 author: claude-weekly

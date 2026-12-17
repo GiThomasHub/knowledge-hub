@@ -12,7 +12,7 @@ options:
 - Für jeden gewählten Use Case einen Steckbrief schreiben
 explanation: Zuerst scheiden die Ausschlussgründe aus, damit keine Zeit in aussichtslose Ideen fliesst. Dann entscheidet das Raster, danach folgt die Auswahl mit mindestens einem Quick Win, und der Steckbrief hält Ziel, Daten, Erfolgskriterien und Verantwortliche je gewähltem Use Case fest.
 source: ki-beratung/use-case-bewerten#die-vier-kriterien
-status: draft
+status: reviewed
 created: '2026-12-17'
 last_verified: '2026-12-17'
 author: claude-weekly

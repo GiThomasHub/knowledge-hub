@@ -14,7 +14,7 @@ answer:
 - 1
 explanation: 'Nur Exit 2 blockiert; jeder andere Code, auch 1, lässt den Aufruf durch. Ein Sicherheits-Hook mit `exit 1` erzwingt darum nichts. Die Sitzung wird nicht beendet, und eine Rückfrage löst dieser Exit-Code ebenfalls nicht aus. Ergänzend sorgt `"onFailure": "block"` dafür, dass auch Startfehler und Timeouts blockieren.'
 source: ai-security/sandbox-vs-permissions#hooks-leitplanken-die-immer-greifen
-status: draft
+status: reviewed
 created: '2026-12-17'
 last_verified: '2026-12-17'
 author: claude-weekly
