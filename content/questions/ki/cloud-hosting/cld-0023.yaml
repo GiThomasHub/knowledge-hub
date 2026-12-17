@@ -1,0 +1,20 @@
+id: cld-0023
+topic: cloud-hosting
+competencies:
+- ki-cld-02
+level: L2
+type: single
+question: Ein Zahlungsanbieter soll einen Webhook an deinen Entwicklungsserver auf `localhost:8000` schicken. Wie macht ein Tunnel das möglich?
+options:
+- Ein Programm baut ausgehend eine Verbindung auf, und der Anbieter reicht Anfragen durch.
+- Er öffnet im Router einen Port und gibt deinen Rechner direkt frei.
+- Er kopiert deine App auf die Server des Tunnel-Anbieters.
+- Er ersetzt `localhost` durch die feste IP-Adresse deines Anschlusses.
+answer:
+- 0
+explanation: Der Tunnel-Client verbindet sich von innen nach aussen mit dem Anbieter, der eine öffentliche Adresse bereitstellt und Anfragen durch diese Verbindung zu dir leitet. Port-Forwarding ist ein anderer, riskanterer Weg; eine Kopie der App entsteht nicht, und `localhost` bleibt eine Adresse nur für deinen Rechner.
+source: cloud-hosting/tunnel-lokal-online#warum-localhost-nicht-reicht
+status: draft
+created: '2026-12-17'
+last_verified: '2026-12-17'
+author: claude-weekly

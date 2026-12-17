@@ -1,0 +1,23 @@
+id: cld-0024
+topic: cloud-hosting
+competencies:
+- ki-cld-02
+level: L2
+type: multi
+question: Welche Aussagen zum Cloudflare Quick Tunnel treffen zu (Stand 01.12.2026)? (mehrere richtig)
+options:
+- Er läuft ohne Cloudflare-Konto.
+- Er unterstützt Server-Sent Events.
+- Die Adresse unter `trycloudflare.com` ist zufällig und wechselt bei jedem Start.
+- Er ist nur für Tests gedacht, ohne Verfügbarkeitsgarantie.
+- Er bleibt über Neustarts unter deiner eigenen Domain erreichbar.
+answer:
+- 0
+- 2
+- 3
+explanation: Quick Tunnels brauchen kein Konto, vergeben eine zufällige Adresse und sind laut Cloudflare nur für Tests gedacht. Server-Sent Events werden nicht unterstützt. Eine feste eigene Domain und Zugriffsschutz bietet erst der benannte Tunnel.
+source: cloud-hosting/tunnel-lokal-online#cloudflare-tunnel
+status: draft
+created: '2026-12-17'
+last_verified: '2026-12-17'
+author: claude-weekly

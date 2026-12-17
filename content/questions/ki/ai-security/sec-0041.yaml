@@ -1,0 +1,18 @@
+id: sec-0041
+topic: ai-security
+competencies:
+- ki-sec-01
+level: L1
+type: true_false
+question: Ein Agent, den du in Claude Code startest, kann technisch alles, was dein Benutzerkonto darf, sofern nichts anderes es verhindert.
+options:
+- Wahr
+- Falsch
+answer:
+- 0
+explanation: Wahr. Der Agent läuft als Prozess unter deinem Benutzerkonto und sieht damit auch SSH-Schlüssel und `.env`-Dateien. Das Arbeitsverzeichnis ordnet nur, es sperrt nichts; echte Grenzen setzen Regeln, Sandbox oder Container.
+source: ai-security/ueberblick#vom-chatbot-zum-agenten-was-sich-aendert
+status: draft
+created: '2026-12-17'
+last_verified: '2026-12-17'
+author: claude-weekly

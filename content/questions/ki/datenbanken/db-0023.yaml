@@ -1,0 +1,18 @@
+id: db-0023
+topic: datenbanken
+competencies:
+- ki-db-03
+level: L2
+type: true_false
+question: In PostgreSQL bekommt eine Spalte mit Fremdschlüssel automatisch einen Index.
+options:
+- Wahr
+- Falsch
+answer:
+- 1
+explanation: Falsch. Primärschlüssel und `unique`-Spalten werden automatisch indexiert, Fremdschlüssel nicht. Spalten, über die du oft verknüpfst oder filterst, brauchen einen eigenen Index; ob er genutzt wird, zeigt `explain analyze`.
+source: datenbanken/index-transaktion-migration#index-schneller-finden
+status: draft
+created: '2026-12-17'
+last_verified: '2026-12-17'
+author: claude-weekly
