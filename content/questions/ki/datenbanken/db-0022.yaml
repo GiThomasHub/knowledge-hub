@@ -1,0 +1,21 @@
+id: db-0022
+topic: datenbanken
+competencies:
+- ki-db-03
+level: L2
+type: scenario
+situation: 'Du sollst in der Produktionsdatenbank die Preise der Kategorie «Bio» um 10 % erhöhen: `update artikel set preis_chf = preis_chf * 1.1 where kategorie = ''Bio'';`. Ein Fehler wäre teuer.'
+question: Wie gehst du vor?
+options:
+- Das `update` direkt ausführen und bei einem Fehler später das Backup einspielen
+- Die Preise im Dashboard Zeile für Zeile von Hand ändern und Notizen führen
+- Vorher einen Index auf `kategorie` anlegen und das `update` dann direkt ausführen
+- Mit `begin;` starten, `update` ausführen, per `select` prüfen, dann `commit`/`rollback`
+answer:
+- 3
+explanation: Ohne `begin` gilt jeder Befehl sofort (Autocommit) und ist nicht mehr zurückzunehmen. Innerhalb einer Transaktion lässt sich das Ergebnis prüfen und mit `rollback` verwerfen. Direkt ausführen riskiert Datenverlust, Handarbeit im Dashboard ist fehleranfällig, und ein Index macht das `update` höchstens schneller, nicht rückgängig machbar.
+source: datenbanken/index-transaktion-migration#transaktion-ganz-oder-gar-nicht
+status: reviewed
+created: '2026-12-17'
+last_verified: '2026-12-17'
+author: claude-weekly

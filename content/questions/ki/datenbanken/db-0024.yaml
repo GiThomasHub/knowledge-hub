@@ -1,0 +1,21 @@
+id: db-0024
+topic: datenbanken
+competencies:
+- ki-db-04
+level: L2
+type: scenario
+situation: Deine App läuft als Serverless-Funktion. Bei einer Lastspitze starten Hunderte Instanzen, und die Datenbank meldet «too many connections».
+question: Welche Massnahme löst das Problem?
+options:
+- Im ORM Eager Loading einschalten, damit weniger Abfragen entstehen
+- Mit `sslmode=disable` die Verbindung beschleunigen
+- Den Pooler-Verbindungsstring des Anbieters (z. B. Supavisor) verwenden
+- Den Verbindungsstring in den Browser-Code verlegen
+answer:
+- 2
+explanation: Jede Serverless-Instanz öffnet eine eigene Verbindung, und die Zahl gleichzeitiger Verbindungen ist begrenzt. Ein Pooler teilt wenige echte Verbindungen auf viele Anfragen auf. Eager Loading behebt das N+1-Problem, nicht die Verbindungszahl; TLS abzuschalten spart keine Verbindungen und gefährdet die Daten; im Browser wäre der Verbindungsstring mit Passwort öffentlich.
+source: datenbanken/zugriff-web-und-code#connection-pooling
+status: reviewed
+created: '2026-12-17'
+last_verified: '2026-12-17'
+author: claude-weekly

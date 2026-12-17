@@ -1,0 +1,18 @@
+id: ber-0027
+topic: ki-beratung
+competencies:
+- ki-ber-02
+level: L2
+type: order
+question: Bring das Vorgehen im Use-Case-Workshop mit 30 Ideen in die richtige Reihenfolge.
+options:
+- Ausschlussgründe auf alle Ideen anwenden
+- Übrige Ideen mit dem Raster aus Nutzen, Machbarkeit, Datenlage und Risiko bewerten
+- Zwei bis drei auswählen, mindestens einen Quick Win
+- Für jeden gewählten Use Case einen Steckbrief schreiben
+explanation: Zuerst scheiden die Ausschlussgründe aus, damit keine Zeit in aussichtslose Ideen fliesst. Dann entscheidet das Raster, danach folgt die Auswahl mit mindestens einem Quick Win, und der Steckbrief hält Ziel, Daten, Erfolgskriterien und Verantwortliche je gewähltem Use Case fest.
+source: ki-beratung/use-case-bewerten#die-vier-kriterien
+status: reviewed
+created: '2026-12-17'
+last_verified: '2026-12-17'
+author: claude-weekly

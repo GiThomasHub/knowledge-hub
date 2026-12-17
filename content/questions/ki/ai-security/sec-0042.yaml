@@ -1,0 +1,20 @@
+id: sec-0042
+topic: ai-security
+competencies:
+- ki-sec-05
+level: L2
+type: single
+question: Dein PreToolUse-Hook erkennt einen Zugriff auf `.env` und beendet sich mit `exit 1`. Was passiert mit dem Werkzeugaufruf?
+options:
+- Er wird blockiert, und die Meldung geht an Claude zurück.
+- Er läuft weiter, denn nur Exit-Code 2 blockiert einen Aufruf.
+- Die ganze Sitzung wird beendet, weil der Hook fehlschlug.
+- Er wartet, bis du ihn in einer Rückfrage bestätigst.
+answer:
+- 1
+explanation: 'Nur Exit 2 blockiert; jeder andere Code, auch 1, lässt den Aufruf durch. Ein Sicherheits-Hook mit `exit 1` erzwingt darum nichts. Die Sitzung wird nicht beendet, und eine Rückfrage löst dieser Exit-Code ebenfalls nicht aus. Ergänzend sorgt `"onFailure": "block"` dafür, dass auch Startfehler und Timeouts blockieren.'
+source: ai-security/sandbox-vs-permissions#hooks-leitplanken-die-immer-greifen
+status: reviewed
+created: '2026-12-17'
+last_verified: '2026-12-17'
+author: claude-weekly

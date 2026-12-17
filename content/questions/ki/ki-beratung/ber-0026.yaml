@@ -1,0 +1,21 @@
+id: ber-0026
+topic: ki-beratung
+competencies:
+- ki-ber-02
+level: L2
+type: scenario
+situation: Ein Treuhandbüro möchte die Kundenrabatte (ab 1000 CHF 5 %, ab 5000 CHF 8 %) künftig von einem Sprachmodell berechnen lassen.
+question: Wie bewertest du diesen Use Case?
+options:
+- Quick Win, weil Rechnen eine Kernstärke von Sprachmodellen ist
+- Strategisches Projekt, weil der Nutzen hoch und die Machbarkeit tief ist
+- 'Ausschlussgrund: Eine feste Regel löst es einfacher und zuverlässiger'
+- Lückenfüller, weil Daten und Risiko unkritisch sind
+answer:
+- 2
+explanation: Bei einer klar definierten Staffel gibt es nichts zu interpretieren; eine feste Regel ist exakt und nachvollziehbar, ein Sprachmodell kann sich verrechnen. Das ist einer der Ausschlussgründe. Rechnen ist keine Kernstärke von Sprachmodellen, und weder die Einstufung als strategisches Projekt noch als Lückenfüller ändert, dass KI hier unnötig ist.
+source: ki-beratung/use-case-bewerten#ausschlussgruende
+status: reviewed
+created: '2026-12-17'
+last_verified: '2026-12-17'
+author: claude-weekly
