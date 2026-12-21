@@ -4,19 +4,20 @@ level: L2
 summary: Wie devcontainer.json VS Code mit Docker verbindet, was der Container sieht und was nicht, wie Login, Git und SSH sicher hineinkommen und wie du Claude Code im Container aktuell hältst.
 competencies: [ki-ctr-02, ki-dev-05]
 volatility: mittel
-last_verified: 2026-11-27
+last_verified: 2026-12-21
 sources:
   - grundlagen/container.md (Abschnitte 3.3, 6, 7.7–7.9, 8, 8.1, 9.8, 9.9, 9.11, 10, 13, Stand 27.11.2026)
   - https://containers.dev/
   - https://code.claude.com/docs/en/devcontainer
   - https://github.com/anthropics/claude-code/tree/main/.devcontainer
+  - https://github.com/anthropics/claude-code/blob/main/.devcontainer/init-firewall.sh (Allowlist-Domains und ipset/iptables-Aufbau, Stand 21.12.2026)
   - https://github.com/devcontainers/cli
 prompts: [mehr, beispiele, finde-den-fehler, pruef-mich, was-ist-neu]
-prompt_context: "VS Code Dev Containers: devcontainer.json (image, workspaceMount, mounts, remoteUser, initializeCommand, postCreateCommand, forwardPorts), Login-Volume für Claude Code, SSH-Agent-Forwarding statt ~/.ssh-Mount, Rebuild Container, devcontainer-CLI"
+prompt_context: "VS Code Dev Containers: devcontainer.json (image, workspaceMount, mounts, remoteUser, initializeCommand, postCreateCommand, forwardPorts), Login-Volume für Claude Code, SSH-Agent-Forwarding statt ~/.ssh-Mount, Rebuild Container, devcontainer-CLI, init-firewall.sh Allowlist"
 ---
 
 :::tldr
-Eine Datei `.devcontainer/devcontainer.json` im Projekt sagt VS Code, **welches Image**, **welche Ordner**, **welcher Benutzer** und **welche Extensions** gelten. Ein Klick auf «Reopen in Container», und Editor-Oberfläche bleibt unter Windows, aber Terminal, Dateien und Prozesse – auch Claude Code – laufen **im Container**. Der Container sieht genau das, was die Datei hineinreicht: idealerweise das Projekt, eine Git-Identität, ein Volume für den Login und den SSH-**Agenten**, nie die Schlüssel selbst.
+Eine Datei `.devcontainer/devcontainer.json` im Projekt sagt VS Code, **welches Image**, **welche Ordner**, **welcher Benutzer** und **welche Extensions** gelten. Ein Klick auf «Reopen in Container», und Editor-Oberfläche bleibt unter Windows, aber Terminal, Dateien und Prozesse – auch Claude Code – laufen **im Container**. Der Container sieht genau das, was die Datei hineinreicht: idealerweise das Projekt, eine Git-Identität, ein Volume für den Login und den SSH-**Agenten**, nie die Schlüssel selbst. **Netzwerk-Isolation ist damit noch nicht gegeben** – dafür braucht es zusätzlich eine Egress-Firewall, siehe Lektion [Container härten](#/l/container/haerten-und-ki-agenten) und den Abschnitt «Die Firewall» weiter unten.
 :::
 
 ## Die Brücke zwischen VS Code und Docker
@@ -112,6 +113,29 @@ Manche Dienste (z. B. MCP-Server) melden sich per OAuth an: Der Browser läuft a
 
 Ohne VS Code heisst das Gegenstück `-p 41417:41417` bzw. `ports:` in Compose. OAuth (Anmeldung bei Diensten) und SSH (nur für Git) haben übrigens nichts miteinander zu tun.
 
+## Die Firewall: was sie konkret zulässt
+
+`devcontainer.json` allein öffnet kein Netz, schränkt es aber auch nicht ein – ein frisch erstellter Container kann unverändert ins Internet. Erst ein zusätzliches Skript macht daraus eine **Egress-Firewall**: Der Referenz-Devcontainer von Anthropic bringt dafür `init-firewall.sh` mit, das über `iptables` und ein `ipset` alle ausgehenden Verbindungen per Default-Deny blockiert und nur explizit gelistete Ziele freigibt. Weil das Setzen von Firewall-Regeln zusätzliche Rechte braucht, trägt die `devcontainer.json` dafür `"runArgs": ["--cap-add=NET_ADMIN", "--cap-add=NET_RAW"]` ein, und das Skript läuft typischerweise per `postCreateCommand` mit `sudo`.
+
+Konkret lässt die Referenz-Allowlist (Stand 21.12.2026) diese Ziele zu:
+
+| Zweck | Domains / Bereich |
+|---|---|
+| Claude-API | `api.anthropic.com` |
+| GitHub | dynamische IP-Bereiche aus `api.github.com/meta` (web, api, git) – für `git`, GitHub-CLI, API-Zugriff |
+| npm-Registry | `registry.npmjs.org` |
+| Telemetrie | `sentry.io`, `statsig.anthropic.com`, `statsig.com` |
+| VS Code | `marketplace.visualstudio.com`, `vscode.blob.core.windows.net`, `update.code.visualstudio.com` |
+| immer erlaubt | DNS (UDP/53) und SSH (TCP/22, für Git über SSH) |
+
+Alles andere wird mit einer sofortigen ICMP-Ablehnung beantwortet statt einfach zu hängen. Eigene Domains (z. B. ein internes Package-Registry oder eine firmeneigene API) müssen der Liste im Skript **manuell** hinzugefügt werden – sie fehlen sonst, und der entsprechende Dienst schlägt im Container ohne ersichtlichen Grund fehl.
+
+:::falle Allowlist zu kurz nach einem Clone
+Wer `init-firewall.sh` unverändert übernimmt, aber z. B. ein privates PyPI-Mirror, eine interne Paket-Registry oder einen eigenen MCP-Server anspricht, bekommt scheinbar grundlose Verbindungsfehler. Nicht die Firewall deaktivieren, sondern den fehlenden Host gezielt zur Domain-Liste im Skript ergänzen.
+:::
+
+Wie hart diese Firewall sein muss und wann sie Pflicht statt «nice to have» ist, steht in Lektion [Container härten](#/l/container/haerten-und-ki-agenten) – dort auch die Grenzen: Ohne sie ist ein Container reine Datei-Isolation, kein Schutz vor Datenabfluss, und selbst mit Firewall bleiben die Zugangsdaten von Claude Code im Container erreichbar.
+
 ## Aktualisieren und Python im Container
 
 - **Wie Claude Code aktualisiert wird, hängt vom Einbau ab** (Stand 27.11.2026): Über das offizielle Dev-Container-Feature `ghcr.io/anthropics/devcontainer-features/claude-code` wird die neueste Version installiert, und sie aktualisiert sich im Container standardmässig selbst. Hast du Claude Code dagegen selbst per `npm install -g` ins **eigene Image** gebaut, bekommst du neue Versionen verlässlich nur über einen **Rebuild des Images** und danach «Dev Containers: Rebuild Container». Der Login überlebt in beiden Fällen dank Volume.
@@ -133,6 +157,7 @@ Ursache ist fast immer ein fehlendes oder umbenanntes Volume. Wenn der Volume-Na
 - OAuth-Rückruf braucht **`forwardPorts`** bzw. `-p`
 - Neue Claude-Version im Image → **Image neu bauen**, dann **Rebuild Container**
 - Python: `pyproject.toml` + `uv.lock` im Projekt, `uv sync` im Container
+- `devcontainer.json` allein isoliert **kein Netz** – dafür `init-firewall.sh` (`NET_ADMIN`/`NET_RAW`, Default-Deny-Allowlist), Details in Lektion [Container härten](#/l/container/haerten-und-ki-agenten)
 :::
 
 :::selbstcheck 3
