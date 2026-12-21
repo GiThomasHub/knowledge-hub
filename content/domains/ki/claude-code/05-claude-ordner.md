@@ -4,9 +4,10 @@ level: L3
 summary: Welche Datei im Projekt und im Home-Verzeichnis welche Aufgabe hat, was committet wird und was lokal bleibt, welche Settings-Ebene gewinnt und warum CLAUDE.md Anleitung ist, settings.json aber Durchsetzung.
 competencies: [ki-cc-05]
 volatility: hoch
-last_verified: 2026-11-27
+last_verified: 2026-12-21
 sources:
-  - https://code.claude.com/docs/en/settings (abgerufen 27.11.2026)
+  - https://code.claude.com/docs/en/settings (abgerufen 21.12.2026)
+  - https://code.claude.com/docs/en/changelog (v2.1.353, abgerufen 21.12.2026)
   - https://code.claude.com/docs/en/configuration
   - https://code.claude.com/docs/en/claude-directory
   - Claude Folders.docx (Teile A–D, Faktencheck, Kontrollfragen 1, 3–5; Stand Juli 2026)
@@ -71,6 +72,7 @@ flowchart TB
 
 - **Einzelwerte** (z. B. `model`): die höhere Ebene gewinnt.
 - **Permission-Regeln** werden über alle Ebenen **zusammengeführt** statt überschrieben. Und: Ist etwas in den User-Settings erlaubt, in den Projekt-Settings aber verboten, gewinnt das Verbot.
+- **Ausnahmen (Stand 21.12.2026):** `permissions.defaultMode` mit `auto` oder `bypassPermissions` wirkt **nicht** aus Projekt- oder Local-Settings, nur aus User- oder Managed-Settings oder per `--permission-mode`. Und seit v2.1.353 gewinnen `disableAllHooks`, `disableSkillShellExecution` und `"skipWebFetchPreflight": false` aus den User-Settings über die `settings.json` des Projekts (nicht über `settings.local.json`).
 - **CLAUDE.md-Dateien** werden nicht Schlüssel für Schlüssel verrechnet, sondern alle **gleichzeitig geladen**.
 
 :::gem «Ja, und nicht mehr fragen» landet lokal
