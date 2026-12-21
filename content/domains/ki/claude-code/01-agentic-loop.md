@@ -4,12 +4,14 @@ level: L1
 summary: Warum Claude Code kein Chatbot ist, wie die Schleife aus Kontext holen, handeln und prüfen funktioniert, wo es überall läuft und wie der erste Start im richtigen Ordner aussieht.
 competencies: [ki-cc-01]
 volatility: hoch
-last_verified: 2026-11-27
+last_verified: 2026-12-21
 sources:
   - claude_code_masterclass (1).docx (Kapitel 1–3, Stand Mai 2026)
   - https://code.claude.com/docs/en/best-practices (abgerufen 27.11.2026)
   - https://code.claude.com/docs/en/how-claude-code-works
   - https://code.claude.com/docs/en/permission-modes (abgerufen 27.11.2026)
+  - https://claude.com/blog/auto-mode-default-in-claude-code (abgerufen 21.12.2026)
+  - https://code.claude.com/docs/en/changelog (abgerufen 21.12.2026)
   - VSCode Terminal Docker.docx (D.4 – Schreibgrenze und Lesegrenze)
 prompts: [mehr, einfach, beispiele, pruef-mich, elevator-pitch]
 prompt_context: "Claude Code Grundlagen: Agent statt Chatbot, Agentic Loop (Gather Context, Take Action, Verify Results), Werkzeuge (Lesen, Bearbeiten, Bash, Git, MCP), Oberflächen (Terminal, VS Code, Desktop, Web), Start im Projektordner, Kontextfenster als knappste Ressource"
@@ -91,7 +93,7 @@ Bevor du den ersten Prompt abschickst, lädt Claude Code einen Startzustand: die
 
 ### Wie autonom arbeitet Claude?
 
-Wie oft Claude vor einer Aktion fragt, bestimmt der **Rechte-Modus**. Seit Claude Code v2.1.283 starten Terminal und VS Code standardmässig im **Auto-Modus**: Ein separates Prüfmodell begutachtet die meisten Aktionen und blockiert nur, was riskant aussieht (Stand 27.11.2026). Wer jede Aktion selbst freigeben will, wechselt in den Modus **Manual** (`default`). Die Modi im Detail: Lektion [Befehle, Modi und Tastenkürzel](#/l/claude-code/befehle-und-modi).
+Wie oft Claude vor einer Aktion fragt, bestimmt der **Rechte-Modus**. Neue Sessions starten bei den Plänen **Pro, Max und Team** standardmässig im **Auto-Modus**: Ein separates Prüfmodell begutachtet die meisten Aktionen und blockiert nur, was riskant aussieht. Auf **Enterprise, der API und bei Cloud-Anbietern** (Amazon Bedrock, Google Cloud, Microsoft Foundry) war Auto zuletzt noch **opt-in**; Administratoren setzen `defaultMode` oder sperren Auto mit `disableAutoMode` (Stand 21.12.2026; die Umstellung dort war für «den kommenden Monat» angekündigt). Wer jede Aktion selbst freigeben will, wechselt in den Modus **Manual** (`default`). Die Modi im Detail: Lektion [Befehle, Modi und Tastenkürzel](#/l/claude-code/befehle-und-modi).
 
 :::berater Im Kundengespräch
 «Claude Code ist ein Mitarbeiter, der in Ihrer Entwicklungsumgebung arbeitet – er liest, ändert, testet und meldet zurück.» Typischer Einwand: «Dann schreibt die KI ja einfach in unseren Code.» – Ja, und genau deshalb gehört sie in einen klaren Rahmen: Arbeit auf Branches, Prüfung durch Tests, Freigabe durch Menschen, technische Rechtegrenzen. Der Mehrwert entsteht im **Loop** – nicht im ersten Entwurf, sondern darin, dass Claude so lange prüft und korrigiert, bis die Tests grün sind.
@@ -105,7 +107,7 @@ Wie oft Claude vor einer Aktion fragt, bestimmt der **Rechte-Modus**. Seit Claud
 - Start: **`cd projekt && claude`**, vorher sauber committen
 - Startordner = **Schreibgrenze, keine Lesegrenze**
 - Knappste Ressource: das **Kontextfenster**
-- Standard seit v2.1.283: **Auto-Modus** (Stand 27.11.2026)
+- Standard bei **Pro/Max/Team**: **Auto-Modus**; Enterprise/API/Cloud-Anbieter je nach Stand opt-in (Stand 21.12.2026)
 :::
 
 :::selbstcheck 3
