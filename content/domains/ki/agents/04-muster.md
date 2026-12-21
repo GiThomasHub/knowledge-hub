@@ -1,17 +1,18 @@
 ---
 title: Muster für Workflows und Agenten
 level: L3
-summary: Die Bausteine Prompt Chaining, Routing, Parallelisierung, Orchestrator-Worker und Evaluator-Optimizer, wann welcher passt, wie man sie kombiniert, wann mehrere Agenten sinnvoll sind und welche Anti-Muster teuer werden.
+summary: Die Bausteine Prompt Chaining, Routing, Parallelisierung, Orchestrator-Worker und Evaluator-Optimizer, wann welcher passt, Pipeline vs. dynamisches Multi-Agenten-System, State und Rollen-Isolierung, zwei Praxisbeispiele und Anti-Muster.
 competencies: [ki-agt-04]
 volatility: mittel
-last_verified: 2026-11-27
+last_verified: 2026-12-21
 sources:
   - https://www.anthropic.com/engineering/building-effective-agents (abgerufen 27.11.2026)
-  - Skill agents-automation, references/muster.md (geprüft 27.11.2026)
+  - Skill agents-automation, references/muster.md (geprüft 21.12.2026)
   - Harness.docx (Teil E – Workflows, Teil F – Code-Analyse eines Workflows)
   - agents_plugins_subagents_masterclass (1).docx
+  - Konzeptnotiz «Multi-Agenten-Systeme und Prompt Chaining» (21.12.2026, eigene Notiz)
 prompts: [mehr, beispiele, finde-den-fehler, pruef-mich, kundengespraech]
-prompt_context: "Agenten-Muster nach Anthropic: Prompt Chaining mit Gates, Routing (Klassifikator, kleines Modell), Parallelisierung (Sectioning, Voting), Orchestrator-Worker, Evaluator-Optimizer, Plan-and-Execute; Multi-Agent mit Übergabevertrag und Schema; adversarial Review; lange Läufe mit Fortschrittsdatei; Anti-Muster"
+prompt_context: "Agenten-Muster nach Anthropic: Prompt Chaining mit Gates, Routing (Klassifikator, kleines Modell), Parallelisierung (Sectioning, Voting), Orchestrator-Worker, Evaluator-Optimizer, Plan-and-Execute; Pipeline vs. dynamisches Multi-Agenten-System; zentraler State, Rollen-Isolierung, Structured Outputs; Praxisbeispiele Hardware-Pipeline und Fachartikel mit Critic-Loop; Multi-Agent mit Übergabevertrag und Schema; adversarial Review; lange Läufe mit Fortschrittsdatei; Anti-Muster"
 ---
 
 :::tldr
@@ -71,6 +72,48 @@ flowchart TB
 «Prüf deine Antwort selbst» im selben Aufruf bringt wenig: Das Modell ist auf seine eigene Lösung eingestimmt. Wirksamer ist ein **eigener Aufruf oder Agent mit anderem Auftrag**, z. B. «Versuche, diesen Befund zu widerlegen». Diese **adversariale Prüfung** hebt die Präzision deutlich – ein Befund wird nur berichtet, wenn er den Widerlegungsversuch übersteht.
 :::
 
+## Pipeline oder dynamisches Multi-Agenten-System?
+
+Warum überhaupt zerlegen? Eine komplexe Gesamtaufgabe in **einem** Prompt führt oft zu Halluzinationen, Oberflächlichkeit oder Formatfehlern. Besser ist eine Kette spezialisierter Teilaufgaben, jede mit eigenem System-Prompt, Rollenprofil, Kontext und Ausgabeschema.
+
+| | **Prompt Chaining (Pipeline)** | **Multi-Agenten-System (dynamische Orchestrierung)** |
+|---|---|---|
+| Ablauf | fest: Ausgabe A → Eingabe B → Ausgabe B → Eingabe C | Orchestrator oder Router entscheidet nach jedem Zwischenergebnis, was als Nächstes läuft |
+| Steuerung | Code | Modell (Orchestrator) oder Code mit Routing-Regeln |
+| Schleifen | nur fest einprogrammierte | Korrekturschleifen (Critic), Wiederholungen, Abzweig zu Tools und Wissensdatenbanken |
+| Testbarkeit | hoch: jeder Schritt einzeln | niedriger: Pfade variieren |
+| Kosten | planbar | schwanken, Budget und maximale Runden sind Pflicht |
+
+**Faustregel:** Mit der Pipeline anfangen. Ein Orchestrator oder Router kommt erst dazu, wenn ein Zwischenergebnis wirklich verändert, **welcher** Schritt folgt.
+
+### Drei technische Voraussetzungen
+
+1. **Rollen-Isolierung:** Jeder Agent erhält nur den Kontext und die Instruktionen, die er für seine Teilaufgabe braucht – nicht den ganzen Verlauf. Das spart Tokens, lenkt weniger ab und begrenzt, was eine Prompt Injection erreichen kann.
+2. **Structured Outputs:** Übergaben laufen über JSON (oder XML) mit festem Schema statt über Fliesstext. So kann Code zwischen den Schritten validieren.
+3. **State Management:** Ein zentrales **State-Objekt** wird über alle Schritte mit den Ergebnissen der Agenten angereichert. Jeder Agent liest nur seinen Ausschnitt und schreibt nur sein Feld.
+
+:::merke
+Pipeline = Ablauf im Code fest. Multi-Agenten-System = Ablauf wird zur Laufzeit entschieden. Beides braucht Rollen-Isolierung, Schemas und einen zentralen State.
+:::
+
+### Praxisbeispiel 1: Hardware-Entwicklung als Pipeline
+
+Ziel: aus einer vagen Idee («automatischer Pflanzenbewässerer») ein baubares Elektronikprojekt machen.
+
+| Stufe | Rolle | Eingabe | Aufgabe | Ausgabe |
+|---|---|---|---|---|
+| 1 | Requirements Engineer | Nutzeridee | Idee in technische Spezifikation übersetzen: Betriebsspannung, Sensorik, Aktorik, Anforderungen an den Mikrocontroller | Anforderungsprofil (JSON) |
+| 2 | Hardware-Architekt | Anforderungsprofil und Zugriff auf einen Bauteilkatalog (RAG oder Tool) | reale, kompatible Bauteile wählen (z. B. ESP32, kapazitiver Bodenfeuchtesensor, 5-V-Relais, Mini-Pumpe), Pin-Kompatibilität und Strombedarf prüfen | Stückliste und Verdrahtungstabelle |
+| 3 | Technical Writer | Stückliste und Verdrahtungstabelle | verständliche Bauanleitung mit Sicherheitshinweisen schreiben | Markdown oder HTML |
+
+Zwischen den Stufen prüft **Code**: kommen alle Bauteile aus dem Katalog, liegt der Gesamtstrom unter der Netzteilgrenze, ist jeder Pin nur einmal belegt? Der Katalog ist die Wahrheit, nicht das Modell – erfundene Bauteilnummern sind der typische Fehler dieser Pipeline.
+
+### Praxisbeispiel 2: Fachartikel oder Code-Modul mit Feedback-Loop
+
+1. **Recherche-Agent:** zieht Fakten aus dem Knowledge Hub und liefert die Kernaussagen strukturiert mit Quelle.
+2. **Entwurfs-Agent (Writer oder Coder):** schreibt den ersten Entwurf ausschliesslich aus diesen Fakten.
+3. **Review-Agent (Critic oder QA):** prüft nach festen Kriterien (Faktentreue, Syntax, Tonalität) und schickt bei Fehlern Korrekturanweisungen zurück an den Entwurfs-Agenten. Erst nach bestandener Prüfung wird freigegeben – und nach **höchstens N Runden** endet der Loop auch ohne Erfolg, mit Übergabe an einen Menschen.
+
 ## Mehrere Agenten – wann ja, wann nein
 
 **Ja**, wenn die Aufgabe in **unabhängige** Teile zerfällt (Parallelität), für einen Kontext zu gross ist oder eine **unabhängige Prüfung** braucht.
@@ -108,6 +151,9 @@ Für Aufgaben über Stunden haben sich diese Gewohnheiten bewährt:
 | freies Geplauder zwischen Agenten | Rollen, Schemas, Abbruch |
 | «prüf dich selbst» im selben Aufruf | eigener Prüfer mit anderem Auftrag |
 | Ergebnis als Fliesstext an den nächsten Schritt | Schema |
+| jeder Agent sieht den ganzen Verlauf | Rollen-Isolierung: nur der benötigte Ausschnitt des States |
+| Zustand nur implizit im Kontext | zentrales, typisiertes State-Objekt |
+| komplexe Gesamtaufgabe in einem Prompt | Pipeline aus spezialisierten Stufen |
 | Werkzeugausgaben als vertrauenswürdig behandeln | als untrusted Input behandeln |
 | überall das grösste Modell | Modell und Aufwand pro Rolle wählen |
 | unbeaufsichtigt ohne Protokoll | Traces und Logs ab dem ersten Tag |
@@ -121,6 +167,8 @@ Kunden beschreiben Prozesse – keine Muster. Die Übersetzungsleistung: «Ihr R
 - **Orchestrator-Worker** = Teilaufgaben **erst zur Laufzeit** bekannt
 - **Evaluator-Optimizer** = klare Kriterien + **Abbruch nach N Runden**
 - **Plan-and-Execute** für lange Aufgaben, Plan als Datei
+- **Pipeline** = fester Ablauf im Code; **MAS** = Orchestrator entscheidet dynamisch; erst Pipeline, dann bei Bedarf MAS
+- Voraussetzungen: **Rollen-Isolierung**, **Structured Outputs**, **zentraler State**
 - Prüfer = **eigener Auftrag**, am besten «widerlege»
 - Multi-Agent nur bei Unabhängigkeit oder unabhängiger Prüfung; **Übergabevertrag mit Schema**
 - Lange Läufe: Fortschrittsdatei, ein Teilziel pro Durchgang, Commit, Test
