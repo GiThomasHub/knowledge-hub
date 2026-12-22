@@ -9,7 +9,7 @@ situation: Ein Versicherer in Bern erhält Schadenmeldungen, Adressänderungen u
   sind bekannt.
 question: Welche Architektur passt?
 options:
-- Routing auf feste Pfade, bei fehlenden Belegen mit begrenzter Rückfrage
+- Routing auf feste Pfade, mit begrenzter Rückfrage bei Lücken
 - Eine starre Kette, die jede Anfrage durch dieselben Schritte führt
 - Mehrere Agenten, die jeden Fall frei untereinander aushandeln
 - Ein einziger Prompt, der alle Arten und Regeln zugleich enthält
@@ -20,7 +20,7 @@ explanation: 'Die Arten unterscheiden sich, und erst ein Zwischenergebnis (Rekla
   gleich. Freies Gespräch zwischen Agenten ist teuer und schwer zu prüfen, ein einziger grosser Prompt vermischt
   alle Regeln.'
 source: agents/muster#pipeline-oder-dynamisches-multi-agenten-system
-status: draft
+status: reviewed
 created: '2026-12-22'
 last_verified: '2026-12-22'
 author: claude-session

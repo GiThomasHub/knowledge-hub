@@ -2,7 +2,7 @@ id: agt-0028
 topic: agents
 competencies:
 - ki-agt-04
-level: L3
+level: L2
 type: order
 question: Ordne die Hardware-Pipeline vom ersten bis zum letzten Schritt.
 options:
@@ -14,7 +14,7 @@ explanation: Zuerst wird aus der Idee ein Anforderungsprofil, erst dann lassen s
   Stückliste wird im Code geprüft, bevor darauf eine Anleitung entsteht. Eine andere Reihenfolge würde auf ungeklärten
   oder ungeprüften Angaben aufbauen.
 source: agents/muster#praxisbeispiel-1-hardware-entwicklung-als-pipeline
-status: draft
+status: reviewed
 created: '2026-12-22'
 last_verified: '2026-12-22'
 author: claude-session

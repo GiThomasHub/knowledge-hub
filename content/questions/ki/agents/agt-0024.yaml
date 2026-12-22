@@ -2,7 +2,7 @@ id: agt-0024
 topic: agents
 competencies:
 - ki-agt-04
-level: L3
+level: L2
 type: single
 question: Was bedeutet Rollen-Isolierung in einer Agenten-Kette?
 options:
@@ -17,7 +17,7 @@ explanation: Jeder Agent bekommt nur, was er für seine Teilaufgabe braucht. Das
   ganzen Verlauf mitzugeben ist gerade das Gegenteil, und ein Verbot aller Werkzeuge würde viele Rollen unbrauchbar
   machen.
 source: agents/muster#drei-technische-voraussetzungen
-status: draft
+status: reviewed
 created: '2026-12-22'
 last_verified: '2026-12-22'
 author: claude-session

@@ -17,7 +17,7 @@ explanation: 'Der State ist ein zentrales, strukturiertes Objekt, das Schritt f�
   Agent liest seinen Ausschnitt und schreibt sein Feld. Das vollständige Transkript weiterzureichen oder den Zustand
   nur im Kontext zu halten widerspricht dem: Informationen gehen verloren oder lassen sich nicht prüfen.'
 source: agents/muster#drei-technische-voraussetzungen
-status: draft
+status: reviewed
 created: '2026-12-22'
 last_verified: '2026-12-22'
 author: claude-session

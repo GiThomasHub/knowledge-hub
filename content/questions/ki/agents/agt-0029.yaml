@@ -6,7 +6,7 @@ level: L3
 type: scenario
 situation: Eine Pipeline erzeugt aus Nutzerideen Bauanleitungen. In Tests nennt der Komponenten-Agent immer wieder
   Bauteilnummern, die es nicht gibt, und die Anleitung übernimmt sie.
-question: Was behebt die Ursache am zuverlässigsten?
+question: Was verhindert am zuverlässigsten, dass erfundene Nummern in der Anleitung landen?
 options:
 - Dem Komponenten-Agenten schreiben, er solle nichts erfinden
 - Für den Komponenten-Agenten das grösste Modell einsetzen
@@ -19,7 +19,7 @@ explanation: 'Der Katalog ist die Wahrheit: Ein deterministisches Tor lehnt jede
   sichern sie aber nicht ab. Der Technical Writer am Ende hat keine verlässliche Grundlage, um erfundene Nummern
   zu erkennen.'
 source: agents/muster#praxisbeispiel-1-hardware-entwicklung-als-pipeline
-status: draft
+status: reviewed
 created: '2026-12-22'
 last_verified: '2026-12-22'
 author: claude-session

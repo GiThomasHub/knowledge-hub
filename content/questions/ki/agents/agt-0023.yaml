@@ -16,7 +16,7 @@ explanation: 'Entscheidend ist, wer den Ablauf festlegt: In der Pipeline steht d
   System bestimmen Orchestrator oder Router nach jedem Zwischenergebnis den nächsten Schritt. Die Anzahl der Aufrufe
   oder Modelle ändert daran nichts, und auch eine Pipeline übergibt Ergebnisse per Schema.'
 source: agents/muster#pipeline-oder-dynamisches-multi-agenten-system
-status: draft
+status: reviewed
 created: '2026-12-22'
 last_verified: '2026-12-22'
 author: claude-session
