@@ -57,13 +57,13 @@ Gespeichert werden nur E-Mail-Adresse und Lernstand. Ohne Konfiguration bleibt d
 ## Pflege
 
 - **Wochen-Tasks** (Inhalts-Review am Montag, Fragen und Abdeckung am Donnerstag): siehe [docs/wochen-tasks.md](docs/wochen-tasks.md). Sie erstellen nur Draft-PRs.
-- **Neue Fragen** kommen als `status: draft` und erscheinen in Daily 5 und Prüfung erst, wenn sie auf `reviewed` stehen – gesetzt von einem Menschen, von Claude in einer ausdrücklich beauftragten Review-Sitzung oder vom Donnerstags-Task für seine eigenen Fragen. Veröffentlicht werden sie erst, wenn ein Mensch den PR merged.
+- **Neue Fragen** kommen als `status: draft` und erscheinen in Daily 5 und Prüfung erst, wenn sie auf `reviewed` stehen – gesetzt von einem Menschen, von Claude nach eigenem Review (in interaktiven Sitzungen immer) oder vom Donnerstags-Task für seine eigenen Fragen. Veröffentlicht werden sie erst, wenn ein Mensch den PR merged.
 - **Offene Fragen reviewen:**
   1. Offene Fragen finden: `grep -l "status: draft" content/questions/*/*/*.yaml`. `python scripts/build.py --check --report` zeigt unter «Abdeckung», welche Kompetenzen noch geprüfte Fragen brauchen.
   2. Jede Frage gegen ihre Lektion prüfen (Feld `source`): Stimmt die richtige Antwort? Sind die falschen Optionen plausibel, aber klar falsch? Erklärt die Erklärung auch, warum die anderen falsch sind? Keine Positionsbezüge («Option B»), richtige Option nicht systematisch die längste, Wahr/Falsch ausgewogen.
   3. Gut → `status: draft` auf `reviewed` setzen. Fraglich → korrigieren oder auf `draft` lassen.
   4. `python scripts/build.py --check` ausführen, dann per Branch und Draft-PR einreichen.
-  5. Alternativ Claude in einer interaktiven Sitzung ausdrücklich mit dem Review beauftragen («Review der offenen Fragen»). Claude erstellt und reviewt in **getrennten Schritten** und macht das Review **selbst** (keine Subagents): jede Frage gegen ihre Lektion lesen, formale Werte prüfen (Positionen, Länge der richtigen Option, Wahr/Falsch), schwache Optionen verbessern, `reviewed` nur bei guten Fragen setzen und die Änderungen im PR begründen.
+  5. In interaktiven Sitzungen reviewt Claude seine Fragen ohnehin selbst; für ältere Entwürfe genügt «Review der offenen Fragen». Claude erstellt und reviewt in **getrennten Schritten** und macht das Review **selbst** (keine Subagents): jede Frage gegen ihre Lektion lesen, formale Werte prüfen (Positionen, Länge der richtigen Option, Wahr/Falsch), schwache Optionen verbessern, `reviewed` nur bei guten Fragen setzen und die Änderungen im PR begründen.
 - **Neue Themen:** Vorschlag als Issue «Themenvorschlag», Gerüst mit `scripts/new_topic.py`, Ablauf in [docs/neues-thema.md](docs/neues-thema.md).
 - Regeln für Claude: [CLAUDE.md](CLAUDE.md) · Schreibanleitung: [CONTRIBUTING.md](CONTRIBUTING.md)
 
