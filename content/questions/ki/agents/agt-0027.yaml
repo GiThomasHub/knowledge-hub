@@ -1,0 +1,17 @@
+id: agt-0027
+topic: agents
+competencies:
+- ki-agt-04
+level: L3
+type: true_false
+question: Ein Korrektur-Loop zwischen Entwurfs- und Review-Agent braucht auch dann eine maximale Rundenzahl, wenn
+  die Prüfkriterien klar definiert sind.
+answer:
+- 0
+explanation: 'Richtig: Klare Kriterien garantieren nicht, dass sie erreicht werden. Ohne Obergrenze kann der Loop
+  endlos polieren. Nach höchstens N Runden endet er, und ein Mensch übernimmt.'
+source: agents/muster#praxisbeispiel-2-fachartikel-oder-code-modul-mit-feedback-loop
+status: draft
+created: '2026-12-22'
+last_verified: '2026-12-22'
+author: claude-session

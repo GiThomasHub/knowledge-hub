@@ -1,0 +1,23 @@
+id: agt-0024
+topic: agents
+competencies:
+- ki-agt-04
+level: L3
+type: single
+question: Was bedeutet Rollen-Isolierung in einer Agenten-Kette?
+options:
+- Jeder Agent läuft auf einem eigenen Server mit eigenem Schlüssel
+- Jeder Agent sieht den ganzen Verlauf, antwortet aber nur in seiner Rolle
+- Jeder Agent erhält nur Kontext und Anweisungen für seine Teilaufgabe
+- Jeder Agent arbeitet ohne Werkzeuge, damit sich nichts überschneidet
+answer:
+- 2
+explanation: Jeder Agent bekommt nur, was er für seine Teilaufgabe braucht. Das spart Tokens, lenkt weniger ab und
+  begrenzt die Wirkung einer Prompt Injection. Ein eigener Server oder API-Schlüssel ist damit nicht gemeint. Den
+  ganzen Verlauf mitzugeben ist gerade das Gegenteil, und ein Verbot aller Werkzeuge würde viele Rollen unbrauchbar
+  machen.
+source: agents/muster#drei-technische-voraussetzungen
+status: draft
+created: '2026-12-22'
+last_verified: '2026-12-22'
+author: claude-session

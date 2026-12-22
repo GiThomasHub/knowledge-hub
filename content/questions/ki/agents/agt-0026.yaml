@@ -1,0 +1,18 @@
+id: agt-0026
+topic: agents
+competencies:
+- ki-agt-04
+level: L3
+type: true_false
+question: Sobald eine Aufgabe in mehrere Schritte zerfällt, sollte man mit einem Orchestrator beginnen, der die
+  Reihenfolge selbst festlegt.
+answer:
+- 1
+explanation: 'Falsch: Man beginnt mit der Pipeline. Ein Orchestrator oder Router lohnt sich erst, wenn ein Zwischenergebnis
+  wirklich verändert, welcher Schritt folgt. Sonst bezahlt man mit schwankenden Kosten und schlechterer Testbarkeit
+  ohne Gegenwert.'
+source: agents/muster#pipeline-oder-dynamisches-multi-agenten-system
+status: draft
+created: '2026-12-22'
+last_verified: '2026-12-22'
+author: claude-session

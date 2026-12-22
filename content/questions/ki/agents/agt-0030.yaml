@@ -1,0 +1,26 @@
+id: agt-0030
+topic: agents
+competencies:
+- ki-agt-04
+level: L3
+type: scenario
+situation: Ein Versicherer in Bern erhält Schadenmeldungen, Adressänderungen und Reklamationen. Jede Art braucht
+  andere Schritte, und bei Reklamationen ohne Belege muss vor der Antwort nachgefragt werden. Die Abläufe je Art
+  sind bekannt.
+question: Welche Architektur passt?
+options:
+- Routing auf feste Pfade, bei fehlenden Belegen mit begrenzter Rückfrage
+- Eine starre Kette, die jede Anfrage durch dieselben Schritte führt
+- Mehrere Agenten, die jeden Fall frei untereinander aushandeln
+- Ein einziger Prompt, der alle Arten und Regeln zugleich enthält
+answer:
+- 0
+explanation: 'Die Arten unterscheiden sich, und erst ein Zwischenergebnis (Reklamation mit fehlenden Belegen) verändert,
+  was folgt: Dafür genügt Routing auf feste Pfade mit einer begrenzten Rückfrage. Eine starre Kette behandelt alle
+  gleich. Freies Gespräch zwischen Agenten ist teuer und schwer zu prüfen, ein einziger grosser Prompt vermischt
+  alle Regeln.'
+source: agents/muster#pipeline-oder-dynamisches-multi-agenten-system
+status: draft
+created: '2026-12-22'
+last_verified: '2026-12-22'
+author: claude-session
