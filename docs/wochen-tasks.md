@@ -38,6 +38,7 @@ Du pflegst den Knowledge Hub im Repo GiThomasHub/knowledge-hub.
 1. Klone das Repo, lies CLAUDE.md und CONTRIBUTING.md und halte dich strikt an die Leitplanken.
 2. Führe `pip install -r requirements.txt` und `python scripts/build.py --check --report` aus und lies den Abdeckungsbericht.
 3. Priorisiere Lücken: zuerst Themen, die in content/paths/ vorkommen, dann Kompetenzen der Stufen L1–L2 vor L3–L4, dann Themen mit den meisten Lücken.
+   Neue Inhalte zählen zuerst, auch wenn die Matrix zu 100 % abgedeckt ist: Prüfe mit `git log --since="8 days ago" -p -- content/domains` (bei flachem Klon zuerst `git fetch --unshallow`), welche Abschnitte (##/###) neu sind. Hat ein neuer Abschnitt mit prüfbarem Wissen noch keine Frage (source mit seinem Anker) oder fehlen Glossarbegriffe dazu, ergänze sie. Abschnitte, zu denen ein offener PR schon Fragen enthält, überspringen.
 4. Wenn eine priorisierte Kompetenz keine Lektion hat: Schreibe EINE neue Lektion (höchstens 1 pro Lauf) nach CONTRIBUTING.md. Quellen: offizielle Doku, die Skills des ai-pro-toolkit (falls verfügbar) und die Masterclass-Dokumente im claude.ai-Projekt «Knowledge Hub» (falls verfügbar). Jede Tatsache mit Quelle.
 5. Schreibe bis zu 10 neue Fragen für die grössten Lücken (status: draft, author: claude-weekly), gemischte Typen passend zur Stufe, jede mit source auf eine existierende Lektion und Erklärung.
 6. Ergänze neue Begriffe im Glossar. Changelog-Eintrag bei neuer Lektion.
@@ -50,5 +51,5 @@ Grenzen: max. 1 neue Lektion, max. 10 Fragen, keine Änderungen an src/, scripts
 ## Review durch den Menschen
 
 1. Draft-PR öffnen, Vorschau lokal: `python scripts/build.py && python -m http.server -d dist 8000`.
-2. Offene Entwürfe prüfen (der Donnerstags-Task gibt seine eigenen Fragen selbst frei; Stichproben lohnen sich) und bei guter Qualität `status: draft` → `reviewed` setzen (erst dann erscheinen sie in Daily 5 und Prüfung). Alternativ in einer interaktiven Sitzung Claude mit dem Review beauftragen. Dann gilt: Erstellen und Review sind getrennte Schritte (je eigener Commit), und Claude reviewt jede Frage selbst und direkt gegen ihre Lektion, ohne Subagents. Von den Wochen-Tasks setzt nur «Fragen und Abdeckung» `reviewed`, und nur für die Fragen des eigenen Laufs.
+2. Offene Entwürfe prüfen (der Donnerstags-Task gibt seine eigenen Fragen selbst frei; Stichproben lohnen sich) und bei guter Qualität `status: draft` → `reviewed` setzen (erst dann erscheinen sie in Daily 5 und Prüfung). In interaktiven Sitzungen reviewt Claude seine Fragen immer selbst und gibt die guten frei. Dabei gilt: Erstellen und Review sind getrennte Schritte (je eigener Commit), und Claude reviewt jede Frage selbst und direkt gegen ihre Lektion, ohne Subagents. Von den Wochen-Tasks setzt nur «Fragen und Abdeckung» `reviewed`, und nur für die Fragen des eigenen Laufs.
 3. PR auf «Ready» stellen, CI grün abwarten, mergen. GitHub Pages veröffentlicht automatisch.

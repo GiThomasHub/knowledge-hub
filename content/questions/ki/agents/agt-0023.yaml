@@ -1,0 +1,22 @@
+id: agt-0023
+topic: agents
+competencies:
+- ki-agt-04
+level: L3
+type: single
+question: Was unterscheidet ein dynamisches Multi-Agenten-System von einer Prompt-Chaining-Pipeline?
+options:
+- Es setzt für jeden Schritt ein anderes Sprachmodell ein
+- Der nächste Schritt wird erst zur Laufzeit bestimmt
+- Nur dort werden Ergebnisse als JSON weitergereicht
+- Es braucht immer mehr als drei Aufrufe nacheinander
+answer:
+- 1
+explanation: 'Entscheidend ist, wer den Ablauf festlegt: In der Pipeline steht die Reihenfolge im Code, im dynamischen
+  System bestimmen Orchestrator oder Router nach jedem Zwischenergebnis den nächsten Schritt. Die Anzahl der Aufrufe
+  oder Modelle ändert daran nichts, und auch eine Pipeline übergibt Ergebnisse per Schema.'
+source: agents/muster#pipeline-oder-dynamisches-multi-agenten-system
+status: reviewed
+created: '2026-12-22'
+last_verified: '2026-12-22'
+author: claude-session

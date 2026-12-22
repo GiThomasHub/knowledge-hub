@@ -1,0 +1,25 @@
+id: agt-0029
+topic: agents
+competencies:
+- ki-agt-04
+level: L3
+type: scenario
+situation: Eine Pipeline erzeugt aus Nutzerideen Bauanleitungen. In Tests nennt der Komponenten-Agent immer wieder
+  Bauteilnummern, die es nicht gibt, und die Anleitung übernimmt sie.
+question: Was verhindert am zuverlässigsten, dass erfundene Nummern in der Anleitung landen?
+options:
+- Dem Komponenten-Agenten schreiben, er solle nichts erfinden
+- Für den Komponenten-Agenten das grösste Modell einsetzen
+- Den Technical Writer am Ende auf falsche Nummern achten lassen
+- Nach der Auswahl im Code jedes Bauteil gegen den Katalog prüfen
+answer:
+- 3
+explanation: 'Der Katalog ist die Wahrheit: Ein deterministisches Tor lehnt jedes Bauteil ab, das es dort nicht
+  gibt, bevor die Anleitung entsteht. Eine Bitte im Prompt oder ein grösseres Modell senken die Fehlerquote vielleicht,
+  sichern sie aber nicht ab. Der Technical Writer am Ende hat keine verlässliche Grundlage, um erfundene Nummern
+  zu erkennen.'
+source: agents/muster#praxisbeispiel-1-hardware-entwicklung-als-pipeline
+status: reviewed
+created: '2026-12-22'
+last_verified: '2026-12-22'
+author: claude-session

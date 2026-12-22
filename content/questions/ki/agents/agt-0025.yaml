@@ -1,0 +1,23 @@
+id: agt-0025
+topic: agents
+competencies:
+- ki-agt-04
+level: L3
+type: multi
+question: Welche Aussagen beschreiben ein sauberes State Management über mehrere Schritte?
+options:
+- Ein zentrales Objekt sammelt die Ergebnisse aller Schritte
+- Jeder Agent reicht sein ganzes Transkript an den nächsten weiter
+- Jeder Agent liest nur den Ausschnitt, den er benötigt
+- Der Stand bleibt allein im Kontextfenster des letzten Agenten
+answer:
+- 0
+- 2
+explanation: 'Der State ist ein zentrales, strukturiertes Objekt, das Schritt für Schritt angereichert wird; jeder
+  Agent liest seinen Ausschnitt und schreibt sein Feld. Das vollständige Transkript weiterzureichen oder den Zustand
+  nur im Kontext zu halten widerspricht dem: Informationen gehen verloren oder lassen sich nicht prüfen.'
+source: agents/muster#drei-technische-voraussetzungen
+status: reviewed
+created: '2026-12-22'
+last_verified: '2026-12-22'
+author: claude-session

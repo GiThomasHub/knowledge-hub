@@ -63,7 +63,7 @@ flowchart TB
 
 ## Die Details, die den Unterschied machen
 
-- **Prüftore im Chaining sind Code, nicht Modell:** Schema gültig? Länge eingehalten? Pflichtfelder da? Ein deterministisches Tor stoppt Fehler, bevor sie sich durch die Kette ziehen.
+- **[[Prüftor|Prüftore]] im Chaining sind Code, nicht Modell:** Schema gültig? Länge eingehalten? Pflichtfelder da? Ein deterministisches Tor stoppt Fehler, bevor sie sich durch die Kette ziehen.
 - **Routing auf kleinem Modell:** Das Einordnen ist eine einfache Aufgabe; ein kleines, schnelles Modell reicht und spart Kosten. Schwierige Fälle gehen an das stärkere Modell.
 - **Parallel heisst: Ergebnisse per Schema einsammeln.** Zehn Fliesstext-Antworten zusammenzufügen ist fehleranfällig; zehn gleich strukturierte Objekte nicht.
 - **Evaluator-Optimizer braucht eine Bremse:** Abbruch nach N Runden **ohne Fortschritt** – sonst poliert das System endlos.
@@ -84,16 +84,16 @@ Warum überhaupt zerlegen? Eine komplexe Gesamtaufgabe in **einem** Prompt führ
 | Testbarkeit | hoch: jeder Schritt einzeln | niedriger: Pfade variieren |
 | Kosten | planbar | schwanken, Budget und maximale Runden sind Pflicht |
 
-**Faustregel:** Mit der Pipeline anfangen. Ein Orchestrator oder Router kommt erst dazu, wenn ein Zwischenergebnis wirklich verändert, **welcher** Schritt folgt.
+**Faustregel:** Mit der [[Pipeline]] anfangen. Ein [[Orchestrator]] oder Router kommt erst dazu, wenn ein Zwischenergebnis wirklich verändert, **welcher** Schritt folgt.
 
 ### Drei technische Voraussetzungen
 
-1. **Rollen-Isolierung:** Jeder Agent erhält nur den Kontext und die Instruktionen, die er für seine Teilaufgabe braucht – nicht den ganzen Verlauf. Das spart Tokens, lenkt weniger ab und begrenzt, was eine Prompt Injection erreichen kann.
-2. **Structured Outputs:** Übergaben laufen über JSON (oder XML) mit festem Schema statt über Fliesstext. So kann Code zwischen den Schritten validieren.
-3. **State Management:** Ein zentrales **State-Objekt** wird über alle Schritte mit den Ergebnissen der Agenten angereichert. Jeder Agent liest nur seinen Ausschnitt und schreibt nur sein Feld.
+1. **[[Rollen-Isolierung]]:** Jeder Agent erhält nur den Kontext und die Instruktionen, die er für seine Teilaufgabe braucht – nicht den ganzen Verlauf. Das spart Tokens, lenkt weniger ab und begrenzt, was eine Prompt Injection erreichen kann.
+2. **[[Structured Outputs]]:** Übergaben laufen über JSON (oder XML) mit festem Schema statt über Fliesstext. So kann Code zwischen den Schritten validieren.
+3. **State Management:** Ein zentrales **[[State-Objekt]]** wird über alle Schritte mit den Ergebnissen der Agenten angereichert. Jeder Agent liest nur seinen Ausschnitt und schreibt nur sein Feld.
 
 :::merke
-Pipeline = Ablauf im Code fest. Multi-Agenten-System = Ablauf wird zur Laufzeit entschieden. Beides braucht Rollen-Isolierung, Schemas und einen zentralen State.
+Pipeline = Ablauf im Code fest. [[Multi-Agenten-System]] = Ablauf wird zur Laufzeit entschieden. Beides braucht Rollen-Isolierung, Schemas und einen zentralen State.
 :::
 
 ### Praxisbeispiel 1: Hardware-Entwicklung als Pipeline

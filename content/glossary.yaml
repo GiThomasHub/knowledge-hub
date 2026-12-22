@@ -576,3 +576,34 @@
   aliases: [ngrok, Cloudflare Tunnel]
   definition: Programm, das eine ausgehende Verbindung zu einem Anbieter aufbaut und so einen lokalen Dienst unter einer öffentlichen Adresse erreichbar macht. Für Tests und Demos.
   lesson: cloud-hosting/tunnel-lokal-online
+- term: Multi-Agenten-System
+  aliases:
+  - MAS
+  - Multi-Agent-System
+  definition: Mehrere Agenten mit eigenen Rollen lösen gemeinsam eine Aufgabe. Bei dynamischer Orchestrierung entscheidet ein Orchestrator oder Router je nach Zwischenergebnis, wer als Nächstes arbeitet.
+  lesson: agents/muster#pipeline-oder-dynamisches-multi-agenten-system
+- term: Pipeline
+  aliases:
+  - Deterministische Pipeline
+  definition: Feste, im Code vorgegebene Abfolge von Schritten, bei der die Ausgabe des einen zur Eingabe des nächsten wird.
+  lesson: agents/muster#pipeline-oder-dynamisches-multi-agenten-system
+- term: Orchestrator
+  aliases:
+  - Orchestrator-Agent
+  definition: Übergeordnete Instanz, die Teilaufgaben verteilt, die Reihenfolge steuert und Ergebnisse zusammenführt. Von Router spricht man, wenn nur der passende Pfad gewählt wird.
+  lesson: agents/muster#pipeline-oder-dynamisches-multi-agenten-system
+- term: State-Objekt
+  aliases:
+  - State Management
+  - zentraler State
+  definition: Zentrales, typisiertes Datenobjekt, das über alle Schritte mit den Ergebnissen der Agenten angereichert wird. Jeder Agent liest nur seinen Ausschnitt und schreibt nur sein Feld.
+  lesson: agents/muster#drei-technische-voraussetzungen
+- term: Rollen-Isolierung
+  definition: Jeder Agent erhält nur den Kontext und die Anweisungen für seine Teilaufgabe. Spart Tokens und begrenzt die Wirkung einer Prompt Injection.
+  lesson: agents/muster#drei-technische-voraussetzungen
+- term: Prüftor
+  aliases:
+  - Gate
+  - Quality Gate
+  definition: Deterministische Prüfung im Code zwischen zwei Schritten, z. B. Schema, Pflichtfelder oder Grenzwerte. Stoppt Fehler, bevor sie sich durch die Kette ziehen.
+  lesson: agents/muster#die-details-die-den-unterschied-machen
