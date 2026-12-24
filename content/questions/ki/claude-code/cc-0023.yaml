@@ -1,0 +1,22 @@
+id: cc-0023
+topic: claude-code
+competencies:
+- ki-cc-01
+level: L1
+type: single
+question: Was gilt Stand 21.12.2026 für den Standard-Rechte-Modus neuer Claude-Code-Sessions?
+options:
+- Auf allen Plänen und bei allen Anbietern startet Claude im Modus Manual
+- Bei Pro, Max und Team startet Claude standardmässig im Auto-Modus
+- Auf allen Plänen und bei allen Anbietern ist Auto bereits der Standard
+- Bei Pro, Max und Team ist bypassPermissions der Standard-Modus
+answer:
+- 1
+explanation: Neue Sessions starten bei Pro, Max und Team im Auto-Modus. Auf Enterprise, der API und bei Cloud-Anbietern
+  war Auto zuletzt noch opt-in, es gilt also nicht überall. Manual ist der Modus für alle, die jede Aktion selbst
+  freigeben wollen, und bypassPermissions ist nie ein Standard, sondern nur für Container gedacht.
+source: claude-code/agentic-loop#wie-autonom-arbeitet-claude
+status: draft
+created: '2026-12-24'
+last_verified: '2026-12-24'
+author: claude-weekly

@@ -148,7 +148,7 @@
   lesson: claude-code/befehle-und-modi#die-rechte-modi
 - term: Auto-Modus
   aliases: [Auto Mode]
-  definition: Rechte-Modus von Claude Code, in dem ein separates Klassifikator-Modell die Aktionen prüft und nur Riskantes blockiert. Seit v2.1.283 Standard in interaktiven Sessions in Terminal und VS Code (Stand 14.12.2026).
+  definition: Rechte-Modus von Claude Code, in dem ein separates Klassifikator-Modell die Aktionen prüft und nur Riskantes blockiert. Standard bei den Plänen Pro, Max und Team; auf Enterprise, API und bei Cloud-Anbietern zuletzt noch opt-in (Stand 21.12.2026).
   lesson: claude-code/befehle-und-modi#die-rechte-modi
 - term: Auto Memory
   definition: Notizen, die Claude Code selbst pro Projekt in ~/.claude/projects/<projekt>/memory/ führt. Die ersten 200 Zeilen bzw. 25 KB von MEMORY.md werden bei jedem Start geladen.
@@ -607,3 +607,16 @@
   - Quality Gate
   definition: Deterministische Prüfung im Code zwischen zwei Schritten, z. B. Schema, Pflichtfelder oder Grenzwerte. Stoppt Fehler, bevor sie sich durch die Kette ziehen.
   lesson: agents/muster#die-details-die-den-unterschied-machen
+- term: Egress-Firewall
+  aliases:
+  - Egress-Filter
+  definition: Firewall, die ausgehende Verbindungen eines Containers begrenzt. Im Referenz-Devcontainer von Anthropic setzt `init-firewall.sh` mit iptables und ipset Default-Deny und lässt nur gelistete Ziele zu. Schützt vor Datenabfluss, nicht vor dem Lesen von Zugangsdaten im Container.
+  lesson: container/devcontainer#die-firewall-was-sie-konkret-zulaesst
+- term: Allowlist
+  aliases:
+  - Default-Deny
+  definition: Liste ausdrücklich erlaubter Ziele oder Aktionen; alles, was nicht darauf steht, wird abgelehnt (Default-Deny). Eigene Domains müssen bei der Firewall des Referenz-Devcontainers manuell ergänzt werden.
+  lesson: container/devcontainer#die-firewall-was-sie-konkret-zulaesst
+- term: AGENTS.md
+  definition: Projektanleitung im Repo, die auch andere Coding-Agenten lesen. Claude Code liest sie, wenn keine CLAUDE.md-Variante vorhanden ist (ab v2.1.277); wer beide will, importiert sie mit `@AGENTS.md`.
+  lesson: claude-code/claude-md#auto-memory-was-claude-sich-selbst-merkt

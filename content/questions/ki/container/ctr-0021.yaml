@@ -1,0 +1,24 @@
+id: ctr-0021
+topic: container
+competencies:
+- ki-ctr-02
+level: L2
+type: single
+question: Wozu trägt der Referenz-Devcontainer von Anthropic `--cap-add=NET_ADMIN` und `--cap-add=NET_RAW` in `runArgs`
+  ein?
+options:
+- Damit der Container Ports an den Browser unter Windows weiterleiten darf
+- Damit der Login von Claude Code einen Rebuild des Containers übersteht
+- Damit das Firewall-Skript iptables- und ipset-Regeln im Container setzen darf
+- Damit der SSH-Agent des Hosts im Container als Socket erreichbar wird
+answer:
+- 2
+explanation: Das Setzen von Firewall-Regeln braucht zusätzliche Rechte; deshalb gibt die `devcontainer.json` dem
+  Container diese beiden Capabilities, und `init-firewall.sh` läuft typischerweise per `postCreateCommand` mit `sudo`.
+  Die Portweiterleitung läuft über `forwardPorts`, der Login bleibt dank Volume erhalten, und der SSH-Agent wird
+  über Agent-Forwarding durchgereicht – alle drei haben mit diesen Capabilities nichts zu tun.
+source: container/devcontainer#die-firewall-was-sie-konkret-zulaesst
+status: draft
+created: '2026-12-24'
+last_verified: '2026-12-24'
+author: claude-weekly

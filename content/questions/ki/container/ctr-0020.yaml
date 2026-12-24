@@ -1,0 +1,21 @@
+id: ctr-0020
+topic: container
+competencies:
+- ki-ctr-02
+level: L2
+type: true_false
+question: Ein frisch erstellter Devcontainer, dessen Konfiguration keine Firewall einrichtet, blockiert ausgehende
+  Verbindungen ins Internet bereits standardmässig.
+options:
+- Wahr
+- Falsch
+answer:
+- 1
+explanation: 'Falsch. `devcontainer.json` allein öffnet kein Netz, schränkt es aber auch nicht ein: Ein frisch erstellter
+  Container kann unverändert ins Internet. Erst ein zusätzliches Skript wie `init-firewall.sh` macht daraus eine
+  Egress-Firewall mit Default-Deny.'
+source: container/devcontainer#die-firewall-was-sie-konkret-zulaesst
+status: draft
+created: '2026-12-24'
+last_verified: '2026-12-24'
+author: claude-weekly

@@ -1,0 +1,26 @@
+id: ctr-0022
+topic: container
+competencies:
+- ki-ctr-04
+level: L3
+type: scenario
+situation: Ein Team übernimmt `init-firewall.sh` aus dem Referenz-Devcontainer unverändert. Im Container funktionieren
+  `api.anthropic.com` und GitHub, aber `pip install` gegen den internen Paket-Mirror der Firma bricht mit einem
+  Verbindungsfehler ab.
+question: Wie behebst du das sauber?
+options:
+- Den Host des Mirrors gezielt zur Domain-Liste im Firewall-Skript hinzufügen
+- Die Firewall im Container abschalten, bis die Installation durchgelaufen ist
+- Dem Container mit `--network host` den direkten Zugriff aufs Netz des Hosts geben
+- Das Paketverzeichnis des Mirrors vom Host per Bind Mount in den Container legen
+answer:
+- 0
+explanation: Die Referenz-Allowlist kennt nur ihre festen Ziele (Claude-API, GitHub, npm, Telemetrie, VS Code);
+  eigene Domains müssen manuell ergänzt werden, sonst schlägt der Dienst ohne ersichtlichen Grund fehl. Die gezielte
+  Ergänzung behält Default-Deny bei. Die Firewall abzuschalten oder das Hostnetz zu teilen öffnet alles statt eines
+  Hosts, und ein Bind Mount ersetzt keinen Netzzugriff und vergrössert die sichtbare Fläche des Hosts.
+source: container/devcontainer#die-firewall-was-sie-konkret-zulaesst
+status: draft
+created: '2026-12-24'
+last_verified: '2026-12-24'
+author: claude-weekly

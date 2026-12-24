@@ -1,0 +1,25 @@
+id: cc-0024
+topic: claude-code
+competencies:
+- ki-cc-07
+level: L4
+type: scenario
+situation: Ein Versicherer in Zürich nutzt Claude Code auf einem Enterprise-Plan. Die IT will erst das Prüfmodell
+  des Auto-Modus bewerten und verhindern, dass Entwickelnde ungewollt im Auto-Modus arbeiten, falls dort die Umstellung
+  auf Auto als Standard kommt.
+question: Was ist der passende Weg?
+options:
+- Nichts tun, denn auf Enterprise startet Claude Code nie im Auto-Modus
+- Alle bitten, «kein Auto-Modus» in ihre CLAUDE.md zu schreiben
+- Abwarten und Auto nach der Umstellung in jeder Session einzeln abwählen
+- Als Administrator Auto mit `disableAutoMode` sperren oder `defaultMode` festlegen
+answer:
+- 3
+explanation: 'Administratoren steuern den Standard zentral: Sie setzen `defaultMode` oder sperren Auto mit `disableAutoMode`.
+  Dass Enterprise «nie» im Auto-Modus startet, stimmt nicht, denn die Umstellung war angekündigt. Eine CLAUDE.md
+  ist Anleitung, keine Durchsetzung, und die Wahl in jeder Session einzeln überlässt die Regel dem Einzelnen.'
+source: claude-code/agentic-loop#wie-autonom-arbeitet-claude
+status: draft
+created: '2026-12-24'
+last_verified: '2026-12-24'
+author: claude-weekly
