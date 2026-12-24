@@ -19,7 +19,7 @@ explanation: 'Mit `claudeMdExcludes` lassen sich einzelne CLAUDE.md-Dateien übe
   Kontext, nicht eine fremde Datei. Die Organisations-CLAUDE.md lässt sich gar nicht ausschliessen, und eine lokale
   Datei ersetzt nichts: Alle gefundenen Dateien werden aneinandergehängt.'
 source: claude-code/claude-md#wo-claude-md-dateien-liegen
-status: draft
+status: reviewed
 created: '2026-12-24'
 last_verified: '2026-12-24'
 author: claude-weekly

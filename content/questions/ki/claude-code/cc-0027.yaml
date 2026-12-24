@@ -15,7 +15,7 @@ explanation: Wahr. Gibt es keine der CLAUDE.md-Varianten im Arbeitsordner oder d
   `AGENTS.md` zurück (ab v2.1.277); das Verhalten lässt sich über «Project instructions» in `/config` ändern. Wer
   beide Dateien will, importiert die `AGENTS.md` in der CLAUDE.md mit `@AGENTS.md`.
 source: claude-code/claude-md#auto-memory-was-claude-sich-selbst-merkt
-status: draft
+status: reviewed
 created: '2026-12-24'
 last_verified: '2026-12-24'
 author: claude-weekly

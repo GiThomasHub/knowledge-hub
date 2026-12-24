@@ -12,14 +12,14 @@ options:
 - Nichts tun, denn auf Enterprise startet Claude Code nie im Auto-Modus
 - Alle bitten, «kein Auto-Modus» in ihre CLAUDE.md zu schreiben
 - Abwarten und Auto nach der Umstellung in jeder Session einzeln abwählen
-- Als Administrator Auto mit `disableAutoMode` sperren oder `defaultMode` festlegen
+- Als Admin Auto mit `disableAutoMode` sperren oder `defaultMode` setzen
 answer:
 - 3
 explanation: 'Administratoren steuern den Standard zentral: Sie setzen `defaultMode` oder sperren Auto mit `disableAutoMode`.
   Dass Enterprise «nie» im Auto-Modus startet, stimmt nicht, denn die Umstellung war angekündigt. Eine CLAUDE.md
   ist Anleitung, keine Durchsetzung, und die Wahl in jeder Session einzeln überlässt die Regel dem Einzelnen.'
 source: claude-code/agentic-loop#wie-autonom-arbeitet-claude
-status: draft
+status: reviewed
 created: '2026-12-24'
 last_verified: '2026-12-24'
 author: claude-weekly

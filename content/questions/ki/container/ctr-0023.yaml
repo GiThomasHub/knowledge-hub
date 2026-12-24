@@ -12,8 +12,7 @@ options:
 - Stimmt, der Login liegt in einem Volume und ist für Prozesse im Container nicht lesbar
 - Stimmt, solange das Firewall-Skript mit den Rechten NET_ADMIN und NET_RAW gestartet wurde
 - Stimmt nicht, denn die Firewall schützt nur den Host vor dem Container, nie umgekehrt
-- 'Nur teilweise: Die Firewall begrenzt den Abfluss, doch Zugangsdaten im Container bleiben für dortige Prozesse
-  erreichbar'
+- 'Nur teilweise: Sie begrenzt den Abfluss, doch Zugangsdaten bleiben im Container lesbar'
 answer:
 - 3
 explanation: Die Egress-Firewall begrenzt, wohin Daten gesendet werden können, verhindert aber nicht, dass Prozesse
@@ -21,7 +20,7 @@ explanation: Die Egress-Firewall begrenzt, wohin Daten gesendet werden können, 
   ändert daran nichts, die Capabilities sind nur die Voraussetzung, die Regeln überhaupt zu setzen, und die Firewall
   wirkt auf ausgehenden Verkehr des Containers und nicht als Schutz des Hosts.
 source: container/devcontainer#die-firewall-was-sie-konkret-zulaesst
-status: draft
+status: reviewed
 created: '2026-12-24'
 last_verified: '2026-12-24'
 author: claude-weekly

@@ -17,7 +17,7 @@ explanation: Seit v2.1.348 gilt `MEMORY.md` nicht mehr als verbindliche Anweisun
   erst bei Bedarf. `autoMemoryEnabled` schaltet Auto Memory nur ein oder aus. Was garantiert gelten muss, gehört
   darüber hinaus in Deny-Regeln oder Hooks der settings.json.
 source: claude-code/claude-md#auto-memory-was-claude-sich-selbst-merkt
-status: draft
+status: reviewed
 created: '2026-12-24'
 last_verified: '2026-12-24'
 author: claude-weekly

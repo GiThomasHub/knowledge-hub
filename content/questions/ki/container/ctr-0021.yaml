@@ -18,7 +18,7 @@ explanation: Das Setzen von Firewall-Regeln braucht zusätzliche Rechte; deshalb
   Die Portweiterleitung läuft über `forwardPorts`, der Login bleibt dank Volume erhalten, und der SSH-Agent wird
   über Agent-Forwarding durchgereicht – alle drei haben mit diesen Capabilities nichts zu tun.
 source: container/devcontainer#die-firewall-was-sie-konkret-zulaesst
-status: draft
+status: reviewed
 created: '2026-12-24'
 last_verified: '2026-12-24'
 author: claude-weekly

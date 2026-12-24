@@ -20,7 +20,7 @@ explanation: Die Referenz-Allowlist kennt nur ihre festen Ziele (Claude-API, Git
   Ergänzung behält Default-Deny bei. Die Firewall abzuschalten oder das Hostnetz zu teilen öffnet alles statt eines
   Hosts, und ein Bind Mount ersetzt keinen Netzzugriff und vergrössert die sichtbare Fläche des Hosts.
 source: container/devcontainer#die-firewall-was-sie-konkret-zulaesst
-status: draft
+status: reviewed
 created: '2026-12-24'
 last_verified: '2026-12-24'
 author: claude-weekly
