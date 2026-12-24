@@ -1,0 +1,25 @@
+id: cc-0025
+topic: claude-code
+competencies:
+- ki-cc-03
+level: L3
+type: scenario
+situation: In einem Monorepo startest du Claude Code in deinem Teamordner. Eine veraltete CLAUDE.md eines anderen
+  Teams in einem übergeordneten Ordner widerspricht deinen Regeln. Die CLAUDE.md der Organisation soll weiter gelten.
+question: Wie schliesst du die störende Datei aus?
+options:
+- Sie in der eigenen CLAUDE.md in einen HTML-Kommentar einpacken
+- Die Organisations-CLAUDE.md in den Projekt-Settings ausschliessen
+- Mit `claudeMdExcludes` ein Glob-Muster auf ihren absoluten Pfad setzen
+- Sie durch eine `CLAUDE.local.md` im Startordner ersetzen lassen
+answer:
+- 2
+explanation: 'Mit `claudeMdExcludes` lassen sich einzelne CLAUDE.md-Dateien über Glob-Muster auf absolute Pfade
+  ausschliessen; das ist gerade in Monorepos nützlich. Ein HTML-Kommentar entfernt nur den eigenen Text aus dem
+  Kontext, nicht eine fremde Datei. Die Organisations-CLAUDE.md lässt sich gar nicht ausschliessen, und eine lokale
+  Datei ersetzt nichts: Alle gefundenen Dateien werden aneinandergehängt.'
+source: claude-code/claude-md#wo-claude-md-dateien-liegen
+status: reviewed
+created: '2026-12-24'
+last_verified: '2026-12-24'
+author: claude-weekly

@@ -1,0 +1,21 @@
+id: cc-0027
+topic: claude-code
+competencies:
+- ki-cc-03
+level: L2
+type: true_false
+question: In einem Repo liegt nur eine `AGENTS.md`, aber weder `CLAUDE.md`, `.claude/CLAUDE.md` noch `CLAUDE.local.md`.
+  Dann liest Claude Code die `AGENTS.md` (Stand 21.12.2026).
+options:
+- Wahr
+- Falsch
+answer:
+- 0
+explanation: Wahr. Gibt es keine der CLAUDE.md-Varianten im Arbeitsordner oder darüber, greift Claude Code auf die
+  `AGENTS.md` zurück (ab v2.1.277); das Verhalten lässt sich über «Project instructions» in `/config` ändern. Wer
+  beide Dateien will, importiert die `AGENTS.md` in der CLAUDE.md mit `@AGENTS.md`.
+source: claude-code/claude-md#auto-memory-was-claude-sich-selbst-merkt
+status: reviewed
+created: '2026-12-24'
+last_verified: '2026-12-24'
+author: claude-weekly
