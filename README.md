@@ -9,7 +9,7 @@ Wissensdatenbank und Fragekatalog, die aus einem Anfänger einen **AI-Profi** ma
 - **Lektionen** mit Bausteinen: In einem Satz, Bildlich, Hidden Gem, Stolperfalle, Beraterblick, Spickzettel, Diagramme, Glossar-Tooltips
 - **Prompt-Buttons** (Mehr, Beispiele, Einfach erklärt, Prüf mich, Kundengespräch, Finde den Fehler, Elevator Pitch, Was ist neu): Ein Klick kopiert einen präzisen Prompt, den du in einem LLM deiner Wahl einfügst
 - **Fragekatalog** mit sechs Typen (Single, Mehrfach, Richtig/Falsch, Reihenfolge, Szenario, Fallstudie)
-- **Daily 5** nach dem Karteikasten-Prinzip, **Quiz**, **Prüfungsmodus**, **Selbstcheck** in jeder Lektion
+- **Daily 5** im Wechsel (jede geprüfte Frage kommt einmal dran, bevor eine wiederkommt), **Wiederholen** nach dem Karteikasten-Prinzip, **Quiz**, **Prüfungsmodus**, **Selbstcheck** in jeder Lektion
 - **Suche** über Lektionen, Abschnitte und Glossar
 - **Kompetenz-Radar**, **Lernpfade**, **Was ist neu**, **Abdeckungsbericht**
 - **Sync über Geräte** mit Supabase (optional, Login per E-Mail-Link)

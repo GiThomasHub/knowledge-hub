@@ -6,6 +6,9 @@ const LEVELS = { L1: "L1 Grundlagen", L2: "L2 Anwender", L3: "L3 Professional", 
 const TYPES = { single: "Single Choice", multi: "Mehrfachauswahl", true_false: "Richtig/Falsch", order: "Reihenfolge", scenario: "Szenario", case: "Fallstudie" };
 const BOX_DAYS = [0, 1, 2, 4, 8, 16]; // Leitner: Fach 1..5
 const MASTERED_BOX = 3;
+const DAILY_SIZE = 5;
+const DAILY_REVIEW = 0; // Plätze der Daily 5 für fällige Wiederholungen; 0 = reine Rotation
+const REVIEW_SIZE = 10; // Fragen pro Durchgang unter «Wiederholen»
 const S = { site: null, questions: [], search: null, lessons: {} };
 
 // ---------------------------------------------------------------- Hilfen
@@ -41,6 +44,10 @@ function mergeProgress(a, b) {
   if (!b) return a; const out = { ...a, v: 1, q: { ...a.q }, lessons: { ...a.lessons } };
   for (const [k, v] of Object.entries(b.q || {})) if (!out.q[k] || (v.last || "") > (out.q[k].last || "")) out.q[k] = v;
   for (const [k, v] of Object.entries(b.lessons || {})) if (!out.lessons[k] || (v.read || "") > (out.lessons[k].read || "")) out.lessons[k] = v;
+  // Daily 5: der neuere Tag gewinnt, am selben Tag die zuerst gezogene Auswahl – so zeigen alle Geräte dieselben Fragen.
+  const d = b.daily, e = out.daily;
+  if (d && (!e || d.date > e.date || (d.date === e.date && (d.at || "~") < (e.at || "~")))) out.daily = d;
+  if (b.lastLesson && (b.lastLesson.at || "") > (out.lastLesson?.at || "")) out.lastLesson = b.lastLesson;
   return out;
 }
 
@@ -224,22 +231,26 @@ function dueList() {
   const d = today();
   return reviewed().filter((q) => P.q[q.id] && P.q[q.id].due <= d).sort((a, b) => P.q[a.id].due.localeCompare(P.q[b.id].due));
 }
+// Rotation: Nie beantwortete Fragen zuerst, danach die am längsten nicht beantworteten. Eine Frage kommt
+// darum erst wieder, wenn alle anderen seither dran waren. Gleich alte Fragen werden gemischt und möglichst
+// aus verschiedenen Themen gezogen. Massgebend ist P.q[id].last, das auch zwischen Geräten synchronisiert.
+const lastDay = (q) => (P.q[q.id]?.last || "").slice(0, 10); // "" = noch nie beantwortet
+function rotation(pool, n) {
+  const sorted = shuffle(pool).sort((a, b) => lastDay(a).localeCompare(lastDay(b)));
+  const picked = [], topics = new Set();
+  for (let i = 0; i < sorted.length && picked.length < n; ) {
+    const day = lastDay(sorted[i]), other = [], same = [];
+    for (; i < sorted.length && lastDay(sorted[i]) === day; i++) {
+      const q = sorted[i];
+      if (topics.has(q.topic)) same.push(q); else { topics.add(q.topic); other.push(q); }
+    }
+    picked.push(...[...other, ...same].slice(0, n - picked.length));
+  }
+  return picked;
+}
 function dailyFive() {
-  // Fälligkeit entscheidet, OB eine Frage in Frage kommt – die Reihenfolge innerhalb von "fällig"
-  // und "neu" wird gemischt, damit nicht jeden Tag dieselben zuerst drankommen.
-  const due = shuffle(dueList());
-  const started = new Set(Object.keys(P.lessons).map((l) => l.split("/")[0]));
-  // Noch nie gezeigte neue Fragen haben Vorrang vor solchen, die schon mal in einem Daily 5
-  // auftauchten, aber nie beantwortet wurden (abgebrochen o. Ä.) – so wiederholen sich
-  // unbeantwortete Fragen nicht sofort wieder.
-  const shownBefore = (q) => (P.shown?.[q.id] ? 1 : 0);
-  const fresh = shuffle(reviewed().filter((q) => !P.q[q.id]))
-    .sort((a, b) => shownBefore(a) - shownBefore(b) || (started.has(b.topic) - started.has(a.topic)) || a.level.localeCompare(b.level));
-  const list = [...due, ...fresh].slice(0, 5);
-  P.shown = P.shown || {};
-  const d = today();
-  for (const q of list) if (!P.q[q.id]) P.shown[q.id] = d;
-  return list;
+  const due = shuffle(dueList()).slice(0, DAILY_REVIEW);
+  return [...due, ...rotation(reviewed().filter((q) => !due.includes(q)), DAILY_SIZE - due.length)];
 }
 // Die Tagesauswahl liegt für den ganzen Tag fest (in P.daily), statt bei jedem Aufruf neu
 // aus dem Pool der noch nie gesehenen Fragen zu ziehen – sonst gäbe es nie ein Ende.
@@ -247,7 +258,7 @@ function todaysDaily() {
   const byId = Object.fromEntries(S.questions.map((q) => [q.id, q]));
   if (P.daily && P.daily.date === today()) return P.daily.ids.map((id) => byId[id]).filter(Boolean);
   const list = dailyFive();
-  P.daily = { date: today(), ids: list.map((q) => q.id) };
+  P.daily = { date: today(), at: new Date().toISOString(), ids: list.map((q) => q.id) };
   saveProgress();
   return list;
 }
@@ -262,7 +273,7 @@ const views = {
     app.innerHTML = `
       <section class="hero"><h1>Vom Anfänger zum AI-Profi</h1>
         <p class="summary">Lektionen mit Bildern und Hidden Gems, ein Fragekatalog mit Karteikasten und Prompts, mit denen du in jedem LLM tiefer gehst. Die Kompetenzmatrix zeigt, was auf jeder Stufe sitzen muss – von den Grundlagen (L1) bis zur Beratung auf Senior-Consultant-Niveau (L4).</p>
-        <div class="row">${dailyOpen ? `<a class="btn primary" href="#/daily">▶ Daily 5</a>` : ""}${last ? `<a class="btn" href="#/l/${last[0]}">Weiterlesen: ${esc(S.site.lessons[last[0]]?.title || "")}</a>` : `<a class="btn" href="#/pfade">Lernpfad wählen</a>`}<a class="btn" href="#/pruefung">Prüfung</a></div></section>
+        <div class="row">${dailyOpen ? `<a class="btn primary" href="#/daily">▶ Daily 5</a>` : ""}${dueList().length ? `<a class="btn" href="#/wiederholen">Wiederholen</a>` : ""}${last ? `<a class="btn" href="#/l/${last[0]}">Weiterlesen: ${esc(S.site.lessons[last[0]]?.title || "")}</a>` : `<a class="btn" href="#/pfade">Lernpfad wählen</a>`}<a class="btn" href="#/pruefung">Prüfung</a></div></section>
       <div class="home-grid">
         <div>${dom.map((d) => `<div class="section-title"><h2>${d.icon} ${esc(d.title)}</h2><a class="small" href="#/abdeckung">Abdeckung</a></div><div class="grid">${d.topics.map(topicCard).join("")}</div>`).join("")}</div>
         <aside><div class="card"><h3>Kompetenz-Radar</h3><p class="small muted">Je Thema 0–4 Stufen, gemessen an gemeisterten Fragen (Fach ≥ ${MASTERED_BOX}).</p><div class="radar-wrap">${radar(allT)}</div></div>
@@ -353,13 +364,20 @@ const views = {
   daily() {
     const list = todaysDaily();
     const remaining = list.filter((q) => !answeredToday(q));
-    app.innerHTML = `<h1>Daily 5</h1><p class="summary">Fünf Fragen pro Tag: zuerst die fälligen aus deinem Karteikasten, dann neue. Richtig = ein Fach weiter (seltener), falsch = zurück in Fach 1.</p><div id="qz"></div>`;
+    app.innerHTML = `<h1>Daily 5</h1><p class="summary">Fünf Fragen pro Tag im Wechsel: Jede geprüfte Frage kommt einmal dran, bevor eine wiederkommt. Fällige Wiederholungen aus dem Karteikasten findest du unter <a href="#/wiederholen">Wiederholen</a>.</p>
+      <p class="small muted">${reviewed().filter((q) => P.q[q.id]).length} von ${reviewed().length} Fragen schon einmal beantwortet.</p><div id="qz"></div>`;
     if (!list.length) { $("#qz").innerHTML = `<div class="card">Keine geprüften Fragen verfügbar.</div>`; return; }
     if (!remaining.length) {
-      $("#qz").innerHTML = `<div class="card"><h3 style="margin-top:0">✓ Daily 5 erledigt</h3><p>Du hast die heutigen 5 Fragen beantwortet. Morgen gibt es wieder fünf neue – zuerst die fälligen Wiederholungen aus deinem Karteikasten.</p><div class="row"><a class="btn" href="#/fortschritt">Fortschritt ansehen</a><a class="btn" href="#/themen">Weiterlesen</a></div></div>`;
+      $("#qz").innerHTML = `<div class="card"><h3 style="margin-top:0">✓ Daily 5 erledigt</h3><p>Du hast die heutigen 5 Fragen beantwortet. Morgen kommen die nächsten fünf.</p><div class="row">${dueList().length ? `<a class="btn primary" href="#/wiederholen">Fällige wiederholen</a>` : ""}<a class="btn" href="#/fortschritt">Fortschritt ansehen</a><a class="btn" href="#/themen">Weiterlesen</a></div></div>`;
       return;
     }
     runQuiz($("#qz"), remaining, { title: "Daily 5" });
+  },
+  wiederholen() {
+    const due = dueList(); // am längsten überfällige zuerst
+    app.innerHTML = `<h1>Wiederholen</h1><p class="summary">Fällige Fragen aus deinem Karteikasten, je ${REVIEW_SIZE} pro Durchgang. Richtig = ein Fach weiter (seltener), falsch = zurück in Fach 1.</p><p class="small muted">${due.length} fällig.</p><div id="qz"></div>`;
+    if (!due.length) { $("#qz").innerHTML = `<div class="card">Nichts fällig – gut gemacht.</div>`; return; }
+    runQuiz($("#qz"), shuffle(due.slice(0, REVIEW_SIZE)), { title: "Wiederholung" });
   },
   pfade(pid) {
     const one = pid && S.site.paths.find((p) => p.id === pid);
@@ -489,7 +507,10 @@ async function boot() {
   const reviewedCount = S.questions.filter((q) => q.status === "reviewed").length;
   $("#buildInfo").textContent = `Stand ${S.site.built.slice(0, 10)} · ${Object.keys(S.site.lessons).length} Lektionen · ${reviewedCount} geprüfte Fragen${reviewedCount !== S.questions.length ? ` (${S.questions.length} total inkl. Entwürfe)` : ""}`;
   window.addEventListener("hashchange", route);
+  // Angemeldet: zuerst den Stand der anderen Geräte holen, sonst zieht die Daily 5 aus einem veralteten Stand.
+  const signedIn = CFG.supabaseUrl && Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k));
+  if (signedIn) await Promise.race([syncNow(true), new Promise((r) => setTimeout(r, 3000))]);
   await route();
-  if (CFG.supabaseUrl) sbUser().then((u) => u && syncNow(true)).catch(() => {});
+  if (CFG.supabaseUrl && !signedIn) sbUser().then((u) => u && syncNow(true)).catch(() => {});
 }
 boot().catch((e) => { app.innerHTML = `<h1>Daten konnten nicht geladen werden</h1><pre>${esc(e.message)}</pre><p>Lokal testen: <code>python scripts/build.py && python -m http.server -d dist</code></p>`; });
