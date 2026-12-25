@@ -4,7 +4,7 @@ competencies:
 - ki-cld-01
 level: L1
 type: multi
-question: Welche Aussagen zu GitHub Pages stimmen (Stand 01.12.2026)? (mehrere richtig)
+question: Welche Aussagen zu GitHub Pages stimmen (Stand 25.12.2026)? (mehrere richtig)
 options:
 - Es führt Python-Code auf dem Server aus, wenn eine app.py vorhanden ist
 - Es liefert statische Dateien wie HTML, CSS und JavaScript aus
@@ -19,5 +19,5 @@ explanation: GitHub Pages liefert statische Seiten aus, eine veröffentlichte Se
 source: cloud-hosting/hosting-landkarte#github-pages-was-es-kann-und-was-nicht
 status: reviewed
 created: '2026-12-01'
-last_verified: '2026-12-01'
+last_verified: '2026-12-25'
 author: claude-session

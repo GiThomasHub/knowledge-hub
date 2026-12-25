@@ -9,12 +9,12 @@ options:
 - Die MX-Records der Domain wurden entfernt oder überschrieben
 - Das HTTPS-Zertifikat der neuen Website ist noch nicht aktiv
 - Der CNAME für www zeigt jetzt auf den neuen Hosting-Anbieter
-- Die A-Records der Hauptdomain zeigen auf neue IP-Adressen
+- Die TTL der Website-Einträge wurde vor dem Umzug gesenkt
 answer:
 - 0
-explanation: MX-Records legen fest, wohin E-Mails zugestellt werden. Gehen sie beim Umstellen verloren, kommt keine Post mehr an. A-, AAAA- und CNAME-Records betreffen die Erreichbarkeit von Namen für die Website, ein HTTPS-Zertifikat hat mit der Mailzustellung der Domain nichts zu tun.
+explanation: MX-Records legen fest, wohin E-Mails zugestellt werden. Gehen sie beim Umstellen verloren, kommt keine Post mehr an. Der CNAME für www betrifft nur die Website, eine gesenkte TTL beschleunigt bloss die Übernahme von Änderungen, und das HTTPS-Zertifikat der Website hat mit der Mailzustellung nichts zu tun.
 source: cloud-hosting/domain-und-livegang#domain-und-dns
-status: draft
+status: reviewed
 created: '2026-12-25'
 last_verified: '2026-12-25'
 author: claude-session

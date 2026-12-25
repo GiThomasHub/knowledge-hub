@@ -12,7 +12,7 @@ options:
 - Website und E-Mail-Empfang prüfen
 explanation: Zuerst die bestehende Zone festhalten, dann die TTL senken und die alte Gültigkeit ablaufen lassen. Danach nur die Website-Einträge ändern und zum Schluss Website und E-Mail prüfen.
 source: cloud-hosting/domain-und-livegang#domain-und-dns
-status: draft
+status: reviewed
 created: '2026-12-25'
 last_verified: '2026-12-25'
 author: claude-session

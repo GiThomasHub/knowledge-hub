@@ -12,7 +12,7 @@ answer:
 - 1
 explanation: Falsch. GitHub Pages liefert nur statische Dateien aus. Die Datenbank und allfällige Funktionen laufen bei Supabase; der Browser verbindet sich direkt dorthin.
 source: cloud-hosting/hosting-landkarte#statisch-heisst-nicht-kann-nichts
-status: draft
+status: reviewed
 created: '2026-12-25'
 last_verified: '2026-12-25'
 author: claude-session

@@ -40,7 +40,7 @@ Die Domain ist dein **Firmenschild**, das DNS der **Wegweiser** am Bahnhof. A- u
 
 ## Beispiel: GitHub Pages mit eigener Domain (Windows)
 
-1. Domain in den GitHub-Einstellungen **verifizieren** (TXT-Record). Das verhindert, dass jemand anderes sie auf Pages übernimmt.
+1. Domain in den Einstellungen deines GitHub-Kontos unter **Pages** **verifizieren** (TXT-Record). Das verhindert, dass jemand anderes sie auf Pages übernimmt.
 2. Im Repo unter **Settings → Pages → Custom domain** `meinverein.ch` eintragen.
 3. Beim DNS-Anbieter vier **A-Records** für die Hauptdomain setzen: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
 4. Für `www` einen **CNAME** auf `<benutzer>.github.io` setzen (ohne Repo-Namen).
@@ -57,14 +57,14 @@ DNS-Änderungen können laut GitHub bis zu **24 Stunden** brauchen. Plane den Li
 
 ```mermaid
 flowchart LR
-  B["👤 Browser"] -- "1. Wo ist meinverein.ch?" --> D["📇 DNS"]
-  D -- "2. A-Record / CNAME" --> B
-  B -- "3. HTTPS" --> H["🌐 Hosting"]
+  B["👤 Browser"] -- "Wo ist meinverein.ch?" --> D["📇 DNS"]
+  D -- "A-Record oder CNAME" --> B
+  B -- "HTTPS" --> H["🌐 Hosting"]
   M["✉️ Absender"] -- "MX-Record" --> P["📬 Mailserver"]
 ```
 
 :::falle Website umgezogen, E-Mail tot
-Beim Wechsel des Hostings werden alle DNS-Einträge «aufgeräumt» oder die Nameserver umgestellt – und die **MX-Records** fehlen. Vorher die ganze DNS-Zone notieren und nur die Einträge ändern, die zur Website gehören.
+Beim Wechsel des Hostings werden alle DNS-Einträge «aufgeräumt» oder die Nameserver umgestellt – und die **MX-Records** fehlen. Vorher die ganze DNS-Zone notieren und nur die Einträge ändern, die zur Website gehören. Achtung: Zeigt der MX-Record auf die Hauptdomain selbst, hängt die Post auch an deren A-Record – dann zuerst der Mail einen eigenen Namen geben.
 :::
 
 :::gem TTL vorher senken
@@ -94,16 +94,16 @@ Keine Tracking-Dienste, keine eingebetteten Fremdinhalte und Schriften vom eigen
 
 ## Checkliste vor dem Livegang
 
-- [ ] Domain gehört der **richtigen Person oder Organisation** (nicht privat dem Praktikanten), Verlängerung automatisch
-- [ ] **HTTPS** erzwungen, `www` und ohne `www` führen ans Ziel
-- [ ] E-Mail funktioniert nach der DNS-Umstellung noch
-- [ ] Am **Smartphone** und im Desktop-Browser getestet, Formulare wirklich abgeschickt
-- [ ] **Keine Secrets** im Frontend oder im Repo
-- [ ] Impressum, Datenschutzerklärung, Cookies geprüft
-- [ ] **Backup** eingerichtet und einmal zurückgespielt
-- [ ] **Überwachung**: jemand erfährt, wenn die Seite ausfällt
-- [ ] **Kostenbremse** bei nutzungsbasierten Diensten
-- [ ] Zugänge dokumentiert, Mehr-Faktor-Anmeldung aktiv
+- Domain gehört der **richtigen Person oder Organisation** (nicht privat dem Praktikanten), Verlängerung automatisch
+- **HTTPS** erzwungen, `www` und ohne `www` führen ans Ziel
+- E-Mail funktioniert nach der DNS-Umstellung noch
+- Am **Smartphone** und im Desktop-Browser getestet, Formulare wirklich abgeschickt
+- **Keine Secrets** im Frontend oder im Repo
+- Impressum, Datenschutzerklärung, Cookies geprüft
+- **Backup** eingerichtet und einmal zurückgespielt
+- **Überwachung**: jemand erfährt, wenn die Seite ausfällt
+- **Kostenbremse** bei nutzungsbasierten Diensten
+- Zugänge dokumentiert, Mehr-Faktor-Anmeldung aktiv
 
 :::berater Im Kundengespräch
 Die Frage «Wem gehört die Domain, und wer kommt ans DNS?» zuerst stellen. Oft liegt beides bei einer früheren Agentur oder einer Privatperson – dann ist das die erste Aufgabe, noch vor der Wahl des Hostings. Typischer Einwand: «Ein Impressum braucht doch niemand.» Antwort: Wer elektronisch etwas anbietet, braucht die Angaben, und für alle anderen schaffen sie Vertrauen.
