@@ -14,10 +14,11 @@ sources:
   - https://cloud.google.com/artifact-registry/docs/docker/pushing-and-pulling
   - https://github.com/google-github-actions/auth (Workload Identity Federation statt Schlüsseldatei)
   - https://docs.docker.com/build/building/best-practices/
+  - https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html (geprüft 25.12.2026)
   - https://docs.astral.sh/uv/guides/integration/docker/
   - Lektionen container/grundbausteine und container/alltag-und-fehler
 prompts: [mehr, beispiele, pruef-mich, finde-den-fehler]
-prompt_context: "Deployment-Ablauf: Code → Dockerfile → docker build → Tag → Push in Registry (Google Artifact Registry, Amazon ECR, GitHub Container Registry, Docker Hub) → Deploy (Cloud Run, AWS App Runner/ECS) → URL; Dockerfile für Betrieb: schlankes Basis-Image, .dockerignore, Abhängigkeiten zuerst für Cache, nicht als root, auf 0.0.0.0 und $PORT lauschen, keine Secrets im Image; gcloud run deploy mit --source, --region europe-west6, --max-instances, --set-secrets; Cloud Run Gratiskontingent 2 Mio. Anfragen, 180 000 vCPU-Sekunden, 360 000 GiB-Sekunden pro Monat; Scale-to-Zero; Cloud Run Jobs bis 24 Std.; CI mit GitHub Actions und Workload Identity Federation statt JSON-Schlüssel"
+prompt_context: "Deployment-Ablauf: Code → Dockerfile → docker build → Tag → Push in Registry (Google Artifact Registry, Amazon ECR, GitHub Container Registry, Docker Hub) → Deploy (Cloud Run, AWS ECS) → URL; Dockerfile für Betrieb: schlankes Basis-Image, .dockerignore, Abhängigkeiten zuerst für Cache, nicht als root, auf 0.0.0.0 und $PORT lauschen, keine Secrets im Image; gcloud run deploy mit --source, --region europe-west6, --max-instances, --set-secrets; Cloud Run Gratiskontingent 2 Mio. Anfragen, 180 000 vCPU-Sekunden, 360 000 GiB-Sekunden pro Monat; Scale-to-Zero; Cloud Run Jobs bis 24 Std.; CI mit GitHub Actions und Workload Identity Federation statt JSON-Schlüssel"
 ---
 
 :::tldr
@@ -30,7 +31,7 @@ Der Weg in die Cloud hat fünf Stationen: **Dockerfile** schreiben → **Image b
 flowchart LR
   C["📄 Code +<br/>Dockerfile"] -- "docker build" --> I["💿 Image<br/>meine-app:1.4.0"]
   I -- "docker push" --> R["🏬 Registry<br/>(Artifact Registry, ECR, GHCR)"]
-  R -- "deploy" --> P["☁️ Plattform<br/>(Cloud Run, App Runner)"]
+  R -- "deploy" --> P["☁️ Plattform<br/>(Cloud Run, ECS)"]
   P --> U["🌐 https://…run.app"]
 ```
 
@@ -39,7 +40,7 @@ flowchart LR
 | Bauplan | `Dockerfile`, `.dockerignore` | reproduzierbares Rezept |
 | Bauen | `docker build -t meine-app:1.4.0 .` oder Cloud Build | Image |
 | Ablegen | Registry: Google **Artifact Registry**, Amazon **ECR**, **GitHub Container Registry**, Docker Hub | Image mit Tag, für die Plattform abrufbar |
-| Betreiben | Google **Cloud Run**, AWS App Runner oder ECS Fargate, Fly.io, Render | laufender Dienst |
+| Betreiben | Google **Cloud Run**, AWS ECS Fargate (mit «Express Mode»), Fly.io, Render | laufender Dienst |
 | Erreichen | URL der Plattform oder eigene Domain | erreichbare App |
 
 :::bildlich Fertiggericht statt Rezept
@@ -107,10 +108,12 @@ In einem GitHub-Actions-Workflow muss sich die Pipeline bei Google Cloud anmelde
 | Schritt | Google Cloud | AWS |
 |---|---|---|
 | Registry | Artifact Registry | Elastic Container Registry (ECR) |
-| Container betreiben | Cloud Run | App Runner, ECS mit Fargate |
+| Container betreiben | Cloud Run | ECS mit Fargate (Express Mode) |
 | Funktion | Cloud Run functions | Lambda (auch mit Container-Image) |
 | Secrets | Secret Manager | Secrets Manager / Parameter Store |
 | Region Schweiz | `europe-west6` (Zürich) | `eu-central-2` (Zürich) |
+
+AWS **App Runner** nimmt seit dem 30.04.2026 keine neuen Kunden mehr auf; AWS empfiehlt stattdessen **ECS Express Mode**.
 
 :::berater Im Kundengespräch
 «Die App läuft bei mir lokal – wie lange dauert es, bis sie online ist?» Mit Container und Cloud Run oft unter einer Stunde. Die eigentliche Arbeit liegt danach: Wer darf sie aufrufen? Wo liegen die Secrets? Was kostet sie bei zehnfacher Last? Wer merkt, wenn sie ausfällt? Diese vier Fragen gehören in jede Offerte für ein Deployment.

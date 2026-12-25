@@ -5,10 +5,10 @@ volatility: hoch
 prerequisites:
 - container
 - datenbanken
-summary: 'Projekte online bringen: statisches Hosting, Serverless, Container in der Cloud, Tunnel, Supabase und Firebase, Trigger und Events, AWS und Google Cloud.'
+summary: 'Projekte online bringen: statisches Hosting und Webhosting, Serverless, Container in der Cloud, Tunnel, Supabase und Firebase, Domain und Livegang, Trigger und Events, AWS und Google Cloud.'
 goals:
-  L1: Ordnet ein Projekt der passenden Hosting-Art zu (statisch, Serverless, Container, Server, Backend-as-a-Service).
-  L2: Macht Dienste per Tunnel erreichbar, richtet Supabase oder Firebase ein und deployt ein Container-Image.
+  L1: Ordnet ein Projekt der passenden Hosting-Art zu (statisch, Webhosting, Serverless, Container, Server, Backend-as-a-Service).
+  L2: Macht Dienste per Tunnel erreichbar, richtet Supabase oder Firebase ein, deployt ein Container-Image und bringt eine Seite mit eigener Domain live.
   L3: Wählt und sichert Trigger ab und richtet ein Cloud-Projekt mit Region, IAM und Budget-Alarm ein.
   L4: Empfiehlt eine Hosting-Architektur nach Kosten, Datenstandort, Betrieb und Ausstiegsfähigkeit.
-sources: Offizielle Dokumentation von GitHub Pages, Cloudflare, ngrok, Supabase, Firebase, Google Cloud und AWS (geprüft 01.12.2026); Lektionen container und automation
+sources: Offizielle Dokumentation von GitHub Pages, Cloudflare, ngrok, Supabase, Firebase, Google Cloud und AWS (geprüft 01.12.2026); Anbieterseiten, SECO, EDÖB und Fedlex (geprüft 25.12.2026); Lektionen container und automation
