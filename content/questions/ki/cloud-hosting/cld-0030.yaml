@@ -1,0 +1,21 @@
+id: cld-0030
+topic: cloud-hosting
+competencies:
+- ki-cld-08
+level: L2
+type: scenario
+situation: Ein Verein eröffnet auf seiner Website einen kleinen Online-Shop für Fanartikel mit Bestellfunktion.
+question: Was verlangt Art. 3 Abs. 1 Bst. s UWG zusätzlich zu den Angaben über Identität und Kontakt?
+options:
+- Cookie-Banner, Einwilligung und ein Protokoll der Klicks
+- Serverstandort Schweiz und ein Vertrag mit dem Provider
+- Bestellschritte erklären, Fehler korrigierbar, Bestätigung
+- Anmeldung des Shops beim EDÖB vor dem ersten Verkauf
+answer:
+- 2
+explanation: Wer elektronisch verkauft, muss die Schritte zum Vertragsschluss erklären, die Korrektur von Eingabefehlern ermöglichen und die Bestellung unverzüglich per E-Mail bestätigen. Ein Cookie-Banner, ein Schweizer Serverstandort oder ein Eintrag beim EDÖB ergeben sich nicht aus dieser Norm.
+source: cloud-hosting/domain-und-livegang#pflichten-in-der-schweiz
+status: draft
+created: '2026-12-25'
+last_verified: '2026-12-25'
+author: claude-session

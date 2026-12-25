@@ -1,0 +1,23 @@
+id: cld-0029
+topic: cloud-hosting
+competencies:
+- ki-cld-08
+level: L2
+type: multi
+question: Welche Schritte gehören dazu, wenn du eine GitHub-Pages-Seite unter einer eigenen Hauptdomain mit www erreichbar machst? (mehrere richtig)
+options:
+- Die MX-Records auf die IP-Adressen von GitHub ändern
+- Vier A-Records für die Hauptdomain auf GitHub setzen
+- Den CNAME für www auf benutzer.github.io/repo setzen
+- Die Domain in den GitHub-Einstellungen verifizieren
+- Die Option Enforce HTTPS in den Pages-Einstellungen aktivieren
+answer:
+- 1
+- 3
+- 4
+explanation: Domain verifizieren, A-Records für die Hauptdomain, CNAME für www und Enforce HTTPS gehören dazu. MX-Records sind für E-Mail und bleiben unverändert, und der CNAME zeigt auf benutzer.github.io ohne Repo-Namen.
+source: cloud-hosting/domain-und-livegang#beispiel-github-pages-mit-eigener-domain-windows
+status: draft
+created: '2026-12-25'
+last_verified: '2026-12-25'
+author: claude-session

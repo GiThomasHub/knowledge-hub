@@ -1,0 +1,21 @@
+id: cld-0026
+topic: cloud-hosting
+competencies:
+- ki-cld-01
+level: L1
+type: scenario
+situation: Eine Schreinerei mit fünf Mitarbeitenden will eine Website mit Kontaktangaben und eigene E-Mail-Adressen. Niemand im Betrieb programmiert.
+question: Welche Lösung passt am besten?
+options:
+- Ein Container-Image, das auf einer Cloud-Plattform läuft
+- Ein Schweizer Webhosting mit Baukasten und E-Mail
+- Ein eigener Linux-VPS mit selbst gepflegtem Webserver
+- Eine eigene React-App mit Supabase als Backend-Dienst
+answer:
+- 1
+explanation: Ohne Programmierkenntnisse und mit Bedarf an E-Mail und Domain ist ein Webhosting mit Baukasten oder WordPress am einfachsten. Container, VPS und eine Eigenentwicklung mit Backend-Dienst verlangen Wissen, das im Betrieb fehlt.
+source: cloud-hosting/hosting-landkarte#paas-und-baukasten-zwei-begriffe-die-dir-auch-begegnen
+status: draft
+created: '2026-12-25'
+last_verified: '2026-12-25'
+author: claude-session

@@ -1,0 +1,20 @@
+id: cld-0028
+topic: cloud-hosting
+competencies:
+- ki-cld-08
+level: L2
+type: single
+question: Nach dem Umzug einer Website zu einem neuen Hosting kommen keine E-Mails mehr an. Was ist die wahrscheinlichste Ursache?
+options:
+- Die MX-Records der Domain wurden entfernt oder überschrieben
+- Das HTTPS-Zertifikat der neuen Website ist noch nicht aktiv
+- Der CNAME für www zeigt jetzt auf den neuen Hosting-Anbieter
+- Die A-Records der Hauptdomain zeigen auf neue IP-Adressen
+answer:
+- 0
+explanation: MX-Records legen fest, wohin E-Mails zugestellt werden. Gehen sie beim Umstellen verloren, kommt keine Post mehr an. A-, AAAA- und CNAME-Records betreffen die Erreichbarkeit von Namen für die Website, ein HTTPS-Zertifikat hat mit der Mailzustellung der Domain nichts zu tun.
+source: cloud-hosting/domain-und-livegang#domain-und-dns
+status: draft
+created: '2026-12-25'
+last_verified: '2026-12-25'
+author: claude-session
