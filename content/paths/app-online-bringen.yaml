@@ -12,6 +12,7 @@ steps:
   - cloud-hosting/tunnel-lokal-online
   - cloud-hosting/supabase-und-firebase
   - cloud-hosting/image-und-deployment
+  - cloud-hosting/domain-und-livegang
   - cloud-hosting/trigger-und-events
   - cloud-hosting/aws-und-google-cloud
   - datenbanken/welche-datenbank

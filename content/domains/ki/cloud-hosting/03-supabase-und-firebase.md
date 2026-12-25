@@ -6,7 +6,7 @@ competencies: [ki-cld-03]
 volatility: hoch
 last_verified: 2026-12-01
 sources:
-  - https://supabase.com/docs/guides/getting-started/api-keys (Publishable und Secret Keys, Ablösung anon/service_role bis Ende 2026)
+  - https://supabase.com/docs/guides/getting-started/api-keys (Publishable und Secret Keys, Ablösung anon/service_role Anfang 2027, geprüft 25.12.2026)
   - https://supabase.com/docs/guides/database/postgres/row-level-security
   - https://supabase.com/kb/faqs/platform/database-only-cost (Gratisplan, Pausieren nach einer Woche)
   - https://supabase.com/docs/guides/platform/regions (Region Zürich)
@@ -16,7 +16,7 @@ sources:
   - https://firebase.google.com/docs/rules
   - Repo knowledge-hub, supabase/migrations/20261126000000_progress.sql und src/config.js
 prompts: [mehr, beispiele, pruef-mich, finde-den-fehler, kundengespraech]
-prompt_context: "Backend-as-a-Service: Supabase (PostgreSQL, Auth, Storage, Edge Functions, Realtime, automatische REST-API, Row Level Security mit Policies und auth.uid(); Publishable Key sb_publishable_ darf öffentlich sein, Secret Key sb_secret_ umgeht RLS und gehört nur auf den Server; anon/service_role werden bis Ende 2026 abgelöst; Gratisplan 500 MB, 2 aktive Projekte, Pause nach einer Woche Inaktivität; Region Zürich eu-central-2) vs. Firebase (Firestore als Dokument-Datenbank, Security Rules, Auth, Hosting, Cloud Functions; Spark ohne Kosten vs. Blaze nutzungsbasiert mit Rechnungskonto; Firestore Gratis 1 GiB, 50 000 Lese- und 20 000 Schreibvorgänge pro Tag; Standort europe-west6 Zürich); Lock-in, Vergleichstabelle"
+prompt_context: "Backend-as-a-Service: Supabase (PostgreSQL, Auth, Storage, Edge Functions, Realtime, automatische REST-API, Row Level Security mit Policies und auth.uid(); Publishable Key sb_publishable_ darf öffentlich sein, Secret Key sb_secret_ umgeht RLS und gehört nur auf den Server; anon/service_role werden Anfang 2027 abgelöst; Gratisplan 500 MB, 2 aktive Projekte, Pause nach einer Woche Inaktivität; Region Zürich eu-central-2) vs. Firebase (Firestore als Dokument-Datenbank, Security Rules, Auth, Hosting, Cloud Functions; Spark ohne Kosten vs. Blaze nutzungsbasiert mit Rechnungskonto; Firestore Gratis 1 GiB, 50 000 Lese- und 20 000 Schreibvorgänge pro Tag; Standort europe-west6 Zürich); Lock-in, Vergleichstabelle"
 ---
 
 :::tldr
@@ -45,7 +45,7 @@ Stand 01.12.2026 laut Supabase-Dokumentation:
 | **Publishable Key** | `sb_publishable_…` | `anon` bzw. nach Login `authenticated` | Browser, Mobile-App, öffentlicher Code |
 | **Secret Key** | `sb_secret_…` | `service_role` – **umgeht RLS** | nur Server, Edge Functions, Worker |
 
-Die älteren Schlüssel `anon` und `service_role` funktionieren noch, werden laut Supabase aber **bis Ende 2026 abgelöst**. Neue Projekte verwenden die neuen Schlüssel.
+Die älteren Schlüssel `anon` und `service_role` funktionieren noch, werden laut Supabase aber **Anfang 2027 abgelöst** (Stand 25.12.2026; früher war «bis Ende 2026» angekündigt). Wer noch die alten Schlüssel nutzt, stellt jetzt um.
 
 Mit dem Publishable Key ist die Datenbank nur so sicher wie ihre Policies. Beispiel aus diesem Repo – jede Person sieht und ändert nur ihren eigenen Lernstand:
 
@@ -95,7 +95,7 @@ Backend-as-a-Service ist ein Hotel. Der **Publishable Key** ist die Adresse des 
 :::spickzettel
 - BaaS = **Datenbank + Login + Dateien + Funktionen** fertig; Browser spricht direkt mit dem Dienst
 - Sicherheit = **RLS-Policies** (Supabase) bzw. **Security Rules** (Firebase)
-- Supabase: **Publishable Key** öffentlich ok · **Secret Key** umgeht RLS → nur Server; `anon`/`service_role` werden bis **Ende 2026** abgelöst
+- Supabase: **Publishable Key** öffentlich ok · **Secret Key** umgeht RLS → nur Server; `anon`/`service_role` werden **Anfang 2027** abgelöst
 - **RLS auf jeder Tabelle**, mit zweitem Testkonto prüfen; Build nach `sb_secret` durchsuchen
 - Supabase Gratis: 500 MB, 2 Projekte, **Pause nach 1 Woche**; Region **Zürich**
 - Firebase: **Spark** (gratis) vs. **Blaze** (nutzungsbasiert); Firestore gratis **1 GiB, 50 000 Lese-, 20 000 Schreibvorgänge/Tag**; Standort **europe-west6**

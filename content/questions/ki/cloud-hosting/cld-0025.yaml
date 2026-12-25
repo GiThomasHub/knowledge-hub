@@ -1,0 +1,20 @@
+id: cld-0025
+topic: cloud-hosting
+competencies:
+- ki-cld-01
+level: L1
+type: single
+question: Eine App liegt auf GitHub Pages und speichert Daten mit Supabase. Wo läuft der Code, der einen geheimen API-Schlüssel braucht?
+options:
+- Im JavaScript, das GitHub Pages an den Browser ausliefert
+- In einem Server-Prozess, den GitHub Pages dafür startet
+- In einer Edge Function, die bei Supabase ausgeführt wird
+- In einem GitHub-Actions-Lauf, den jeder Besuch auslöst
+answer:
+- 2
+explanation: GitHub Pages liefert nur Dateien aus. Code mit geheimem Schlüssel gehört in eine Serverless-Funktion, hier eine Supabase Edge Function. JavaScript im Browser ist für alle lesbar, und auf Pages selbst läuft kein eigener Server-Code.
+source: cloud-hosting/hosting-landkarte#statisch-heisst-nicht-kann-nichts
+status: reviewed
+created: '2026-12-25'
+last_verified: '2026-12-25'
+author: claude-session

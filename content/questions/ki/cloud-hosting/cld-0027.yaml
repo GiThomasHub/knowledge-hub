@@ -1,0 +1,18 @@
+id: cld-0027
+topic: cloud-hosting
+competencies:
+- ki-cld-01
+level: L1
+type: true_false
+question: Weil eine Seite auf GitHub Pages mit Supabase Daten speichern kann, läuft die Datenbank auf GitHub Pages.
+options:
+- Richtig
+- Falsch
+answer:
+- 1
+explanation: Falsch. GitHub Pages liefert nur statische Dateien aus. Die Datenbank und allfällige Funktionen laufen bei Supabase; der Browser verbindet sich direkt dorthin.
+source: cloud-hosting/hosting-landkarte#statisch-heisst-nicht-kann-nichts
+status: reviewed
+created: '2026-12-25'
+last_verified: '2026-12-25'
+author: claude-session
