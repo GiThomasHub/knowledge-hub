@@ -4,10 +4,11 @@ level: L1
 summary: Wie sich die Kosten eines Modellaufrufs aus Eingabe- und Ausgabe-Tokens zusammensetzen, warum Ausgabe und Denken teurer sind, warum Gespräche mit jeder Runde teurer werden und wie du einen Aufruf in CHF ausrechnest.
 competencies: [ki-mod-01]
 volatility: hoch
-last_verified: 2026-11-27
+last_verified: 2026-12-28
 sources:
   - https://platform.claude.com/docs/en/models/opus-5-5/overview (Preise und Modellvergleich)
   - https://platform.claude.com/docs/en/about-claude/pricing
+  - https://platform.claude.com/docs/en/release-notes/overview (Claude Opus 5.6 und Sonnet 5.6, 21.12.2026: Preise, Thinking, Default-Effort; geprüft 28.12.2026)
   - Skill llm-engineering, references/model-and-effort.md (Abschnitte 1, 3; geprüft 27.11.2026)
   - Skill llm-engineering, references/effort-and-thinking.md (Regel 6 – Denk-Tokens kosten wie Output; geprüft 27.11.2026)
   - https://tradingeconomics.com/switzerland/currency/news/601255 (USD/CHF um 0.84, Mitte November 2026)
@@ -36,6 +37,8 @@ Kosten = Eingabe-Tokens × Eingabepreis + Ausgabe-Tokens × Ausgabepreis
 |---|---|---|---|
 | Claude Opus 5.5 | 4.00 | 20.00 | grosses Modell |
 | Claude Sonnet 5.5 | 2.00 | 10.00 | mittleres Modell, Arbeitspferd |
+| Claude Opus 5.6 (neu 21.12.2026) | 4.00 | 20.00 | gleicher Preis wie Opus 5.5 |
+| Claude Sonnet 5.6 (neu 21.12.2026) | 2.00 | 10.00 | gleicher Preis wie Sonnet 5.5 |
 | Claude Haiku 5.5 | 0.10 | 0.50 | kleines Modell, gilt für Prompts **bis 100 000 Tokens** |
 | Claude Haiku 5.5, langer Prompt | 0.50 | 2.50 | Prompts **über 100 000 Tokens** – alle Preise × 5 |
 
@@ -64,7 +67,7 @@ Deshalb wird ein langes Gespräch oder ein Agent mit vielen Schritten **mit jede
 - **Denk-Tokens** (Thinking) – sie werden wie Ausgabe abgerechnet, auch wenn das Denken ausgeblendet oder nur zusammengefasst angezeigt wird.
 
 :::falle Das unsichtbare Denken
-Aktuelle Modelle denken adaptiv, bevor sie antworten; bei Opus 5.5 lässt sich das Denken nicht abschalten. Eine Antwort mit 300 sichtbaren Wörtern kann deshalb ein Mehrfaches an Ausgabe-Tokens kosten. Wer nur die sichtbare Antwort zählt, unterschätzt die Kosten. Die API meldet bei jeder Antwort die tatsächlichen Zahlen im Feld `usage` – dort nachsehen, nicht schätzen.
+Aktuelle Modelle denken adaptiv, bevor sie antworten; bei Opus 5.5 lässt sich das Denken nicht abschalten. Eine Antwort mit 300 sichtbaren Wörtern kann deshalb ein Mehrfaches an Ausgabe-Tokens kosten. Wer nur die sichtbare Antwort zählt, unterschätzt die Kosten. Bei Claude Sonnet 5.6 ist das Denken immer aktiv, der Standardwert für den Aufwand (`effort`) ist `medium` (bei Sonnet 5.5 war es `high`; Stand 28.12.2026). Die API meldet bei jeder Antwort die tatsächlichen Zahlen im Feld `usage` – dort nachsehen, nicht schätzen.
 :::
 
 ## Rechenbeispiel in CHF
