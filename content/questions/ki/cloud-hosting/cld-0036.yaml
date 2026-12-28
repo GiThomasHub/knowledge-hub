@@ -1,0 +1,25 @@
+id: cld-0036
+topic: cloud-hosting
+competencies:
+- ki-cld-09
+level: L2
+type: scenario
+situation: Ein Zahlungsanbieter ruft deine Edge Function per Webhook auf und erhält immer 401. Der Anbieter kennt
+  keine Supabase-Anmeldung, schickt aber eine Signatur mit.
+question: Was ist die richtige Lösung?
+options:
+- '`verify_jwt` anlassen und dem Anbieter ein Benutzerkonto in der App geben'
+- Den Secret Key an den Anbieter schicken, damit er sich ausweisen kann
+- '`verify_jwt` für diese Funktion ausschalten und die Signatur im Code prüfen'
+- '`verify_jwt` für alle Funktionen ausschalten, weil Webhooks öffentlich sind'
+answer:
+- 2
+explanation: Die Plattform lehnt Aufrufe ohne Supabase-Anmeldung ab, bevor der Code startet. Für diese eine Funktion
+  wird die Prüfung ausgeschaltet, dafür prüft der Code als Erstes die Signatur des Anbieters. Ein Benutzerkonto
+  löst es nicht, weil der Anbieter sich nicht bei Supabase anmeldet. Der Secret Key umgeht Row Level Security und
+  gehört niemandem ausserhalb. Und für alle Funktionen auszuschalten, öffnet auch jene, die eine Anmeldung brauchen.
+source: cloud-hosting/edge-functions-deployen#wer-darf-die-funktion-aufrufen
+status: draft
+created: '2026-12-28'
+last_verified: '2026-12-28'
+author: claude-session

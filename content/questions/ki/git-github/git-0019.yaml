@@ -1,0 +1,24 @@
+id: git-0019
+topic: git-github
+competencies:
+- ki-git-06
+level: L2
+type: scenario
+situation: Eine App liest mit einem fine-grained Token deine Repos und offenen Pull Requests. Neu soll sie anzeigen,
+  ob der letzte Workflow-Lauf grün oder rot war. Sie erhält dafür 403.
+question: Welche Änderung am Token passt?
+options:
+- Contents auf Lesen und Schreiben stellen
+- Actions mit Lesen ergänzen
+- Actions mit Lesen und Schreiben ergänzen
+- Einen klassischen Token mit `repo` erstellen
+answer:
+- 1
+explanation: Workflow-Läufe und ihr Ergebnis gehören zur Berechtigung Actions, und zum Anzeigen reicht Lesen. Mit
+  Schreiben könnte die App Läufe neu starten, abbrechen oder löschen, was sie nicht braucht. Contents betrifft Dateien
+  und Commits, nicht die Läufe. Ein klassischer Token mit `repo` würde alle Repos mit vollen Rechten öffnen.
+source: git-github/github-token#welche-berechtigung-wofuer
+status: draft
+created: '2026-12-28'
+last_verified: '2026-12-28'
+author: claude-session

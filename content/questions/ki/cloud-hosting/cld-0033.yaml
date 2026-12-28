@@ -1,0 +1,26 @@
+id: cld-0033
+topic: cloud-hosting
+competencies:
+- ki-cld-09
+level: L2
+type: scenario
+situation: Eine App liegt auf GitHub Pages, Daten und Server-Funktionen bei Supabase. Du hast einen Pull Request
+  gemergt, der nur eine Datei unter `supabase/functions/` ändert. Die Oberfläche ist neu veröffentlicht, die Funktion
+  verhält sich aber wie vorher. Ein automatischer Deploy für Funktionen ist nicht eingerichtet.
+question: Was fehlt?
+options:
+- Ein zweiter Merge, weil GitHub Pages Funktionen verzögert ausliefert
+- Das Ausführen der geänderten Datei im SQL Editor von Supabase
+- Das Leeren des Browser-Caches bei allen, die die App benutzen
+- Ein `supabase functions deploy` mit dem aktuellen Stand von `main`
+answer:
+- 3
+explanation: Oberfläche, Datenbank und Server-Code werden getrennt ausgeliefert. Der Merge veröffentlicht hier nur
+  die Oberfläche; die Funktion läuft bei Supabase und wird erst mit `supabase functions deploy` ersetzt. GitHub
+  Pages liefert keine Funktionen aus, der SQL Editor führt nur SQL in der Datenbank aus, und der Browser-Cache betrifft
+  den Server-Code nicht.
+source: cloud-hosting/edge-functions-deployen#drei-teile-drei-wege
+status: draft
+created: '2026-12-28'
+last_verified: '2026-12-28'
+author: claude-session

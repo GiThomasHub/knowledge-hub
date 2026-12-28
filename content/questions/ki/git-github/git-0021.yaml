@@ -1,0 +1,22 @@
+id: git-0021
+topic: git-github
+competencies:
+- ki-git-06
+level: L2
+type: single
+question: Bei welcher Aktion musst du den Token danach überall neu eintragen, wo er verwendet wird?
+options:
+- Beim Erneuern mit «Regenerate»
+- Beim Ergänzen einer Berechtigung mit «Edit»
+- Beim Ändern der Beschreibung des Tokens
+- Beim Hinzufügen eines weiteren Repos
+answer:
+- 0
+explanation: «Regenerate» erzeugt einen neuen Wert, der alte wird ungültig. Beim Bearbeiten von Berechtigungen,
+  Repos oder Beschreibung bleibt der Wert in der Praxis gleich. Darum ist Bearbeiten der richtige Weg, wenn nur
+  ein Recht fehlt, und Erneuern der richtige, wenn der Token abläuft oder jemand ihn gesehen hat.
+source: git-github/github-token#bearbeiten-erneuern-oder-loeschen
+status: draft
+created: '2026-12-28'
+last_verified: '2026-12-28'
+author: claude-session

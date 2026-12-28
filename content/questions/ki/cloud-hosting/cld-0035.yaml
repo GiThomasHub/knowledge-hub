@@ -1,0 +1,23 @@
+id: cld-0035
+topic: cloud-hosting
+competencies:
+- ki-cld-09
+level: L2
+type: order
+question: Ein Update bringt eine neue Spalte und eine Funktion, die sie verwendet. Der Pull Request ist geprüft,
+  ein automatischer Deploy fehlt. Bringe die Schritte in die richtige Reihenfolge.
+options:
+- Migration mit der neuen Spalte in der Cloud-Datenbank ausführen
+- Pull Request auf `main` mergen
+- Lokal auf `main` wechseln und `git pull` ausführen
+- Funktion mit `supabase functions deploy` hochladen und Rückfrage bestätigen
+- Funktion aufrufen und Antwort prüfen
+explanation: Zuerst muss die Spalte da sein, sonst greift neuer Code ins Leere; das geht, weil die Migration nur
+  ergänzt. Nach dem Merge holt `git pull` den Stand auf den PC, denn deployt wird, was lokal liegt. Erst danach
+  folgt der Deploy, dessen Rückfrage standardmässig auf Nein steht. Zum Schluss prüfst du, ob die Funktion wirklich
+  antwortet.
+source: cloud-hosting/edge-functions-deployen#der-deploy-schritt-fuer-schritt
+status: draft
+created: '2026-12-28'
+last_verified: '2026-12-28'
+author: claude-session
