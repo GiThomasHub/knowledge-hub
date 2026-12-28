@@ -8,7 +8,7 @@ last_verified: 2026-12-28
 sources:
   - https://platform.claude.com/docs/en/models/opus-5-5/overview (Preise und Modellvergleich)
   - https://platform.claude.com/docs/en/about-claude/pricing
-  - https://platform.claude.com/docs/en/release-notes/overview (Claude Opus 5.6 und Sonnet 5.6, 21.12.2026: Preise, Thinking, Default-Effort; geprüft 28.12.2026)
+  - https://platform.claude.com/docs/en/release-notes/overview (Claude Opus 5.6 und Sonnet 5.6 vom 21.12.2026 – Preise, Thinking, Default-Effort; geprüft 28.12.2026)
   - Skill llm-engineering, references/model-and-effort.md (Abschnitte 1, 3; geprüft 27.11.2026)
   - Skill llm-engineering, references/effort-and-thinking.md (Regel 6 – Denk-Tokens kosten wie Output; geprüft 27.11.2026)
   - https://tradingeconomics.com/switzerland/currency/news/601255 (USD/CHF um 0.84, Mitte November 2026)
