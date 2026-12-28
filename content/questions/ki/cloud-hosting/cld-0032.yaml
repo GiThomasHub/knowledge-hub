@@ -1,0 +1,18 @@
+id: cld-0032
+topic: cloud-hosting
+competencies:
+- ki-cld-08
+level: L2
+type: order
+question: Eine Website zieht um, die E-Mail soll ungestört weiterlaufen. Bringe die Schritte in die richtige Reihenfolge.
+options:
+- Bestehende DNS-Zone vollständig notieren
+- TTL der Website-Einträge senken und abwarten
+- Nur die Einträge der Website umstellen
+- Website und E-Mail-Empfang prüfen
+explanation: Zuerst die bestehende Zone festhalten, dann die TTL senken und die alte Gültigkeit ablaufen lassen. Danach nur die Website-Einträge ändern und zum Schluss Website und E-Mail prüfen.
+source: cloud-hosting/domain-und-livegang#domain-und-dns
+status: reviewed
+created: '2026-12-25'
+last_verified: '2026-12-25'
+author: claude-session

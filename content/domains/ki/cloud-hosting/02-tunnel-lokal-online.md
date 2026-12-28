@@ -12,6 +12,8 @@ sources:
   - https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ (Quick Tunnels, geprüft 01.12.2026)
   - https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/
   - https://developers.cloudflare.com/tunnel/concepts/
+  - https://ngrok.com/downloads/windows (Installation, geprüft 25.12.2026)
+  - https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/ (Installation, geprüft 25.12.2026)
   - Lektion lokale-llms/ollama-betreiben
 prompts: [mehr, beispiele, pruef-mich, finde-den-fehler]
 prompt_context: "Tunnel: localhost ist hinter Router/NAT nicht erreichbar; Tunnel baut ausgehende Verbindung zum Anbieter auf, der eine öffentliche URL weiterleitet; ngrok Gratisplan (eine feste Dev-Domain, Zwischenseite bei Browser-HTML, 1 GB/Monat, 20 000 Anfragen/Monat, bis 3 Endpunkte); Cloudflare Quick Tunnel (cloudflared tunnel --url, ohne Konto, zufällige trycloudflare.com-Adresse, 200 gleichzeitige Anfragen, kein SSE, keine Verfügbarkeitsgarantie) vs. benannter Tunnel mit eigener Domain und Zugriffsschutz; Einsatz für Webhook-Tests, Kundendemos, Zugriff unterwegs; Risiken: Rechner öffentlich, Debug-Modus, keine Anmeldung, lokales LLM ohne Schutz; eigener PC als Server: Vor- und Nachteile"
@@ -41,6 +43,17 @@ sequenceDiagram
 :::bildlich Die Hotline mit Weiterleitung
 Dein Rechner hat keine öffentliche Telefonnummer. Der Tunnel-Anbieter gibt dir eine **Hotline-Nummer** und schaltet jeden Anruf über eine Leitung weiter, die **du** von innen aufgebaut hast. Solange das Programm läuft, klingelt es bei dir. Beendest du es, ist die Nummer tot.
 :::
+
+## Installation unter Windows
+
+In PowerShell mit dem Paketmanager `winget`:
+
+```powershell
+winget install ngrok -s msstore
+winget install --id Cloudflare.cloudflared
+```
+
+Danach das Terminal neu öffnen. ngrok braucht zusätzlich ein Konto und einmalig `ngrok config add-authtoken <TOKEN>`.
 
 ## ngrok
 

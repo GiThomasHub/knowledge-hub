@@ -11,13 +11,14 @@ sources:
   - https://aws.amazon.com/blogs/aws/a-new-aws-region-opens-in-switzerland/ (Region Zürich eu-central-2)
   - https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
   - https://cloud.google.com/free (Gratisguthaben für Neukunden)
+  - https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html (geprüft 25.12.2026)
   - https://cloud.google.com/run/pricing (Region Zürich europe-west6, Gratiskontingent)
   - https://cloud.google.com/billing/docs/how-to/budgets (Budget-Alarme begrenzen Ausgaben nicht automatisch)
   - https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps (Spend-Cap-Budgets pausieren ausgewählte Dienste, geprüft 01.12.2026)
   - https://cloud.google.com/iam/docs/using-iam-securely
   - Lektion ai-security/llmjacking
 prompts: [mehr, beispiele, pruef-mich, kundengespraech]
-prompt_context: "AWS vs. Google Cloud: Konto/Organisation vs. Projekt/Organisation, Regionen (AWS eu-central-2 Zürich, Google europe-west6 Zürich), IAM mit Rollen und Least Privilege, Dienstentsprechungen (EC2/Compute Engine, Lambda/Cloud Run functions, ECS Fargate und App Runner/Cloud Run, S3/Cloud Storage, RDS/Cloud SQL, DynamoDB/Firestore, Secrets Manager/Secret Manager, EventBridge Scheduler/Cloud Scheduler, SQS/Pub/Sub, Bedrock/Vertex AI, CloudWatch/Cloud Monitoring); Gratis: AWS neue Konten ab 15.07.2025 USD 100 Guthaben plus bis USD 100 durch Aktivitäten, Lambda 1 Mio. Anfragen/Monat dauerhaft gratis; Google Cloud USD 300 Neukundenguthaben, Cloud Run 2 Mio. Anfragen; Budget-Alarm stoppt nicht; Startcheckliste: Root/MFA, kein Root im Alltag, SSO, Budget, Region, keine Langzeitschlüssel, OIDC für CI, Secret Manager, Protokollierung"
+prompt_context: "AWS vs. Google Cloud: Konto/Organisation vs. Projekt/Organisation, Regionen (AWS eu-central-2 Zürich, Google europe-west6 Zürich), IAM mit Rollen und Least Privilege, Dienstentsprechungen (EC2/Compute Engine, Lambda/Cloud Run functions, ECS Fargate/Cloud Run, S3/Cloud Storage, RDS/Cloud SQL, DynamoDB/Firestore, Secrets Manager/Secret Manager, EventBridge Scheduler/Cloud Scheduler, SQS/Pub/Sub, Bedrock/Vertex AI, CloudWatch/Cloud Monitoring); Gratis: AWS neue Konten ab 15.07.2025 USD 100 Guthaben plus bis USD 100 durch Aktivitäten, Lambda 1 Mio. Anfragen/Monat dauerhaft gratis; Google Cloud USD 300 Neukundenguthaben, Cloud Run 2 Mio. Anfragen; Budget-Alarm stoppt nicht; Startcheckliste: Root/MFA, kein Root im Alltag, SSO, Budget, Region, keine Langzeitschlüssel, OIDC für CI, Secret Manager, Protokollierung"
 ---
 
 :::tldr
@@ -43,7 +44,7 @@ Das **Konto bzw. Projekt** ist eine gemietete **Liegenschaft** mit eigener Strom
 |---|---|---|
 | Virtuelle Maschine | EC2 | Compute Engine |
 | Funktion (Serverless) | Lambda | Cloud Run functions |
-| Container ohne Server | App Runner, ECS mit Fargate | Cloud Run |
+| Container ohne Server | ECS mit Fargate (Express Mode); App Runner nur noch für Bestandeskunden | Cloud Run |
 | Objektspeicher (Dateien) | S3 | Cloud Storage |
 | Relationale Datenbank | RDS, Aurora | Cloud SQL, AlloyDB |
 | Dokument/Key-Value | DynamoDB | Firestore |
@@ -86,7 +87,7 @@ Bevor ein neues Konto eröffnet wird: «Gibt es im Unternehmen bereits AWS, Azur
 :::spickzettel
 - AWS **Account** ≈ Google **Projekt**; **IAM** regelt Rechte; **Region** bestimmt Standort
 - Zürich: **AWS `eu-central-2`**, **Google `europe-west6`**
-- Entsprechungen: Lambda ↔ Cloud Run functions · ECS/App Runner ↔ Cloud Run · S3 ↔ Cloud Storage · RDS ↔ Cloud SQL · SQS ↔ Pub/Sub · Bedrock ↔ Vertex AI
+- Entsprechungen: Lambda ↔ Cloud Run functions · ECS Fargate ↔ Cloud Run · S3 ↔ Cloud Storage · RDS ↔ Cloud SQL · SQS ↔ Pub/Sub · Bedrock ↔ Vertex AI
 - Gratis (Stand 01.12.2026): AWS **USD 100 + bis 100** (Konten ab 15.07.2025), Lambda **1 Mio. Anfragen/Monat**; Google **Startguthaben**, Cloud Run **2 Mio. Anfragen/Monat**
 - **Budget-Alarm meldet, stoppt nicht** → Limits, max. Instanzen, Ausgabenlimits
 - Start: **MFA · kein Root · Budget · Region · Least Privilege · keine Langzeitschlüssel · Secret Manager · Audit-Logs · Dev/Prod getrennt · IaC**

@@ -554,7 +554,7 @@
 - id: ki-cld-01
   topic: cloud-hosting
   level: L1
-  can_do: Unterscheidet statisches Hosting, Serverless, Container-Plattform, eigenen Server und Backend-as-a-Service und ordnet ein Projekt zu.
+  can_do: Unterscheidet statisches Hosting, Webhosting, Serverless, Container-Plattform, eigenen Server und Backend-as-a-Service und ordnet ein Projekt zu.
   min_questions: 3
 - id: ki-cld-02
   topic: cloud-hosting
@@ -586,3 +586,8 @@
   level: L4
   can_do: Empfiehlt eine Hosting-Architektur nach Kosten, Datenstandort, Betrieb und Ausstiegsfähigkeit.
   min_questions: 2
+- id: ki-cld-08
+  topic: cloud-hosting
+  level: L2
+  can_do: Verbindet eine eigene Domain per DNS mit dem Hosting, stellt HTTPS sicher und prüft vor dem Livegang Impressum, Datenschutz, Backup und Überwachung.
+  min_questions: 3

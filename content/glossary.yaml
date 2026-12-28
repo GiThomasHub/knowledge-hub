@@ -556,7 +556,7 @@
 - term: Serverless
   aliases: [Serverless-Funktion, Function as a Service, FaaS]
   definition: Betriebsform, bei der der Anbieter Server verwaltet und Code nur bei Bedarf ausführt; abgerechnet wird pro Aufruf und Rechenzeit. Beispiele sind AWS Lambda, Cloud Run und Cloudflare Workers.
-  lesson: cloud-hosting/hosting-landkarte#die-fuenf-hosting-arten
+  lesson: cloud-hosting/hosting-landkarte#die-sechs-hosting-arten
 - term: Backend-as-a-Service
   aliases: [BaaS]
   definition: Fertiges Backend aus Datenbank, Login, Dateispeicher und Funktionen, das Apps direkt nutzen, etwa Supabase oder Firebase.
@@ -620,3 +620,15 @@
 - term: AGENTS.md
   definition: Projektanleitung im Repo, die auch andere Coding-Agenten lesen. Claude Code liest sie, wenn keine CLAUDE.md-Variante vorhanden ist (ab v2.1.277); wer beide will, importiert sie mit `@AGENTS.md`.
   lesson: claude-code/claude-md#auto-memory-was-claude-sich-selbst-merkt
+- term: DNS
+  aliases: [Domain Name System]
+  definition: Verzeichnis des Internets, das einen Namen wie meinverein.ch über Einträge (A, AAAA, CNAME, MX, TXT) auf Server und Dienste verweist.
+  lesson: cloud-hosting/domain-und-livegang#domain-und-dns
+- term: Shared Hosting
+  aliases: [Webhosting]
+  definition: Klassisches Hosting, bei dem sich viele Kunden einen fertig betriebenen Server teilen, meist mit PHP, Datenbank, E-Mail und Domainverwaltung.
+  lesson: cloud-hosting/hosting-landkarte#die-sechs-hosting-arten
+- term: Platform as a Service
+  aliases: [PaaS]
+  definition: Plattform, der man Code übergibt und die ihn baut, betreibt und per HTTPS erreichbar macht, ohne dass man Server verwaltet.
+  lesson: cloud-hosting/hosting-landkarte#paas-und-baukasten-zwei-begriffe-die-dir-auch-begegnen
