@@ -119,7 +119,7 @@ Dauerhaft gehört die Einstellung in die Konfigurationsdatei im Repo, dann kann 
 verify_jwt = false      # prüft die Signatur des Zahlungsanbieters selbst
 ```
 
-:::falle `--no-verify-jwt` ohne eigene Prüfung
+:::falle Prüfung ausgeschaltet, keine eigene gebaut
 Mit der Option ist die Funktion für **das ganze Internet** offen. Das ist richtig, wenn dein Code als Erstes selbst prüft, wer anfragt – und gefährlich, wenn die Option nur gesetzt wurde, «damit der Fehler 401 verschwindet». Verschwindet ein 401 erst mit dieser Option, lautet die nächste Frage immer: Wo prüft jetzt mein Code?
 :::
 
