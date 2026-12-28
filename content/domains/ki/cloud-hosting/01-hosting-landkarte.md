@@ -104,7 +104,7 @@ Bei statischem Hosting gibt es keinen Server, der etwas verstecken könnte. **Al
 | Code mit geheimem Schlüssel | in einer Serverless-Funktion | Supabase Edge Function ruft ein Sprachmodell auf |
 | Regelmässige Aufgaben | in der Datenbank oder in CI | Supabase `pg_cron`; GitHub Actions baut die Seite neu |
 
-GitHub Pages + Supabase ist also eine vollwertige Web-App mit Datenbank und Server-Logik – nur läuft beides **bei Supabase, nicht auf GitHub Pages**. Die Nutzungsbedingungen von Pages gelten weiterhin: Wer damit eine kommerzielle SaaS betreibt, verlegt nur das Backend, nicht das Problem.
+GitHub Pages + Supabase ist also eine vollwertige Web-App mit Datenbank und Server-Logik – nur läuft beides **bei Supabase, nicht auf GitHub Pages**. Die Nutzungsbedingungen von Pages gelten weiterhin: Wer damit eine kommerzielle SaaS betreibt, verlegt nur das Backend, nicht das Problem. Wie die einzelnen Teile ausgeliefert werden, steht in der Lektion [Edge Functions deployen](#/l/cloud-hosting/edge-functions-deployen).
 
 :::falle Login mit Passwort auf GitHub Pages
 GitHub schreibt, Pages solle **nicht** für sensible Vorgänge wie das Senden von Passwörtern genutzt werden – auch wenn das Passwort an Supabase geht. Sicherer Weg: Anmeldung per **E-Mail-Link** oder **OAuth**, oder das Frontend bei einem Anbieter ohne diese Einschränkung hosten.
