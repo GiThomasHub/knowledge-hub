@@ -13,6 +13,7 @@ sources:
   - https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html
   - https://supabase.com/docs/guides/database/webhooks (Database Webhooks = Trigger + pg_net)
   - https://supabase.com/docs/guides/functions/schedule-functions (pg_cron + pg_net)
+  - https://supabase.com/docs/guides/functions/auth-headers (Secret Key im Header apikey, geprüft 28.12.2026)
   - https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries (Signaturprüfung)
   - Lektionen automation/trigger-und-cron und automation/unbeaufsichtigt-absichern
 prompts: [mehr, beispiele, pruef-mich, finde-den-fehler, kundengespraech]
@@ -73,10 +74,12 @@ Ein öffentlicher Webhook-Endpunkt ohne Signaturprüfung, hinter dem ein KI-Agen
 select cron.schedule('wochenbericht', '17 6 * * 1', $$
   select net.http_post(
     url := 'https://<projekt>.supabase.co/functions/v1/wochenbericht',
-    headers := jsonb_build_object('Authorization', 'Bearer ' || <secret_aus_vault>)
+    headers := jsonb_build_object('apikey', <secret_key_aus_vault>)
   );
 $$);
 ```
+
+Der Secret Key gehört laut Supabase in den Header `apikey`, nicht als `Bearer` in `Authorization`; die Funktion prüft ihn selbst (Lektion [Edge Functions deployen](#/l/cloud-hosting/edge-functions-deployen)).
 
 :::gem Datei hochladen, Agent startet
 Ein bewährtes Muster für KI-Verarbeitung: Nutzer lädt ein PDF in einen Bucket → Speicher-Ereignis legt einen Auftrag in die Warteschlange → ein Worker lässt ein Modell zusammenfassen und schreibt das Ergebnis in die Datenbank → die App zeigt es an. Niemand wartet auf eine offene Verbindung, Fehlversuche werden wiederholt, und die Last lässt sich über die Zahl der Worker steuern.

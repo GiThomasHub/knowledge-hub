@@ -632,3 +632,15 @@
   aliases: [PaaS]
   definition: Plattform, der man Code übergibt und die ihn baut, betreibt und per HTTPS erreichbar macht, ohne dass man Server verwaltet.
   lesson: cloud-hosting/hosting-landkarte#paas-und-baukasten-zwei-begriffe-die-dir-auch-begegnen
+- term: Edge Function
+  aliases: [Edge Functions, Supabase Edge Function]
+  definition: Eigener Server-Code (TypeScript), den Supabase bei jedem Aufruf startet und danach wieder beendet. Dort gehören geheime Schlüssel hin, die der Browser nicht sehen darf.
+  lesson: cloud-hosting/edge-functions-deployen#was-wo-laeuft
+- term: JWT
+  aliases: [JSON Web Token]
+  definition: Signierter digitaler Ausweis, den eine Person nach dem Login erhält und bei jeder Anfrage mitschickt. Der Server prüft die Signatur und weiss, wer anfragt.
+  lesson: cloud-hosting/edge-functions-deployen#wer-darf-die-funktion-aufrufen
+- term: Personal Access Token
+  aliases: [PAT, Fine-grained Token, GitHub-Token]
+  definition: Zeichenfolge, mit der ein Programm im Namen einer Person bei GitHub anfragt. Fine-grained Tokens gelten nur für ausgewählte Repos und einzeln erlaubte Berechtigungen.
+  lesson: git-github/github-token

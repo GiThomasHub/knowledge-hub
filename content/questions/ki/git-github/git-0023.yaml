@@ -1,0 +1,22 @@
+id: git-0023
+topic: git-github
+competencies:
+- ki-git-06
+level: L2
+type: true_false
+question: Ein GitHub-Token darf im JavaScript einer GitHub-Pages-Seite stehen, wenn er fine-grained ist und nur
+  Leserechte hat.
+options:
+- Richtig
+- Falsch
+answer:
+- 1
+explanation: Falsch. Alles im Frontend ist für jede Besucherin lesbar, auch ein eng begrenzter Token. Er gibt Fremden
+  Lesezugriff auf die ausgewählten privaten Repos und verbraucht dein Anfragelimit. Der Token gehört auf den Server,
+  zum Beispiel als Secret einer Edge Function. Minimale Rechte begrenzen den Schaden, sie ersetzen die sichere Ablage
+  nicht.
+source: git-github/github-token#token-erstellen
+status: reviewed
+created: '2026-12-28'
+last_verified: '2026-12-28'
+author: claude-session

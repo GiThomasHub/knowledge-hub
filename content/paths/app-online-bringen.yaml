@@ -11,6 +11,8 @@ steps:
   - cloud-hosting/hosting-landkarte
   - cloud-hosting/tunnel-lokal-online
   - cloud-hosting/supabase-und-firebase
+  - cloud-hosting/edge-functions-deployen
+  - git-github/github-token
   - cloud-hosting/image-und-deployment
   - cloud-hosting/domain-und-livegang
   - cloud-hosting/trigger-und-events

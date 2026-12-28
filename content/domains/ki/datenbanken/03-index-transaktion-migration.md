@@ -13,6 +13,7 @@ sources:
   - https://www.postgresql.org/docs/current/ddl-constraints.html
   - https://www.postgresql.org/docs/current/backup.html
   - https://supabase.com/docs/guides/deployment/database-migrations
+  - https://supabase.com/docs/guides/local-development/cli/migrating-to-v3 (db push braucht --remote, geprüft 28.12.2026)
   - Repo knowledge-hub, supabase/migrations/20261126000000_progress.sql (Praxisbeispiel)
 prompts: [mehr, beispiele, pruef-mich, finde-den-fehler]
 prompt_context: "Index (B-Tree, Register im Buch, schneller lesen, langsamer schreiben, EXPLAIN), Transaktion mit BEGIN/COMMIT/ROLLBACK und ACID (Atomicity, Consistency, Isolation, Durability), Constraints (not null, unique, check, foreign key), Migrationen als versionierte SQL-Dateien im Repo (Supabase CLI, Alembic, Prisma, Flyway), nie von Hand in Produktion ändern; Backup, Point-in-Time-Recovery, pg_dump, 3-2-1-Regel, Wiederherstellung regelmässig testen"
@@ -74,7 +75,7 @@ Eine **Migration** ist eine versionierte SQL-Datei, die das Schema von Zustand A
 
 | Werkzeug | Umfeld |
 |---|---|
-| Supabase CLI (`supabase migration new`, `supabase db push`) | Supabase-Projekte |
+| Supabase CLI (`supabase migration new`, `supabase db push --remote`) | Supabase-Projekte; seit CLI v3 (02.11.2026) geht `db push` ohne `--remote` an die lokale Datenbank |
 | Alembic | Python mit SQLAlchemy |
 | Prisma Migrate, Drizzle Kit | TypeScript |
 | Flyway, Liquibase | Java und sprachunabhängig |

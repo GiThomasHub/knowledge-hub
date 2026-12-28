@@ -1,0 +1,21 @@
+id: git-0022
+topic: git-github
+competencies:
+- ki-git-06
+level: L2
+type: true_false
+question: Antwortet die GitHub-API bei einem privaten Repo mit 404, kann das Repo trotzdem existieren und dem Token
+  nur der Zugriff darauf fehlen.
+options:
+- Richtig
+- Falsch
+answer:
+- 0
+explanation: Richtig. GitHub antwortet bei privaten Repos ohne passenden Zugriff mit 404 statt 403, um deren Existenz
+  nicht zu verraten. Zuerst also prüfen, ob das Repo beim Token unter «Repository access» ausgewählt ist und der
+  richtige Besitzer eingestellt wurde.
+source: git-github/github-token#wenn-es-nicht-klappt
+status: reviewed
+created: '2026-12-28'
+last_verified: '2026-12-28'
+author: claude-session

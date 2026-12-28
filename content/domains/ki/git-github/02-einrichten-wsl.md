@@ -58,7 +58,7 @@ GitHub akzeptiert für Git **keine Passwörter** mehr. Drei Wege:
 |---|---|---|
 | **GitHub CLI** (empfohlen) | HTTPS-Remotes, am einfachsten | `gh auth login`, dann `gh auth setup-git` |
 | **SSH-Key** | dauerhafte Arbeit, mehrere Konten | `ssh-keygen -t ed25519`, Public Key bei GitHub hinterlegen |
-| **Fine-grained Token (PAT)** | Skripte, CI, wenn SSH blockiert ist | auf GitHub erstellen, auf ein Repo und wenige Rechte beschränken |
+| **Fine-grained Token (PAT)** | Skripte, CI, wenn SSH blockiert ist | auf GitHub erstellen, auf ein Repo und wenige Rechte beschränken (Lektion [GitHub-Token](#/l/git-github/github-token)) |
 
 ### SSH-Key
 

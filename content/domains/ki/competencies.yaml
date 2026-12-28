@@ -391,6 +391,11 @@
   level: L4
   can_do: Definiert einen Team-Workflow, in dem KI-Agenten nur Draft-PRs erstellen und Menschen mergen.
   min_questions: 2
+- id: ki-git-06
+  topic: git-github
+  level: L2
+  can_do: Erstellt einen fine-grained GitHub-Token mit minimalen Rechten, ordnet Berechtigungen dem Zweck zu und bearbeitet, erneuert oder sperrt ihn richtig.
+  min_questions: 3
 - id: ki-ctr-01
   topic: container
   level: L1
@@ -590,4 +595,9 @@
   topic: cloud-hosting
   level: L2
   can_do: Verbindet eine eigene Domain per DNS mit dem Hosting, stellt HTTPS sicher und prüft vor dem Livegang Impressum, Datenschutz, Backup und Überwachung.
+  min_questions: 3
+- id: ki-cld-09
+  topic: cloud-hosting
+  level: L2
+  can_do: Erklärt, welcher Teil einer App im Browser, in der Datenbank und in einer Edge Function läuft, und deployt Funktionen mit den richtigen Optionen.
   min_questions: 3

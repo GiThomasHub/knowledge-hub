@@ -1,0 +1,25 @@
+id: cld-0037
+topic: cloud-hosting
+competencies:
+- ki-cld-09
+level: L2
+type: multi
+question: Welche Aussagen zu Supabase Edge Functions stimmen (Stand 28.12.2026)? (mehrere richtig)
+options:
+- '`supabase functions deploy` setzt die Tabellen auf den Stand des Repos zurück'
+- Eine Funktion läuft nur, wenn etwas sie aufruft, zum Beispiel App oder Zeitplan
+- '`--use-api` lässt Supabase den Code packen, darum braucht es lokal kein Docker'
+- Der Projekt-Ref hinter `--remote=` ist geheim und gehört in einen Secret Manager
+- Ein mit `supabase secrets set` geänderter Wert gilt sofort, ohne neuen Deploy
+answer:
+- 1
+- 2
+- 4
+explanation: 'Funktionen starten auf Aufruf und werden danach beendet. Mit `--use-api` packt Supabase den Code auf
+  seinen Servern. Secrets liegen in der Umgebung der Funktion und gelten sofort. Falsch ist, dass ein Deploy Tabellen
+  verändert: Er ersetzt nur den Code. Der Projekt-Ref ist Teil der öffentlichen Projekt-Adresse und kein Geheimnis.'
+source: cloud-hosting/edge-functions-deployen#secrets-und-laufzeit
+status: reviewed
+created: '2026-12-28'
+last_verified: '2026-12-28'
+author: claude-session

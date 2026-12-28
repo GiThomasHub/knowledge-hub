@@ -68,6 +68,8 @@ Ein versehentlich ins Frontend gebauter Secret Key ist ein Vollzugriff auf die D
 
 **Gratisplan** (Stand 01.12.2026): 500 MB Datenbank, zwei aktive Projekte, und Projekte **pausieren nach einer Woche** geringer Aktivität. Für eine Demo, die selten aufgerufen wird, heisst das: Vor dem Termin prüfen, ob das Projekt läuft. **Region:** Supabase bietet unter anderem «Central Europe (Zurich)» (`eu-central-2`) an.
 
+Wie du eigenen Server-Code zu Supabase bringst, zeigt die Lektion [Edge Functions deployen](#/l/cloud-hosting/edge-functions-deployen).
+
 ## Firebase: Spark, Blaze und Security Rules
 
 - **Spark** ist der kostenlose Plan ohne Zahlungsangaben. **Blaze** ist nutzungsbasiert und verbindet das Projekt mit einem Google-Cloud-Rechnungskonto; erst damit stehen bezahlte Google-Cloud-Dienste und höhere Kontingente zur Verfügung.
