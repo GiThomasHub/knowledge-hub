@@ -15,7 +15,7 @@ explanation: Richtig. GitHub antwortet bei privaten Repos ohne passenden Zugriff
   nicht zu verraten. Zuerst also prüfen, ob das Repo beim Token unter «Repository access» ausgewählt ist und der
   richtige Besitzer eingestellt wurde.
 source: git-github/github-token#wenn-es-nicht-klappt
-status: draft
+status: reviewed
 created: '2026-12-28'
 last_verified: '2026-12-28'
 author: claude-session

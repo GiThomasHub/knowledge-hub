@@ -4,20 +4,21 @@ competencies:
 - ki-cld-09
 level: L2
 type: single
-question: Was macht der SQL Editor von Supabase, und was nicht?
+question: Eine Kollegin will den geänderten Code einer Edge Function im SQL Editor von Supabase einfügen und dort
+  ausführen. Was sagst du ihr?
 options:
-- Er führt SQL in der Datenbank aus, deployt aber keine Edge Functions
-- Er deployt Edge Functions, darf aber keine Tabellen verändern
-- Er führt SQL nur lokal aus und braucht danach einen Deploy
-- Er wandelt SQL in eine Edge Function um und startet sie sofort
+- Das geht nicht, der SQL Editor arbeitet nur in der Datenbank
+- Das geht, der Code muss dafür aber als Migration benannt sein
+- Das geht, danach muss sie den Browser-Cache der App leeren
+- Das geht nur mit dem Secret Key, weil er RLS umgeht
 answer:
 - 0
-explanation: Der SQL Editor arbeitet in der Datenbank, zum Beispiel für Migrationen. Edge Functions sind TypeScript-Programme
+explanation: Der SQL Editor führt SQL in der Datenbank aus, zum Beispiel Migrationen. Edge Functions sind TypeScript-Programme
   ausserhalb der Datenbank; sie kommen per `supabase functions deploy` oder über den eigenen Bereich «Edge Functions»
-  im Dashboard zu Supabase. Der SQL Editor verändert Tabellen direkt in der Cloud, ohne separaten Deploy, und erzeugt
-  keine Funktionen.
+  im Dashboard zu Supabase. Ein Dateiname macht aus TypeScript kein SQL, der Browser-Cache hat mit Server-Code nichts
+  zu tun, und auch der Secret Key ändert nur Zugriffsrechte auf Daten.
 source: cloud-hosting/edge-functions-deployen#drei-teile-drei-wege
-status: draft
+status: reviewed
 created: '2026-12-28'
 last_verified: '2026-12-28'
 author: claude-session

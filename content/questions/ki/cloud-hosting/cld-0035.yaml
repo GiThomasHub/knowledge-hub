@@ -16,8 +16,8 @@ explanation: Zuerst muss die Spalte da sein, sonst greift neuer Code ins Leere; 
   ergänzt. Nach dem Merge holt `git pull` den Stand auf den PC, denn deployt wird, was lokal liegt. Erst danach
   folgt der Deploy, dessen Rückfrage standardmässig auf Nein steht. Zum Schluss prüfst du, ob die Funktion wirklich
   antwortet.
-source: cloud-hosting/edge-functions-deployen#der-deploy-schritt-fuer-schritt
-status: draft
+source: cloud-hosting/edge-functions-deployen#drei-teile-drei-wege
+status: reviewed
 created: '2026-12-28'
 last_verified: '2026-12-28'
 author: claude-session

@@ -8,17 +8,17 @@ question: 'Ein KI-Agent arbeitet mit einem Token, der «Contents: schreiben» un
   Er soll nur Draft-PRs erstellen. Was gilt?'
 options:
 - Der Token genügt als Schutz, weil Mergen das Recht Administration braucht
-- Der Token genügt als Schutz, weil Draft-PRs nur der Besitzer mergen kann
+- Der Token genügt als Schutz, weil «Pull requests» das Mergen ausschliesst
 - Der Token erlaubt keinen Push, Commits gehen nur über die Weboberfläche
 - Der Token erlaubt auch das Mergen, darum braucht `main` ein Ruleset
 answer:
 - 3
 explanation: 'Laut GitHub verlangt das Mergen eines Pull Requests «Contents: schreiben», also dasselbe Recht wie
   das Pushen des eigenen Branches. Der Token trennt die beiden Dinge nicht; das kann nur ein Ruleset auf `main`.
-  Administration ist zum Mergen nicht nötig, ein Draft lässt sich mit Schreibrecht wieder auf «bereit» stellen,
-  und Pushen mit Token ist gerade der übliche Weg.'
+  Administration ist zum Mergen nicht nötig. «Pull requests: schreiben» dient zum Erstellen und Ändern von PRs und
+  nimmt kein anderes Recht weg. Und mit «Contents: schreiben» ist Pushen gerade erlaubt.'
 source: git-github/github-token#welche-berechtigung-wofuer
-status: draft
+status: reviewed
 created: '2026-12-28'
 last_verified: '2026-12-28'
 author: claude-session

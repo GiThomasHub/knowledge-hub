@@ -18,7 +18,7 @@ explanation: Workflow-Läufe und ihr Ergebnis gehören zur Berechtigung Actions,
   Schreiben könnte die App Läufe neu starten, abbrechen oder löschen, was sie nicht braucht. Contents betrifft Dateien
   und Commits, nicht die Läufe. Ein klassischer Token mit `repo` würde alle Repos mit vollen Rechten öffnen.
 source: git-github/github-token#welche-berechtigung-wofuer
-status: draft
+status: reviewed
 created: '2026-12-28'
 last_verified: '2026-12-28'
 author: claude-session

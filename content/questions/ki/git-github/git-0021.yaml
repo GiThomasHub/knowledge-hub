@@ -16,7 +16,7 @@ explanation: «Regenerate» erzeugt einen neuen Wert, der alte wird ungültig. B
   Repos oder Beschreibung bleibt der Wert in der Praxis gleich. Darum ist Bearbeiten der richtige Weg, wenn nur
   ein Recht fehlt, und Erneuern der richtige, wenn der Token abläuft oder jemand ihn gesehen hat.
 source: git-github/github-token#bearbeiten-erneuern-oder-loeschen
-status: draft
+status: reviewed
 created: '2026-12-28'
 last_verified: '2026-12-28'
 author: claude-session

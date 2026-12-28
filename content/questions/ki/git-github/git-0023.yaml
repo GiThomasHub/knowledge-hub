@@ -16,7 +16,7 @@ explanation: Falsch. Alles im Frontend ist für jede Besucherin lesbar, auch ein
   zum Beispiel als Secret einer Edge Function. Minimale Rechte begrenzen den Schaden, sie ersetzen die sichere Ablage
   nicht.
 source: git-github/github-token#token-erstellen
-status: draft
+status: reviewed
 created: '2026-12-28'
 last_verified: '2026-12-28'
 author: claude-session
