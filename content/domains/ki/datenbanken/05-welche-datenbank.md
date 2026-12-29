@@ -13,9 +13,10 @@ sources:
   - "https://redis.io/blog/what-is-valkey/ (Valkey mit BSD-Lizenz unter der Linux Foundation)"
   - https://www.databricks.com/blog/databricks-neon (Neon gehört zu Databricks)
   - https://neon.com/docs/introduction/scale-to-zero
+  - https://neon.com/docs/changelog/2026-09-18 (Neon-Backend allgemein verfügbar, geprüft 29.12.2026)
   - https://cloud.google.com/firestore/pricing (Firestore-Gratiskontingent)
 prompts: [mehr, beispiele, pruef-mich, kundengespraech]
-prompt_context: "Datenbankwahl: Kriterien Datenform, Beziehungen, Konsistenz, Lese-/Schreiblast, Auswertungen, Betrieb, Team-Know-how, Lizenz; Standard PostgreSQL (SQL, JSONB, Erweiterungen pgvector und PostGIS, überall verwaltet verfügbar, PostgreSQL 19 seit 19.11.2026); SQLite (Datei, lokal, eingebettet), DuckDB (Analysen auf Dateien), MySQL/MariaDB (Webhosting, WordPress), MongoDB (Dokumente, Atlas Free 512 MB), Redis/Valkey (In-Memory-Cache, Sessions, Warteschlangen; Redis 8 mit AGPLv3-Option, Valkey BSD unter Linux Foundation), Firestore (mobile Apps mit Firebase), Neon (serverless Postgres, Branching, Scale-to-Zero, gehört zu Databricks), Data Warehouse (BigQuery, Snowflake) für Auswertungen"
+prompt_context: "Datenbankwahl: Kriterien Datenform, Beziehungen, Konsistenz, Lese-/Schreiblast, Auswertungen, Betrieb, Team-Know-how, Lizenz; Standard PostgreSQL (SQL, JSONB, Erweiterungen pgvector und PostGIS, überall verwaltet verfügbar, PostgreSQL 19 seit 19.11.2026); SQLite (Datei, lokal, eingebettet), DuckDB (Analysen auf Dateien), MySQL/MariaDB (Webhosting, WordPress), MongoDB (Dokumente, Atlas Free 512 MB), Redis/Valkey (In-Memory-Cache, Sessions, Warteschlangen; Redis 8 mit AGPLv3-Option, Valkey BSD unter Linux Foundation), Firestore (mobile Apps mit Firebase), Neon (serverless Postgres, Branching, Scale-to-Zero, gehört zu Databricks, Stand 2026 auch mit Auth, Functions und Objektspeicher als Backend), Data Warehouse (BigQuery, Snowflake) für Auswertungen"
 ---
 
 :::tldr
@@ -53,7 +54,7 @@ flowchart TD
 
 ## Drei Entwicklungen, die man kennen sollte
 
-- **Serverless Postgres:** Anbieter wie **Neon** trennen Rechenleistung und Speicher. Die Datenbank fährt bei Inaktivität auf null herunter ([[Scale-to-Zero]]) und lässt sich wie Git **verzweigen** (Branching) – praktisch für Tests und KI-Agenten. Neon gehört seit 2025 zu **Databricks**.
+- **Serverless Postgres:** Anbieter wie **Neon** trennen Rechenleistung und Speicher. Die Datenbank fährt bei Inaktivität auf null herunter ([[Scale-to-Zero]]) und lässt sich wie Git **verzweigen** (Branching) – praktisch für Tests und KI-Agenten. Neon gehört seit 2025 zu **Databricks**. **Stand 29.12.2026:** Neon ist nicht mehr nur eine Datenbank. Auth, Functions, Objektspeicher und eine Data API sind laut Changelog vom 18.09.2026 allgemein verfügbar, Neon steht damit auch als [[Backend-as-a-Service]] zur Wahl.
 - **Lizenzen bewegen sich:** Redis wechselte 2024 auf Lizenzen, die nicht als Open Source gelten; daraus entstand der Fork **Valkey** unter der Linux Foundation (BSD-Lizenz). Seit **Redis 8** (2025) gibt es zusätzlich die Open-Source-Lizenz **AGPLv3**. Für Firmen heisst das: Lizenz prüfen, bevor man eine Datenbank in ein eigenes Produkt einbaut.
 - **Gratisstufen für den Start:** MongoDB Atlas bietet einen dauerhaft kostenlosen Cluster mit 512 MB, Supabase zwei kostenlose PostgreSQL-Projekte, Firestore ein tägliches Gratiskontingent. Für Prototypen reicht das; für Produktion zählen Backup, Support und Region.
 
@@ -77,7 +78,7 @@ Viele Teams wählen die Datenbank nach dem letzten Blogartikel. Gute Gegenfrage:
 - **Redis/Valkey** = Cache **neben** der Hauptdatenbank
 - **Data Warehouse** = grosse Auswertungen, nicht für App-Transaktionen
 - Stand 01.12.2026: **PostgreSQL 19** (19.11.2026); PG 14 ohne Support seit 12.11.2026
-- **Neon** = serverless Postgres, Branching, Scale-to-Zero (Databricks)
+- **Neon** = serverless Postgres, Branching, Scale-to-Zero (Databricks); seit 2026 auch Auth, Functions und Speicher
 - Lizenz prüfen: **Redis 8 AGPLv3-Option**, **Valkey BSD**
 :::
 

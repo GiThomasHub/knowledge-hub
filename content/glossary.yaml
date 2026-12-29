@@ -515,7 +515,7 @@
   definition: Standardisierte Abfragesprache relationaler Datenbanken – mit SELECT lesen, mit INSERT, UPDATE und DELETE ändern, mit JOIN Tabellen verknüpfen.
   lesson: datenbanken/sql-grundlagen
 - term: NoSQL
-  definition: Sammelbegriff für Datenbanken, die nicht (nur) mit Tabellen und SQL arbeiten, etwa Dokument-, Key-Value- und Graph-Datenbanken. Heute meist als «not only SQL» verstanden.
+  definition: Sammelbegriff für Datenbanken, die nicht (nur) mit Tabellen und SQL arbeiten, etwa Dokument-, Key-Value-, Wide-Column- und Graph-Datenbanken. Heute meist als «not only SQL» verstanden.
   lesson: datenbanken/was-eine-datenbank-ist#sql-und-nosql
 - term: Primärschlüssel
   aliases: [Primary Key, PK]

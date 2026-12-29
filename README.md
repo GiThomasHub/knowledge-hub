@@ -50,7 +50,7 @@ Repo → **Settings → Pages → Source: GitHub Actions**. Danach veröffentlic
 2. SQL Editor → Inhalt von `supabase/migrations/20261126000000_progress.sql` ausführen.
 3. Authentication → Providers → **Email** aktiv (Magic Link).
 4. Authentication → URL Configuration: **Site URL** und **Redirect URLs** auf die Pages-Adresse setzen (z. B. `https://githomashub.github.io/knowledge-hub/`).
-5. Project Settings → API Keys: **Project URL** und **Publishable key** (`sb_publishable_…`, Nachfolger des anon key, der laut Supabase bis Ende 2026 abgelöst wird) in `src/config.js` eintragen und committen. Den **Secret key** nie ins Frontend. Der Publishable key ist öffentlich gedacht; den Zugriff schützt Row Level Security (jede Person sieht nur ihren eigenen Fortschritt).
+5. Project Settings → API Keys: **Project URL** und **Publishable key** (`sb_publishable_…`, Nachfolger des anon key, der laut Supabase Anfang 2027 abgelöst wird) in `src/config.js` eintragen und committen. Den **Secret key** nie ins Frontend. Der Publishable key ist öffentlich gedacht; den Zugriff schützt Row Level Security (jede Person sieht nur ihren eigenen Fortschritt).
 
 Gespeichert werden nur E-Mail-Adresse und Lernstand. Ohne Konfiguration bleibt der Fortschritt lokal im Browser (Export/Import als JSON möglich).
 

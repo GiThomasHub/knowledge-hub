@@ -17,6 +17,8 @@ sources:
   - https://supabase.com/docs/guides/functions/secrets (Secrets setzen, gelten sofort)
   - https://supabase.com/docs/guides/functions/limits (Laufzeitgrenzen, geprüft 28.12.2026)
   - https://supabase.com/docs/guides/functions/development-tips (Ordner _shared)
+  - https://supabase.com/docs/guides/functions/cors (CORS und Preflight, geprüft 29.12.2026)
+  - https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS (Funktionsweise von CORS)
   - https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
 prompts: [mehr, einfach, beispiele, pruef-mich, finde-den-fehler]
 prompt_context: "Supabase Edge Functions deployen: statische Seite auf GitHub Pages, App im Browser, Datenbank mit RLS, Edge Functions als Server-Code; drei Auslieferungswege (Merge/GitHub Actions, Migration im SQL Editor oder supabase db push --remote, supabase functions deploy); CLI v3 seit 02.11.2026 mit --remote statt --project-ref und Rückfrage vor jedem Deploy (Standard Nein, --yes in CI); --use-api ohne Docker, --no-verify-jwt bzw. verify_jwt in config; verify_jwt ersetzt keine eigene Prüfung; Secrets mit supabase secrets set; Funktionen laufen nur auf Aufruf; _shared-Ordner; Windows"
@@ -127,6 +129,24 @@ Mit der Option ist die Funktion für **das ganze Internet** offen. Das ist richt
 `verify_jwt` lässt laut Supabase aus Gründen der Umstellung auch **Publishable und Secret Keys** durch. Der Publishable Key steht aber öffentlich im Browser. Die Prüfung sagt also nicht, dass eine **angemeldete Person** anfragt. Jede Funktion muss selbst feststellen, wer das ist und was er darf.
 :::
 
+## CORS: wenn der Browser die Funktion aufruft
+
+Liegt die Oberfläche auf einer anderen Adresse als die Funktion (z. B. GitHub Pages und `supabase.co`), lässt der Browser die Antwort nur durch, wenn die Funktion diese Herkunft erlaubt. Das Verfahren heisst **CORS**. Oft fragt der Browser zuerst mit einer Vorab-Anfrage (`OPTIONS`, «Preflight»), ob der eigentliche Aufruf erlaubt ist.
+
+```typescript
+import { corsHeaders } from 'npm:@supabase/supabase-js@^2/cors'
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS')
+    return new Response('ok', { headers: corsHeaders })
+
+  // hier zuerst prüfen, wer anfragt, dann arbeiten
+  return Response.json({ ok: true }, { headers: corsHeaders })
+})
+```
+
+Den Import `corsHeaders` gibt es ab `supabase-js` 2.95.0 (Stand 29.12.2026). Die Header gehören an **jede** Antwort, auch an Fehlermeldungen; sonst zeigt der Browser nur einen CORS-Fehler statt deiner Meldung. CORS ist **keine** Zugriffskontrolle: Die Regel gilt im Browser, ein Skript ausserhalb ruft die Funktion trotzdem auf. Wer anfragt, prüft weiterhin dein Code.
+
 ## Secrets und Laufzeit
 
 - **Secrets** kommen nicht in den Code, sondern in die Umgebung der Funktion: im Dashboard oder mit `supabase secrets set NAME=wert`. Ein neuer Wert gilt **sofort**, ohne neuen Deploy.
@@ -165,6 +185,7 @@ Gemeinsame Dateien liegen üblicherweise in `supabase/functions/_shared/`. Der U
 - `--use-api` = ohne Docker · Projekt-Ref ist **kein** Geheimnis
 - `--no-verify-jwt` nur, wenn **dein Code selbst prüft**; auch mit `verify_jwt` prüft der Code die Rechte
 - Secrets: `supabase secrets set`, gelten sofort · Funktionen laufen **nur auf Aufruf**
+- Aufruf aus dem Browser: **CORS**-Header und `OPTIONS` behandeln · CORS ersetzt **keine** Prüfung
 - `_shared` geändert → **alle** betroffenen Funktionen deployen
 :::
 
