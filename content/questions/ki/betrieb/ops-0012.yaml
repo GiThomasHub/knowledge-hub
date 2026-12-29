@@ -1,0 +1,24 @@
+id: ops-0012
+topic: betrieb
+competencies:
+- ki-ops-04
+level: L4
+type: scenario
+situation: 'Ein Kunde mit einer Buchungs-App auf Supabase Pro sagt: Bei einem Fehler dürfen höchstens die Buchungen
+  der letzten Stunde verloren gehen.'
+question: Was empfiehlst du?
+options:
+- Bei täglichen Backups bleiben, weil diese sieben Tage aufbewahrt werden
+- Die Aufbewahrung der Logs verlängern und Daten daraus zurückholen
+- Point-in-Time-Recovery anbieten und den Mehrpreis offen ausweisen
+- Ein Testprojekt anlegen, das die Daten von selbst laufend mitschreibt
+answer:
+- 2
+explanation: Mit täglichen Backups kann bis rund ein Tag an Daten verloren gehen, das verfehlt das Ziel von einer
+  Stunde. Point-in-Time-Recovery erfüllt es, kostet aber rund USD 100 pro Projekt und Monat, verlangt mindestens die Rechenstufe Small und gehört ausgewiesen.
+  Logs sind keine Sicherung, und ein Testprojekt schreibt Produktionsdaten nicht mit.
+source: betrieb/stoerungen-und-betriebsvertrag#wiederherstellungsziele-ehrlich-nennen
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

@@ -1,0 +1,23 @@
+id: ops-0011
+topic: betrieb
+competencies:
+- ki-ops-03
+level: L3
+type: single
+question: Jemand überwacht seine App mit einem geplanten GitHub-Workflow in einem öffentlichen Repository. Was ist
+  das Hauptrisiko?
+options:
+- Er kann ausfallen und wird nach langer Ruhe im Repo abgeschaltet
+- Er darf in öffentlichen Repositories keine fremden Adressen aufrufen
+- Er läuft nur, solange der eigene PC eingeschaltet und online ist
+- Er veröffentlicht bei jedem Lauf alle Secrets im Protokoll des Repos
+answer:
+- 0
+explanation: Geplante Läufe können sich bei Last verspäten oder ausfallen, und in öffentlichen Repos werden sie
+  nach 60 Tagen ohne Aktivität abgeschaltet. Die Überwachung schweigt dann unbemerkt. Adressen dürfen aufgerufen
+  werden, der eigene PC ist nicht nötig, und Secrets werden nicht automatisch veröffentlicht.
+source: betrieb/logs-ueberwachung-alarme#ein-lebenszeichen-das-etwas-beweist
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

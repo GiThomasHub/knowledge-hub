@@ -707,3 +707,11 @@
   aliases: [Passwort-Hash]
   definition: "Aus einem Wert berechneter Fingerabdruck, der sich nicht zurückrechnen lässt. Passwörter werden nur so gespeichert, mit langsamen Verfahren wie Argon2id oder bcrypt."
   lesson: login/wer-bist-du#passwoerter-die-regeln-haben-sich-geaendert
+- term: Umgebung
+  aliases: [Umgebungen, Environment]
+  definition: "Eine vollständige Kopie einer App mit eigenen Daten und Schlüsseln, typischerweise Entwicklung, Test und Produktion."
+  lesson: betrieb/was-betrieb-heisst#drei-umgebungen
+- term: Runbook
+  aliases: [Betriebshandbuch]
+  definition: "Kurze Anleitung für den Betrieb und den Ernstfall: Kontakte, Zugänge, häufige Fälle und Notbremsen."
+  lesson: betrieb/stoerungen-und-betriebsvertrag#das-runbook-eine-seite-die-nachts-hilft

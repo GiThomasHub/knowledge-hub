@@ -1,0 +1,23 @@
+id: ops-0010
+topic: betrieb
+competencies:
+- ki-ops-03
+level: L3
+type: scenario
+situation: Ein Team erhält rund dreissig Warnmails pro Tag, meist zu einzelnen Fehlern, die sich selbst erholen.
+  Ein echter Ausfall blieb deshalb zwei Stunden unbemerkt.
+question: Was änderst du?
+options:
+- Die Mails in einen Ordner filtern und am Monatsende lesen
+- Nur Alarme mit Handlung behalten und nach Stufen zustellen
+- Die Überwachung abschalten, bis jemand Zeit für die Mails hat
+- Jede Meldung zusätzlich per SMS an alle im Team verschicken
+answer:
+- 1
+explanation: Alarmmüdigkeit entsteht durch Meldungen ohne Handlung. Nur was eine Handlung verlangt, bleibt ein Alarm,
+  und die Dringlichkeit bestimmt den Kanal. Sammeln, Abschalten oder noch mehr Kanäle verschärfen das Problem.
+source: betrieb/logs-ueberwachung-alarme#welcher-alarm-darf-wecken
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

@@ -1,0 +1,23 @@
+id: ops-0009
+topic: betrieb
+competencies:
+- ki-ops-03
+level: L3
+type: multi
+question: Was gehört nicht in ein Log?
+options:
+- Zeitpunkt, Name der Funktion und Ergebnis des Aufrufs
+- Der vollständige Authorization-Header jeder Anfrage
+- Die interne Nutzer-ID zusammen mit dem Fehlercode
+- Ganze Formularinhalte samt Angaben zur Gesundheit
+answer:
+- 1
+- 3
+explanation: Der Authorization-Header enthält den Ausweis der Person, ganze Formularinhalte mit Gesundheitsangaben
+  sind heikle Personendaten. Zeitpunkt, Funktion, Ergebnis, interne Nutzer-ID und Fehlercode reichen für die Fehlersuche
+  und sind vertretbar.
+source: betrieb/logs-ueberwachung-alarme#was-ins-log-gehoert-und-was-nie
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

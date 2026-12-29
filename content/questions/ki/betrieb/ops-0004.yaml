@@ -1,0 +1,20 @@
+id: ops-0004
+topic: betrieb
+competencies:
+- ki-ops-02
+level: L2
+type: true_false
+question: Ein privates Repository im GitHub-Gratisplan kann keine Environments mit eigenen Secrets verwenden (Stand
+  29.12.2026).
+options:
+- Richtig
+- Falsch
+answer:
+- 0
+explanation: Richtig. Environments und ihre Secrets gibt es für private Repos erst ab einem Bezahlplan. Im Gratisplan
+  legst du die Werte als Repository-Secrets ab und startest den Deploy bei Bedarf von Hand.
+source: betrieb/umgebungen-und-deploys#freigabe-vor-produktion
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

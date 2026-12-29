@@ -1,0 +1,21 @@
+id: ops-0006
+topic: betrieb
+competencies:
+- ki-ops-02
+level: L2
+type: order
+question: Eine Spalte «name» soll ohne Unterbruch in «vorname» und «nachname» getrennt werden. Bringe die Schritte
+  in die richtige Reihenfolge.
+options:
+- Neue Spalten ergänzen und die App in alte und neue schreiben lassen
+- Die bestehenden Werte in die neuen Spalten kopieren
+- Die App so umstellen, dass sie nur noch die neuen Spalten nutzt
+- Die alte Spalte in einem späteren Deploy löschen
+explanation: Zuerst ausbauen und in beide Spalten schreiben, sonst gehen Änderungen während des Kopierens verloren.
+  Dann die bestehenden Daten kopieren und die App umstellen, erst zuletzt in einem späteren Deploy die alte Spalte
+  entfernen. So funktioniert die laufende App zu jedem Zeitpunkt.
+source: betrieb/umgebungen-und-deploys#aenderungen-ohne-bruch-erst-dazu-dann-weg
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session
