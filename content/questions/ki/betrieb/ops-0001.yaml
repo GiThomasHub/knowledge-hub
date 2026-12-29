@@ -1,0 +1,22 @@
+id: ops-0001
+topic: betrieb
+competencies:
+- ki-ops-01
+level: L1
+type: single
+question: Was heisst es, eine App zu betreiben?
+options:
+- Sie zum ersten Mal auf einem Server für alle bereitzustellen
+- Sie dauerhaft erreichbar, richtig und sicher zu halten
+- Laufend neue Funktionen zu programmieren und auszuliefern
+- Vor dem Start einmal die Kosten der Anbieter zu schätzen
+answer:
+- 1
+explanation: 'Betreiben beginnt nach dem Livegang: Die App soll erreichbar bleiben, richtig arbeiten und sicher
+  sein. Das erstmalige Bereitstellen ist das Deployen, neue Funktionen sind Weiterentwicklung, und eine einmalige
+  Kostenschätzung ist Planung.'
+source: betrieb/was-betrieb-heisst#vorher-und-nachher
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

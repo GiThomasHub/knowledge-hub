@@ -1,0 +1,24 @@
+id: ops-0008
+topic: betrieb
+competencies:
+- ki-ops-03
+level: L3
+type: scenario
+situation: Die Überwachung meldete den ganzen Vormittag «erreichbar», weil die Startseite auf GitHub Pages antwortete.
+  Die Datenbank war drei Stunden nicht verfügbar und niemand konnte sich anmelden.
+question: Was verbesserst du zuerst?
+options:
+- Die Startseite jede Minute statt nur alle fünf Minuten prüfen
+- Alle Einträge aus den Logs laufend per Mail an das Team senden
+- Die Aufbewahrung der Logs von einem auf sieben Tage erhöhen
+- Ein Lebenszeichen prüfen, das wirklich die Datenbank abfragt
+answer:
+- 3
+explanation: Eine statische Seite antwortet auch ohne Datenbank. Erst eine Prüfung, die durch die Datenbank geht,
+  bemerkt diesen Ausfall. Häufigere Prüfungen derselben Startseite, Logs per Mail oder längere Aufbewahrung hätten
+  ihn nicht gemeldet.
+source: betrieb/logs-ueberwachung-alarme#ein-lebenszeichen-das-etwas-beweist
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

@@ -1,0 +1,24 @@
+id: ops-0007
+topic: betrieb
+competencies:
+- ki-ops-02
+level: L2
+type: scenario
+situation: Eine Migration wurde in Produktion angewendet. Danach fällt auf, dass eine neue Spalte den falschen Datentyp
+  hat.
+question: Wie korrigierst du das?
+options:
+- Eine neue Migration schreiben, die den Fehler behebt
+- Die alte Migrationsdatei ändern und den Workflow neu starten
+- Den Merge rückgängig machen, damit die Datenbank zurückspringt
+- Die Spalte im Dashboard anpassen und das Repo so belassen
+answer:
+- 0
+explanation: Eine angewendete Migration wird nicht mehr ausgeführt, wenn man ihre Datei ändert. Ein Revert des Merges
+  macht die Datenbank nicht rückgängig, und eine Handänderung im Dashboard lässt Repo und Produktion auseinanderlaufen.
+  Richtig ist eine neue Migration.
+source: betrieb/umgebungen-und-deploys#wenn-es-schiefgeht
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

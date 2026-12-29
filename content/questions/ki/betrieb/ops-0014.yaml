@@ -1,0 +1,31 @@
+id: ops-0014
+topic: betrieb
+competencies:
+- ki-ops-04
+level: L4
+type: case
+situation: Eine Physiotherapiepraxis in Luzern lässt sich eine kleine Terminbuchung auf Supabase bauen und fragt,
+  was der Betrieb kostet und was sie dafür bekommt. Du arbeitest allein.
+question: Erarbeite ein Betriebsangebot mit Leistungen, Wiederherstellungszielen, Reaktionszeiten, Kosten und Abgrenzung.
+model_answer: 'Umfang: getrennte Projekte für Test und Produktion (Supabase Pro, USD 35, rund CHF 30), Ausliefern
+  per Workflow, Überwachung von aussen mit Lebenszeichen durch die Datenbank, Fehlersammlung, monatliche Updates
+  und Kontrolle, halbjährlich geprobte Wiederherstellung, Runbook. Ziele: höchstens rund ein Tag Datenverlust mit
+  täglichen Backups, sonst Point-in-Time-Recovery als Option (mit Rechenstufe Small rund CHF 90 mehr); Wiederherstellungszeit erst nach der
+  Probe zusagen. Reaktion werktags zu Geschäftszeiten innert vier Stunden, keine Zusage rund um die Uhr. Datenschutz:
+  Vertrag zur Auftragsbearbeitung, Meldeweg an die Praxis, keine Personendaten in Logs und Test. Kosten: etwa CHF
+  30 Infrastruktur plus 2 Stunden à CHF 150, zusammen rund CHF 330 pro Monat ohne Steuern. Nicht enthalten: neue
+  Funktionen, Datenmigrationen. Konten auf den Namen der Praxis, Übergabe und Kündigungsfrist geregelt.'
+rubric:
+- Nennt enthaltene Leistungen samt Überwachung, Updates und geprobter Wiederherstellung
+- Gibt ehrliche Ziele für Datenverlust und Reaktionszeit an
+- Regelt Datenschutz und Meldeweg bei Verletzungen
+- Rechnet Kosten in CHF inklusive Zeitaufwand
+- Grenzt ab, was nicht enthalten ist, und regelt Konten und Ausstieg
+explanation: Eine gute Antwort trennt Produktion und Test, sichert und probt die Wiederherstellung, überwacht durch
+  die Datenbank, nennt ehrliche Ziele und Reaktionszeiten zu Geschäftszeiten, regelt Meldungen bei Datenschutzverletzungen,
+  rechnet die Kosten in CHF mit dem Zeitaufwand und sagt, was nicht enthalten ist und wem die Konten gehören.
+source: betrieb/stoerungen-und-betriebsvertrag#die-betriebsofferte
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

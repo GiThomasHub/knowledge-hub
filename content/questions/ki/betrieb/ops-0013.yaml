@@ -1,0 +1,24 @@
+id: ops-0013
+topic: betrieb
+competencies:
+- ki-ops-04
+level: L4
+type: scenario
+situation: Du betreibst eine App für einen Kunden. Heute merkst du, dass wegen einer fehlenden Zugriffsregel angemeldete
+  Personen fremde Gesundheitsangaben lesen konnten, und die Logs zeigen solche Zugriffe.
+question: Wie gehst du vor?
+options:
+- Selbst beim EDÖB melden und den Kunden erst nach dessen Antwort informieren
+- Drei Tage abwarten, ob sich jemand beschwert, und dann erst entscheiden
+- Die Logs löschen, damit dort keine weiteren Personendaten offenliegen
+- Spuren sichern, Lücke schliessen und den Kunden rasch informieren
+answer:
+- 3
+explanation: Als Auftragsbearbeiter meldest du dem Verantwortlichen so rasch als möglich; er beurteilt das Risiko
+  und die Meldung an den EDÖB. Spuren sichern und die Lücke schliessen dämmt ein. Abwarten, Logs löschen oder den
+  Kunden übergehen verletzt die Pflichten und vernichtet Beweise.
+source: betrieb/stoerungen-und-betriebsvertrag#meldepflichten-in-der-schweiz
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

@@ -1,0 +1,24 @@
+id: ops-0005
+topic: betrieb
+competencies:
+- ki-ops-02
+level: L2
+type: scenario
+situation: Nach dem Wechsel auf die Supabase-CLI Version 3 schlägt der Deploy fehl. Der Workflow führt «supabase
+  db push --yes» aus und meldet, er erreiche 127.0.0.1 nicht.
+question: Was ist die Ursache?
+options:
+- Das Passwort fehlt, darum weicht die CLI auf den eigenen Rechner aus
+- Der Token ist abgelaufen, darum wechselt die CLI in den Offline-Modus
+- Ohne --remote zielt der Befehl neu auf die lokale Datenbank
+- Der Lauf braucht Docker Desktop, sonst ist die Cloud nicht erreichbar
+answer:
+- 2
+explanation: Seit CLI-Version 3 zielen Datenbank-Befehle ohne --remote auf die lokale Datenbank. Darum sucht der
+  Befehl im Lauf eine Datenbank auf 127.0.0.1. Ein fehlendes Passwort oder ein abgelaufener Token führen zu Anmeldefehlern,
+  nicht zu einem Wechsel des Ziels, und Docker Desktop läuft nicht auf dem GitHub-Runner.
+source: betrieb/umgebungen-und-deploys#ausliefern-mit-github-actions
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session
