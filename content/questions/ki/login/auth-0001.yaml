@@ -1,0 +1,23 @@
+id: auth-0001
+topic: login
+competencies:
+- ki-auth-01
+level: L1
+type: single
+question: Lea ist korrekt angemeldet. Sie ändert in der Adresszeile die Rechnungsnummer und sieht die Rechnung einer
+  fremden Person. Was fehlt?
+options:
+- Eine stärkere Authentifizierung, etwa mit einem Passkey
+- Eine kürzere Dauer, bis man sich neu anmelden muss
+- Eine Prüfung der Autorisierung bei dieser Anfrage
+- Eine verschlüsselte Verbindung zwischen Browser und Server
+answer:
+- 2
+explanation: Die App weiss, wer Lea ist, prüft aber nicht, ob sie diese Rechnung sehen darf – das ist Autorisierung
+  und gehört zu jeder Anfrage. Ein stärkerer Login, eine kürzere Anmeldedauer oder Verschlüsselung der Verbindung
+  ändern nichts daran, dass eine angemeldete Person fremde Datensätze abrufen kann (IDOR).
+source: login/wer-bist-du#zwei-fragen-die-oft-verwechselt-werden
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

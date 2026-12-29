@@ -601,3 +601,28 @@
   level: L2
   can_do: Erklärt, welcher Teil einer App im Browser, in der Datenbank und in einer Edge Function läuft, und deployt Funktionen mit den richtigen Optionen.
   min_questions: 3
+- id: ki-auth-01
+  topic: login
+  level: L1
+  can_do: Unterscheidet Authentifizierung und Autorisierung und erklärt Passwort, E-Mail-Link, Anmeldung über Google oder Microsoft, Passkey und Mehr-Faktor-Anmeldung mit ihren Stärken und Schwächen.
+  min_questions: 3
+- id: ki-auth-02
+  topic: login
+  level: L2
+  can_do: 'Richtet Anmeldung und Sessions sicher ein: erklärt Access- und Refresh-Token, wählt den Speicherort, ordnet XSS, CSRF und CORS richtig ein und konfiguriert Rücksprung-Adressen und Mailversand.'
+  min_questions: 3
+- id: ki-auth-03
+  topic: login
+  level: L3
+  can_do: Baut Zugriffsrechte mit Row Level Security für Rollen und Mandanten, vermeidet typische Umgehungen und prüft die Regeln mit zwei Konten und Tests.
+  min_questions: 3
+- id: ki-auth-04
+  topic: login
+  level: L4
+  can_do: Empfiehlt eine Login-Lösung nach SSO-Bedarf, Kosten pro Nutzer, Datenstandort, revDSG und Ausstiegsfähigkeit.
+  min_questions: 2
+- id: ki-cld-10
+  topic: cloud-hosting
+  level: L3
+  can_do: Vergleicht Backend-Anbieter nach Datenbankart, Login, Funktionen, Gratisgrenzen, Kosten bei mehreren Projekten und Ausstieg und begründet, wann sich Bezahlen lohnt.
+  min_questions: 3

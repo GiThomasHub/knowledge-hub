@@ -1,0 +1,24 @@
+id: auth-0012
+topic: login
+competencies:
+- ki-auth-03
+level: L3
+type: scenario
+situation: Eine Policy erlaubt das Löschen nur, wenn im JWT die Rolle leitung steht (per Auth Hook gesetzt). Einer
+  Person wurde die Rolle vor zehn Minuten entzogen. Sie kann weiterhin löschen.
+question: Wie erklärst du das, und was änderst du?
+options:
+- Die Rolle steht noch im alten Token; in der Tabelle nachschlagen
+- Der Policy fehlt ein Index; auf user_id einen Index anlegen
+- Der delete-Policy fehlt with check; die Bedingung dort wiederholen
+- Die Oberfläche ist veraltet; den Knopf zum Löschen dort ausblenden
+answer:
+- 0
+explanation: Eine Rolle im JWT wird erst beim nächsten erneuerten Token aktualisiert. Schlägt die Policy die Rolle
+  in der Mitgliedschaftstabelle nach, wirkt der Entzug sofort; eine kürzere Token-Laufzeit verkleinert das Fenster.
+  Indexe, with check oder das Verlegen der Prüfung in die Oberfläche lösen das nicht.
+source: login/zugriffsrechte-bauen#die-typischen-umgehungen
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

@@ -1,0 +1,23 @@
+id: auth-0004
+topic: login
+competencies:
+- ki-auth-01
+level: L1
+type: multi
+question: Welche Kombinationen sind eine echte Mehr-Faktor-Anmeldung?
+options:
+- Passwort und zusätzlich eine persönliche Sicherheitsfrage
+- Passwort und Code aus einer Authenticator-App
+- Zwei verschiedene Passwörter, nacheinander abgefragt
+- Sicherheitsschlüssel und die PIN, die ihn entsperrt
+answer:
+- 1
+- 3
+explanation: Zwei Faktoren müssen aus verschiedenen Arten stammen (wissen, haben, sein). Passwort plus Authenticator-App
+  und Sicherheitsschlüssel plus PIN verbinden Wissen und Besitz. Sicherheitsfrage oder zweites Passwort sind nochmals
+  Wissen und damit kein zweiter Faktor.
+source: login/wer-bist-du#mehr-faktor-anmeldung-mfa
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

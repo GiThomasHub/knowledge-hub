@@ -1,0 +1,24 @@
+id: auth-0005
+topic: login
+competencies:
+- ki-auth-02
+level: L2
+type: scenario
+situation: Eine App ist online. Eine Kundin registriert sich, klickt auf den Link in der Bestätigungsmail und landet
+  auf einer Adresse, die mit http://localhost:3000 beginnt.
+question: Was ist die wahrscheinlichste Ursache?
+options:
+- Der Browser der Kundin zeigt noch eine alte Version der App an
+- Die CORS-Einstellung erlaubt die neue Domain noch nicht
+- Das Access Token war abgelaufen, bevor die Mail geöffnet wurde
+- Die Site URL wurde nach dem Livegang nie angepasst
+answer:
+- 3
+explanation: Die Site URL steht bei Supabase anfangs auf http://localhost:3000 und wird für die Links in Mails verwendet.
+  CORS betrifft Anfragen des Browsers an einen Server, nicht die Adresse in einer Mail; ein Zwischenspeicher oder
+  ein abgelaufenes Access Token erzeugen keine localhost-Adresse.
+source: login/sessions-und-tokens#anmeldung-ueber-weiterleitung-pkce-und-ruecksprung
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

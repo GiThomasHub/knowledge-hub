@@ -1,0 +1,24 @@
+id: auth-0009
+topic: login
+competencies:
+- ki-auth-03
+level: L3
+type: scenario
+situation: Die Tabelle rechnung hat Row Level Security und eine korrekte select-Policy je Firma. Eine neu angelegte
+  View rechnung_uebersicht zeigt angemeldeten Personen trotzdem die Rechnungen aller Firmen.
+question: Was ist die Ursache und die passende Korrektur?
+options:
+- Der Tabelle fehlt eine insert-Policy; sie ist für das Lesen nachzutragen
+- Die App nutzt den Publishable Key; mit dem Secret Key greifen die Regeln
+- Die View läuft mit den Rechten des Erstellers; security_invoker setzen
+- Die select-Policy nutzt using; sie muss auf with check umgestellt werden
+answer:
+- 2
+explanation: Eine View läuft standardmässig mit den Rechten ihres Erstellers und umgeht damit meist die Policies;
+  ab PostgreSQL 15 behebt security_invoker = true das. Eine insert-Policy oder with check ändern nichts am Lesen,
+  und der Secret Key würde Row Level Security gerade ausschalten.
+source: login/zugriffsrechte-bauen#die-typischen-umgehungen
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

@@ -1,0 +1,23 @@
+id: cld-0039
+topic: cloud-hosting
+competencies:
+- ki-cld-10
+level: L3
+type: single
+question: Turso und Cloudflare D1 kosten bei sechs kleinen Projekten im Gratisplan nichts. Warum sind sie trotzdem
+  kein gleichwertiger Ersatz für Supabase?
+options:
+- Sie speichern nur Dokumente und verstehen keine SQL-Abfragen
+- Ihnen fehlt das eingebaute Login, und die Grenzen sind eng
+- Sie laufen nur, wenn man dafür einen eigenen Server mietet
+- Sie sind laut Anbieter nur für private Lernprojekte erlaubt
+answer:
+- 1
+explanation: 'Beide sind vor allem Datenbanken: Login und Zugriffsregeln baust oder ergänzt du selbst, und Speicher
+  bzw. Verlauf sind begrenzt. Sie verstehen SQL (SQLite), verlangen keinen eigenen Server und sind nicht auf private
+  Projekte beschränkt.'
+source: cloud-hosting/backend-anbieter#was-kosten-3-oder-6-projekte
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

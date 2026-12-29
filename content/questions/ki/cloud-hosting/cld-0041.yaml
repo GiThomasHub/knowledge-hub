@@ -1,0 +1,25 @@
+id: cld-0041
+topic: cloud-hosting
+competencies:
+- ki-cld-10
+level: L3
+type: scenario
+situation: Für eine Offerte stehen Supabase und Firebase zur Wahl. Der Kunde verlangt, den Anbieter in zwei Jahren
+  mit vertretbarem Aufwand wechseln zu können.
+question: Wie begründest du die Wahl?
+options:
+- PostgreSQL bevorzugen und den Aufwand für Login und Regeln offen ausweisen
+- Firestore wählen, weil Dokumente ohne Umbau in jede Datenbank passen
+- Beide gleich bewerten, weil ein Datenexport auch den Code portabel macht
+- Supabase wählen und zusagen, dass ein Umzug ohne jede Anpassung gelingt
+answer:
+- 0
+explanation: Tabellen und SQL von PostgreSQL lassen sich per Dump anderswo einspielen; Login, Policies und Funktionen
+  müssen angepasst und neu getestet werden – das gehört ehrlich ausgewiesen. Firestore-Daten passen nicht ohne Umbau
+  in eine andere Datenbank, ein Datenexport allein macht den Code nicht portabel, und ein Umzug ganz ohne Anpassung
+  lässt sich nicht zusagen.
+source: cloud-hosting/backend-anbieter#ausstieg-zuerst-denken
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session
