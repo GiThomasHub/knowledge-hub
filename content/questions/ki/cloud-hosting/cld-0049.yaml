@@ -13,7 +13,7 @@ answer:
 explanation: Falsch. Gesichert werden nur die Angaben über die Dateien in der Datenbank, nicht die Dateien selbst.
   Sie müssen separat gesichert werden, sonst sind gelöschte Dateien auch nach einer Wiederherstellung weg.
 source: cloud-hosting/dateien-und-storage#die-luecke-im-backup
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

@@ -18,7 +18,7 @@ explanation: 900 Personen × 15 Anfragen = 13’500 Anfragen in 600 Sekunden, al
   Mit Spitzenfaktor 3 sind das rund 70 pro Sekunde. 2 pro Sekunde entspräche der Verteilung auf zwei Stunden, 900
   verwechselt Personen mit Anfragen pro Sekunde, und 13’500 ist die Gesamtzahl.
 source: skalierung/kapazitaet-und-lasttests#last-abschaetzen
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

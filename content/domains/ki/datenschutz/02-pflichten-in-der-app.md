@@ -8,6 +8,7 @@ last_verified: 2026-12-29
 sources:
   - https://www.fedlex.admin.ch/eli/cc/2022/491/de (DSG Art. 9, 12, 16, 19, 25, 28, geprüft 29.12.2026)
   - https://law.ch/lawinfo/datenschutzrecht/betroffenen-rechte/auskunftsrechte/auskunftsrechte-im-einzelnen/ (Frist nach Art. 18 DSV, geprüft 29.12.2026)
+  - https://www.recordinglaw.com/de/switzerland/data-privacy/data-access-request/ (Kostenbeteiligung nach Art. 19 DSV, geprüft 29.12.2026)
   - https://law.ch/lawinfo/datenschutzrecht/instrumente/datenbearbeitungsverzeichnis/ (Ausnahme nach Art. 24 DSV, geprüft 29.12.2026)
   - https://www.kmu.admin.ch/kmu/de/home/praktisches-wissen/finanzielles/buchhaltung-und-revision/elektronische-aufbewahrung-der-geschaeftsbuecher.html (10 Jahre nach Art. 958f OR, geprüft 29.12.2026)
 prompts: [mehr, beispiele, pruef-mich, finde-den-fehler, kundengespraech]
@@ -51,7 +52,7 @@ Wer eine Auskunft beantworten, eine Verletzung melden oder die Erklärung aktuel
 
 ## 4 · Auskunft und Herausgabe
 
-Jede Person darf fragen, ob und welche Daten du über sie bearbeitest. Die Antwort ist in der Regel **kostenlos** und braucht **innert 30 Tagen** zu erfolgen. Geht das nicht, teilst du innert dieser Zeit mit, bis wann sie kommt. Unter Bedingungen kann die Person ihre Daten auch in einem gängigen elektronischen Format verlangen.
+Jede Person darf fragen, ob und welche Daten du über sie bearbeitest. Die Antwort ist in der Regel **kostenlos** (nur bei unverhältnismässigem Aufwand darf ein Beitrag von höchstens CHF 300 verlangt werden, vorher angekündigt) und braucht **innert 30 Tagen** zu erfolgen. Geht das nicht, teilst du innert dieser Zeit mit, bis wann sie kommt. Unter Bedingungen kann die Person ihre Daten auch in einem gängigen elektronischen Format verlangen.
 
 So sammelst du alles zu einer Person:
 
@@ -91,7 +92,7 @@ Lass den Kunden **vor** dem Bau entscheiden, wie lange was bleibt. Nachträglich
 - Erklärung aus den **echten** Datenflüssen
 - Auftragsbearbeitung vertraglich regeln, Ausland prüfen
 - Verzeichnis: Zweck, Daten, Empfänger, Frist, Schutz
-- Auskunft: **30 Tage**, kostenlos, Identität prüfen
+- Auskunft: **30 Tage**, in der Regel kostenlos, Identität prüfen
 - Löschen **und** 10 Jahre Buchhaltung: trennen
 - Backups mitdenken
 :::

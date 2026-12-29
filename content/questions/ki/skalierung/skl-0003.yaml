@@ -16,7 +16,7 @@ explanation: Ohne Messung ist jede Massnahme geraten. Die Netzwerkansicht des Br
   gross ist und wie lange sie dauert. Ein grösseres Abo, ein neues Framework oder ein Cache auf Verdacht können
   am Problem vorbeigehen oder neue Fehler schaffen.
 source: skalierung/warum-eine-app-langsam-wird#messen-vor-aendern
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

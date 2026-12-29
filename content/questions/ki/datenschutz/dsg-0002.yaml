@@ -13,11 +13,10 @@ options:
 answer:
 - 0
 - 2
-explanation: Gesundheit und gewerkschaftliche Ansichten oder Tätigkeiten stehen in der gesetzlichen Liste. Adresse,
-  Telefonnummer und Rechnungsbetrag sind gewöhnliche Personendaten – schützenswert, aber nicht in dieser besonderen
-  Kategorie.
+explanation: Gesundheit und gewerkschaftliche Ansichten oder Tätigkeiten stehen in der gesetzlichen Liste. Telefonnummer
+  und Rechnungsbetrag sind gewöhnliche Personendaten – geschützt, aber nicht in dieser besonderen Kategorie.
 source: datenschutz/was-datenschutz-verlangt#was-geschuetzt-ist
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

@@ -13,7 +13,7 @@ answer:
 explanation: Richtig. GraphQL meldet Fehler häufig im Feld errors der Antwort, während der HTTP-Status 200 bleibt.
   Eine Überwachung, die nur Statuscodes zählt, übersieht solche Fehler.
 source: cloud-hosting/rest-graphql-rpc#vergleich
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

@@ -17,7 +17,7 @@ explanation: Supabase begrenzt die Zeilen pro Anfrage in der Voreinstellung auf 
   ist seitenweises Laden mit fester Sortierung. Wiederholen liefert dieselbe Grenze, ein Index ändert die Obergrenze
   nicht, und der Secret Key im Browser wäre eine schwere Sicherheitslücke.
 source: cloud-hosting/api-und-rest#seitenweise-laden
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

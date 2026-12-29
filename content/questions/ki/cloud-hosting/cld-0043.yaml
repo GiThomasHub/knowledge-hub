@@ -17,7 +17,7 @@ answer:
 explanation: 'PUT, GET und DELETE sind idempotent. POST ist es nicht: Ein zweites Senden kann einen zweiten Eintrag
   anlegen, darum braucht ein Wiederholen Schutz vor Doppelten.'
 source: cloud-hosting/api-und-rest#die-methoden
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

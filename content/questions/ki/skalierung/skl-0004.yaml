@@ -16,7 +16,7 @@ explanation: Unter diesem Namen ändert sich der Inhalt nie, darum darf er sehr 
   werden. no-store verschenkt den Nutzen, no-cache erzwingt jedes Mal eine Nachfrage, und private schliesst das
   CDN ohne Grund aus.
 source: skalierung/caching-und-cdn#zwei-muster-die-fast-alles-abdecken
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

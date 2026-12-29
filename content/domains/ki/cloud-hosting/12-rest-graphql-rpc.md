@@ -14,6 +14,7 @@ sources:
   - https://supabase.com/changelog/42180-breaking-change-pg-graphql-no-longer-enabled-automatically-within-approx-3-weeks (pg_graphql nicht mehr automatisch, geprüft 29.12.2026)
   - https://supabase.com/changelog/46320-breaking-change-in-pg-graphql-1-6-0-graphql-introspection-disabled-by-default (Introspection aus, geprüft 29.12.2026)
   - https://supabase.com/docs/guides/database/functions (Datenbankfunktionen und rpc)
+  - https://www.postgresql.org/docs/current/explicit-locking.html (Zeilensperren mit FOR UPDATE)
 prompts: [mehr, beispiele, pruef-mich, finde-den-fehler, kundengespraech]
 prompt_context: "Vergleich REST, GraphQL, RPC: Over- und Underfetching, ein Endpunkt, Fehler mit Status 200, HTTP-Caching, N+1, Tiefen- und Kostenlimit, Introspection, Autorisierung je Feld, Supabase rpc und pg_graphql (bei neuen Projekten aus), OpenAPI, Versionierung"
 ---
@@ -71,6 +72,8 @@ Bei GraphQL kann eine Antwort `200` tragen und im Feld `errors` das Scheitern me
 ## Wann RPC
 
 Alles, was **mehrere Schritte zusammen** erledigen muss – Platz prüfen, anmelden, Zähler erhöhen – gehört in **eine** Funktion mit Transaktion. Drei REST-Aufrufe aus dem Browser können nach dem zweiten abbrechen oder sich mit anderen Personen überholen.
+
+Eine Transaktion allein verhindert noch keine Überbuchung: Die Funktion sperrt zuerst die Kurszeile (`select … for update`), damit zwei gleichzeitige Anmeldungen nacheinander prüfen.
 
 :::gem Funktion als Schranke
 Statt Schreibrechte auf Tabellen zu geben, erlaubst du nur den Aufruf der Funktion, die alle Regeln prüft. Aber Vorsicht: Eine Funktion mit `security definer` läuft mit den Rechten ihrer Besitzerin und umgeht Zeilenregeln – dann muss sie **selbst** prüfen, wer aufruft.

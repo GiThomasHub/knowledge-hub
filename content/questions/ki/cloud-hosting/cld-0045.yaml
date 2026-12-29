@@ -11,14 +11,14 @@ options:
 - Der Browser liest den Zähler, prüft ihn und schreibt danach in drei Aufrufen
 - Eine GraphQL-Abfrage holt Kurs und Anmeldungen, der Browser entscheidet dann
 - Eine Datenbankfunktion prüft und trägt in einer Transaktion ein, Aufruf per RPC
-- Die App lässt alle Anmeldungen zu und entfernt Überzählige am nächsten Morgen
+- Die App lässt zuerst alle Anmeldungen zu und entfernt Überzählige am nächsten Morgen
 answer:
 - 2
 explanation: Prüfen, eintragen und zählen müssen zusammen gelingen oder zusammen scheitern. Eine Datenbankfunktion
-  mit Transaktion, die per RPC aufgerufen wird und den Platz sperrt, leistet das. Mehrere Aufrufe aus dem Browser
+  mit Transaktion, die die Kurszeile sperrt und per RPC aufgerufen wird, leistet das. Mehrere Aufrufe aus dem Browser
   können abbrechen oder sich überholen, und GraphQL allein macht daraus keine Transaktion mit Regeln.
 source: cloud-hosting/rest-graphql-rpc#wann-rpc
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

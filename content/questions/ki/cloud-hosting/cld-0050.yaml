@@ -18,7 +18,7 @@ explanation: Erlaubte Typen als Liste, eine Grössengrenze und ein neu erzeugter
   Nur die Endung zu kontrollieren genügt nicht, denn sie lässt sich beliebig ändern – der Inhalt muss mitgeprüft
   werden.
 source: cloud-hosting/dateien-und-storage#uploads-pruefen
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

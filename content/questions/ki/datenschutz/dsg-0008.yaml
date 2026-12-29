@@ -17,7 +17,7 @@ explanation: Das Feld blendet die Daten aus, entfernt sie aber nicht. Als Papier
   Ordnung, wenn danach wirklich gelöscht oder anonymisiert wird. Weder Sichtbarkeit noch Verschlüsselung ersetzen
   das Löschen, und ein Index ändert nur die Geschwindigkeit.
 source: datenschutz/datenschutz-ins-system#das-loeschkonzept
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

@@ -16,7 +16,7 @@ explanation: 'Reicht eine Minute, genügt Nachfragen in diesem Abstand: keine da
   keine Behandlung von Abbrüchen. WebSockets und Broadcast funktionieren auch, bringen aber Aufwand ohne Nutzen.
   Nachfragen mehrmals pro Sekunde erzeugt unnötige Last.'
 source: cloud-hosting/echtzeit#drei-techniken
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

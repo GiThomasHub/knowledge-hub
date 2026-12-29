@@ -15,9 +15,9 @@ answer:
 - 0
 explanation: Der Transaction-Modus des Poolers ist für viele kurzlebige Verbindungen gedacht; Prepared Statements
   muss man dort abschalten. Die direkte Verbindung und der Session-Modus halten je Aufrufer eine Verbindung länger
-  belegt, und eine Lesekopie löst das Verbindungsproblem beim Schreiben nicht.
+  belegt, und eine Lesekopie nimmt gar keine Schreibzugriffe an.
 source: skalierung/datenbank-und-backend-skalieren#stufe-2-verbindungen-buendeln
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

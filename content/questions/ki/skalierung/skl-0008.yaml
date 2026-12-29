@@ -8,7 +8,7 @@ situation: 'Seit eine Lesekopie im Einsatz ist, melden Nutzende: «Ich speichere
   der alte Name da. Nach dem Neuladen stimmt es.»'
 question: Welche Änderung behebt die Ursache?
 options:
-- Eine zweite Lesekopie anlegen, damit sich die Abfragen besser verteilen
+- Eine zweite Lesekopie anlegen, damit sich die Abfragen besser auf beide verteilen
 - Die Antwort fünf Minuten im CDN speichern, damit sie stabil bleibt
 - Auf der Tabelle einen zusätzlichen Index für die Profilabfrage anlegen
 - Eigene, eben gespeicherte Daten vom Hauptserver statt von der Kopie lesen
@@ -18,7 +18,7 @@ explanation: Die Lesekopie wird asynchron nachgeführt und hinkt leicht hinterhe
   liest man darum vom Hauptserver. Mehr Kopien, ein längerer Cache oder ein Index ändern die Verzögerung der Nachführung
   nicht.
 source: skalierung/datenbank-und-backend-skalieren#stufe-4-lesekopien
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

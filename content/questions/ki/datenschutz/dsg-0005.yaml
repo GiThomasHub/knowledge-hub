@@ -7,7 +7,7 @@ type: single
 question: Eine Kundin verlangt die Löschung ihres Kontos. Es gibt Rechnungen aus dem letzten Jahr. Was ist richtig?
 options:
 - Alle Angaben samt Rechnungen noch am selben Tag endgültig entfernen
-- Nichts löschen, weil die Rechnungen am Konto der Kundin hängen
+- Vorerst nichts löschen, weil sämtliche Rechnungen am Konto der Kundin hängen
 - Das Konto ausblenden und sämtliche Daten unverändert weiterführen
 - Profil löschen, Rechnungen getrennt und mit beschränktem Zugriff behalten
 answer:
@@ -16,7 +16,7 @@ explanation: Was für den Zweck nicht mehr nötig ist, wird gelöscht. Buchungsb
   zehn Jahre aufbewahrt werden; sie bleiben getrennt und mit beschränktem Zugriff. Alles zu behalten verletzt die
   Verhältnismässigkeit, alles zu löschen die Aufbewahrungspflicht. Ein Ausblenden entfernt nichts.
 source: datenschutz/pflichten-in-der-app#5-loeschen-und-aufbewahren
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

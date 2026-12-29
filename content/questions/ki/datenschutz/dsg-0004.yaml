@@ -14,10 +14,10 @@ options:
 answer:
 - 1
 explanation: Die Auskunft ist in der Regel innert 30 Tagen und kostenlos zu erteilen – aber an die richtige Person.
-  Ohne Identitätsprüfung kann die Antwort selbst zur Datenschutzverletzung werden. Ignorieren oder eine Gebühr verlangen
-  geht nicht, und sofort alles zu senden, ist riskant.
+  Ohne Identitätsprüfung kann die Antwort selbst zur Datenschutzverletzung werden. Ignorieren geht nicht, ein Beitrag
+  ist nur ausnahmsweise bei unverhältnismässigem Aufwand zulässig, und sofort alles zu senden, ist riskant.
 source: datenschutz/pflichten-in-der-app#4-auskunft-und-herausgabe
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

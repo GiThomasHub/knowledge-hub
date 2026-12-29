@@ -15,7 +15,7 @@ answer:
 explanation: 'Gezählt wird eine Nachricht für das Senden und je eine pro Gerät, das sie empfängt: 1 + 50 = 51. Darum
   wächst der Verbrauch mit der Zahl der Zuhörenden, nicht nur mit der Zahl der Meldungen.'
 source: cloud-hosting/echtzeit#grenzen-und-kosten-stand-29-12-2026
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

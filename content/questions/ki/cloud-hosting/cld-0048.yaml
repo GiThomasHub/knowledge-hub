@@ -8,7 +8,7 @@ question: Nutzende laden Lohnabrechnungen hoch, die nur sie selbst sehen dürfen
 options:
 - Öffentlicher Bucket mit langen, zufälligen Dateinamen
 - Privater Bucket mit Policies je Person und kurzen signierten Adressen
-- Öffentlicher Bucket, dessen Adresse nur in der App angezeigt wird
+- Öffentlicher Bucket, dessen Adressen ausschliesslich in der eigenen App angezeigt werden
 - Als Text kodiert in einer Tabelle ohne Zugriffsregeln
 answer:
 - 1
@@ -16,7 +16,7 @@ explanation: Vertrauliches gehört in einen privaten Bucket, mit Policies je Per
   signierten Adressen. Ein öffentlicher Bucket ist für alle mit der Adresse lesbar, zufällige Namen ändern daran
   nichts, und Dateien in der Datenbank blähen diese auf, ohne die Rechte zu regeln.
 source: cloud-hosting/dateien-und-storage#oeffentlich-oder-privat
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

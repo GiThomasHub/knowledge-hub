@@ -17,7 +17,7 @@ explanation: no-cache erlaubt das Speichern, verlangt aber vor jeder Nutzung ein
   gemeinsame Caches. private verbietet gerade das Speichern im CDN, und Cloudflare speichert HTML und JSON ohne
   eigene Regel nicht.
 source: skalierung/caching-und-cdn#cache-control-die-anweisung-an-alle-speicher
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session
