@@ -1,0 +1,15 @@
+id: skalierung
+title: Leistung und Skalierung
+icon: 📈
+volatility: hoch
+prerequisites:
+- datenbanken
+- cloud-hosting
+- betrieb
+summary: Warum eine App langsam wird, Caching und CDN, Datenbank und Backend skalieren, Lasttests und Kapazität planen.
+goals:
+  L1: Erklärt, wo eine App Zeit verliert, und unterscheidet Latenz, Durchsatz, vertikale und horizontale Skalierung.
+  L2: Setzt Browser-Cache und CDN richtig ein, ohne persönliche Daten zwischenzuspeichern.
+  L3: Findet den Engpass und skaliert Datenbank und Backend in der richtigen Reihenfolge.
+  L4: Schätzt Last, plant Lasttests und berät zu Kapazität und Kosten.
+sources: Offizielle Dokumentation von MDN, Cloudflare, Supabase, PostgreSQL, Grafana k6 und OWASP (geprüft 29.12.2026)

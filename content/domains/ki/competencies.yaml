@@ -646,3 +646,63 @@
   level: L4
   can_do: Plant den Betrieb für einen Kunden mit Störungsablauf, Wiederherstellungszielen, Meldepflichten, Zuständigkeiten und Kosten.
   min_questions: 2
+- id: ki-dsg-01
+  topic: datenschutz
+  level: L1
+  can_do: Erklärt, was Personendaten sind, wer verantwortlich ist und welche Grundsätze gelten.
+  min_questions: 3
+- id: ki-dsg-02
+  topic: datenschutz
+  level: L2
+  can_do: 'Erfüllt die Pflichten in einer eigenen App: Information, Verträge, Verzeichnis, Auskunft und Löschen.'
+  min_questions: 3
+- id: ki-dsg-03
+  topic: datenschutz
+  level: L3
+  can_do: 'Baut Datenschutz in Datenmodell und Betrieb ein: Datensparsamkeit, Löschkonzept, Protokoll und Folgenabschätzung.'
+  min_questions: 3
+- id: ki-dsg-04
+  topic: datenschutz
+  level: L4
+  can_do: Berät Kunden zu revDSG und DSGVO, Rollen, Meldewegen und Restrisiko.
+  min_questions: 2
+- id: ki-skl-01
+  topic: skalierung
+  level: L1
+  can_do: Erklärt, wo eine App Zeit verliert, und unterscheidet Latenz, Durchsatz, vertikale und horizontale Skalierung.
+  min_questions: 3
+- id: ki-skl-02
+  topic: skalierung
+  level: L2
+  can_do: Setzt Browser-Cache und CDN richtig ein, ohne persönliche Daten zwischenzuspeichern.
+  min_questions: 3
+- id: ki-skl-03
+  topic: skalierung
+  level: L3
+  can_do: Findet den Engpass und skaliert Datenbank und Backend in der richtigen Reihenfolge.
+  min_questions: 3
+- id: ki-skl-04
+  topic: skalierung
+  level: L4
+  can_do: Schätzt Last, plant Lasttests und berät zu Kapazität und Kosten.
+  min_questions: 2
+- id: ki-cld-11
+  topic: cloud-hosting
+  level: L2
+  can_do: 'Erklärt HTTP und REST und ruft eine API korrekt ab, inklusive Statuscodes, Anmeldung und seitenweisem Laden.'
+  min_questions: 3
+- id: ki-cld-12
+  topic: cloud-hosting
+  level: L3
+  can_do: 'Wählt begründet zwischen REST, GraphQL und RPC und sichert die gewählte Schnittstelle ab.'
+  min_questions: 3
+- id: ki-cld-13
+  topic: cloud-hosting
+  level: L2
+  can_do: 'Speichert Dateien in einem Objektspeicher mit passenden Zugriffsregeln, Prüfung und Sicherung.'
+  min_questions: 3
+- id: ki-cld-14
+  topic: cloud-hosting
+  level: L3
+  can_do: 'Wählt zwischen Nachfragen, Server-Sent Events und WebSockets und baut Echtzeit sicher und kostenbewusst.'
+  min_questions: 3
