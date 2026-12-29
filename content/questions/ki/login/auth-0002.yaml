@@ -1,0 +1,22 @@
+id: auth-0002
+topic: login
+competencies:
+- ki-auth-01
+level: L1
+type: single
+question: Warum gilt ein Passkey als phishing-resistent?
+options:
+- Er ist an die Domain gebunden und wirkt auf Nachbauten nicht
+- Er wird bei jeder Anmeldung als neuer Code per SMS zugestellt
+- Er ist so lang, dass ihn auf keiner Seite jemand erraten kann
+- Er übermittelt den Fingerabdruck zur Kontrolle an den Dienst
+answer:
+- 0
+explanation: Der Passkey ist an die Domain des Dienstes gebunden und funktioniert auf einer nachgebauten Seite nicht.
+  Er ist kein Code per SMS und kein langes Passwort, und der Fingerabdruck entsperrt nur das Gerät – er wird nicht
+  an den Dienst geschickt.
+source: login/wer-bist-du#passkeys
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

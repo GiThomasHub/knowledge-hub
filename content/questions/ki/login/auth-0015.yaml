@@ -1,0 +1,32 @@
+id: auth-0015
+topic: login
+competencies:
+- ki-auth-04
+level: L4
+type: case
+situation: Ein Treuhandbüro in St. Gallen mit 12 Mitarbeitenden (Microsoft 365) will ein Portal, in dem rund 300
+  Kundinnen und Kunden Belege hochladen. Die Belege enthalten Lohn- und Bankdaten.
+question: Erarbeite eine Login-Empfehlung mit Begründung, Datenschutz, Kosten und Ausstieg.
+model_answer: 'Mitarbeitende: Anmeldung über Entra ID (eine App-Registrierung für den eigenen Mandanten), MFA über
+  die bestehende Richtlinie, Austritt sperrt auch das Portal. Kundschaft: Login des Backends (z. B. Supabase Auth,
+  Region Zürich) mit E-Mail-Code oder Passkey plus zweitem Faktor; eigener SMTP-Versand mit SPF, DKIM, DMARC. Zugriff:
+  Jede Person sieht nur ihr eigenes Dossier (Row Level Security und eigene Policies für Dateien), Test mit zwei
+  Konten. Datenschutz: Vertrag zur Auftragsbearbeitung, Datenort und Zugriffe aus dem Ausland prüfen, Berufs- und
+  Geschäftsgeheimnisse rechtlich klären, Information und Löschfristen. Kosten: Bei 312 Konten genügt mengenmässig
+  ein kleiner Plan; wegen Backups und ohne Pausieren Bezahlplan (Supabase Pro ab USD 25, rund CHF 22 pro Monat)
+  plus Mailversand. Ausstieg: Nutzer-IDs behalten, Export der Passwort-Hashes prüfen, Dump regelmässig einspielen.'
+rubric:
+- Trennt Mitarbeitende (Entra ID) und Kundschaft und begründet das
+- Verlangt MFA und plant Wiederherstellung und Mailversand
+- Setzt Zugriffsrechte für Daten und Dateien durch und testet sie
+- 'Behandelt revDSG: Vertrag, Datenort, Information, Löschung'
+- Nennt Kosten in CHF und einen Weg zum Ausstieg
+explanation: 'Eine gute Antwort trennt die zwei Kundschaften: Mitarbeitende melden sich mit Entra ID an, Kundinnen
+  und Kunden über den Login des Backends oder einen Login-Dienst, verlangt MFA wegen der heiklen Belege, plant Wiederherstellung
+  und Mailversand, regelt die Zugriffsrechte in der Datenbank, prüft Vertrag und Datenort nach revDSG, nennt Kosten
+  in CHF und hält fest, wie die Konten beim Wechsel mitgehen.'
+source: login/login-beraten#drei-kundschaften-drei-antworten
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

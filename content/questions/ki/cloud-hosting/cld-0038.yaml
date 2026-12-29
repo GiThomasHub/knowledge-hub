@@ -1,0 +1,25 @@
+id: cld-0038
+topic: cloud-hosting
+competencies:
+- ki-cld-10
+level: L3
+type: scenario
+situation: Du betreust drei kleine Kunden-Apps mit echten Personendaten. Der Gratisplan von Supabase erlaubt zwei
+  aktive Projekte.
+question: Was empfiehlst du?
+options:
+- Eine zweite Gratis-Organisation anlegen und das dritte Projekt dort führen
+- Alle drei Kunden in ein Gratisprojekt legen und nach Schema trennen
+- Die Projekte abwechselnd pausieren, sodass stets nur zwei aktiv sind
+- Auf Supabase Pro wechseln und die Kosten den Kunden weiterverrechnen
+answer:
+- 3
+explanation: 'Echte Kundendaten brauchen Backups und dürfen nicht pausieren, also ein Bezahlplan: Supabase Pro kostet
+  für drei kleine Projekte rund USD 45 (25 + 2 × 10). Eine zweite Gratis-Organisation bringt keinen Platz, weil
+  die Grenze über alle Organisationen zählt; ein gemeinsames Gratisprojekt koppelt Konten, Schlüssel und Ausfälle
+  aller Kunden; abwechselndes Pausieren legt Kunden-Apps still.'
+source: cloud-hosting/backend-anbieter#was-kosten-3-oder-6-projekte
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

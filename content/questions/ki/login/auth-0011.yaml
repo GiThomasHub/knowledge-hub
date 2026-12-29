@@ -1,0 +1,25 @@
+id: auth-0011
+topic: login
+competencies:
+- ki-auth-03
+level: L3
+type: multi
+question: Eine Policy soll Mitgliedschaften über eine security-definer-Funktion nachschlagen. Was gehört dazu?
+options:
+- Die Rolle aus user_metadata lesen, das spart eine eigene Tabelle
+- Die Funktion in ein Schema legen, das die API nicht freigibt
+- Den search_path leer setzen und Tabellennamen voll ausschreiben
+- Das Ausführungsrecht auch anonymen Anfragen offen lassen
+- Das Ergebnis mit auth.uid() auf die anfragende Person begrenzen
+answer:
+- 1
+- 2
+- 4
+explanation: Die Funktion läuft mit den Rechten ihres Besitzers. Darum gehört sie in ein nicht freigegebenes Schema,
+  mit leerem search_path und ausgeschriebenen Tabellennamen, und sie muss auf auth.uid() einschränken. user_metadata
+  kann die Person selbst ändern, und ein Ausführungsrecht für anonyme Anfragen öffnet die Funktion unnötig.
+source: login/zugriffsrechte-bauen#rollen-und-mandanten
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

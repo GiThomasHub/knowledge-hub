@@ -1,0 +1,24 @@
+id: auth-0014
+topic: login
+competencies:
+- ki-auth-04
+level: L4
+type: scenario
+situation: Ein Kunde nutzt Auth0 im Gratisplan mit 4’000 Konten und will zu Supabase wechseln. Niemand soll sein
+  Passwort neu setzen müssen.
+question: Was klärst du als Erstes?
+options:
+- Ob eine CSV-Liste der E-Mail-Adressen reicht, damit Passwörter weiter gelten
+- Ob sich die Passwörter beim nächsten Login aus dem Token lesen lassen
+- Ob Auth0 die Passwort-Hashes im aktuellen Gratisplan überhaupt herausgibt
+- Ob Supabase fremde Hashes ablehnt und der Umzug deshalb ausfallen muss
+answer:
+- 2
+explanation: Supabase nimmt bcrypt- und Argon2-Hashes an, Auth0 gibt Hashes aber nur auf Anfrage beim Support heraus
+  und nicht im Gratisplan. Zu klären ist also, ob ein Bezahlplan für den Export nötig ist oder ob ein Passwort-Reset
+  eingeplant wird. Aus einer E-Mail-Liste entstehen keine Passwörter, und aus Tokens lassen sie sich nicht auslesen.
+source: login/login-beraten#ausstieg-bekommst-du-die-konten-wieder-heraus
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

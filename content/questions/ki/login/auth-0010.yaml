@@ -1,0 +1,23 @@
+id: auth-0010
+topic: login
+competencies:
+- ki-auth-03
+level: L3
+type: single
+question: Im Test ändert Konto B eine Zeile von Firma A per update. Die Datenbank meldet keinen Fehler. Was folgt
+  daraus?
+options:
+- Die Policy ist wirkungslos, denn sonst wäre der Befehl abgebrochen
+- Die Policy wirkt sicher, weil der Befehl ohne Absturz durchlief
+- Der Test ist ungültig, weil update stets einen Fehler melden müsste
+- 'Noch nichts: Zu prüfen ist, ob die Zielzeile unverändert blieb'
+answer:
+- 3
+explanation: Ein update, das die using-Bedingung ausschliesst, trifft 0 Zeilen und meldet keinen Fehler. Fehlende
+  Fehlermeldung beweist also weder, dass die Policy wirkt, noch dass sie versagt. Erst die Kontrolle der Zielzeile
+  (oder returning) zeigt, ob etwas geändert wurde.
+source: login/zugriffsrechte-bauen#beweisen-statt-glauben
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

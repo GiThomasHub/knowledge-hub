@@ -1,0 +1,20 @@
+id: auth-0008
+topic: login
+competencies:
+- ki-auth-02
+level: L2
+type: true_false
+question: Eine strenge CORS-Einstellung verhindert, dass jemand die API mit einem eigenen Skript oder mit curl aufruft.
+options:
+- Richtig
+- Falsch
+answer:
+- 1
+explanation: 'Falsch. CORS ist eine Regel, die der Browser durchsetzt: Sie bestimmt, welche fremden Herkünfte eine
+  Antwort lesen dürfen. Ein Skript oder curl ist davon nicht betroffen. Wer was darf, muss der Server bzw. die Datenbank
+  prüfen.'
+source: login/sessions-und-tokens#cors-oft-falsch-verstanden
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session
