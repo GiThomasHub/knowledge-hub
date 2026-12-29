@@ -1,0 +1,15 @@
+id: betrieb
+title: Betrieb
+icon: 🛠️
+volatility: hoch
+prerequisites:
+- cloud-hosting
+- git-github
+- datenbanken
+summary: 'Was nach dem Livegang kommt: Test- und Produktivumgebung, Ausliefern ohne Handarbeit, Logs, Überwachung, Alarme, Störungen und wer wofür zuständig ist.'
+goals:
+  L1: Erklärt, was zum Betrieb einer App gehört, und unterscheidet Entwicklung, Test und Produktion.
+  L2: Richtet Test- und Produktivumgebung ein und liefert Migrationen und Server-Code automatisiert und mit Rückweg aus.
+  L3: Baut Überwachung, Logs und Alarme auf, die Ausfälle melden, ohne Geheimnisse oder unnötige Personendaten zu protokollieren.
+  L4: Plant den Betrieb für einen Kunden mit Störungsablauf, Wiederherstellungszielen, Meldepflichten, Zuständigkeiten und Kosten.
+sources: Offizielle Dokumentation von Supabase, GitHub, OWASP, Google SRE, UptimeRobot, Sentry, Fedlex, EDÖB und BACS (geprüft 29.12.2026)

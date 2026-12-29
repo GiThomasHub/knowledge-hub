@@ -626,3 +626,23 @@
   level: L3
   can_do: Vergleicht Backend-Anbieter nach Datenbankart, Login, Funktionen, Gratisgrenzen, Kosten bei mehreren Projekten und Ausstieg und begründet, wann sich Bezahlen lohnt.
   min_questions: 3
+- id: ki-ops-01
+  topic: betrieb
+  level: L1
+  can_do: Erklärt, was zum Betrieb einer App gehört, und unterscheidet Entwicklung, Test und Produktion.
+  min_questions: 3
+- id: ki-ops-02
+  topic: betrieb
+  level: L2
+  can_do: Richtet Test- und Produktivumgebung ein und liefert Migrationen und Server-Code automatisiert und mit Rückweg aus.
+  min_questions: 3
+- id: ki-ops-03
+  topic: betrieb
+  level: L3
+  can_do: Baut Überwachung, Logs und Alarme auf, die Ausfälle melden, ohne Geheimnisse oder unnötige Personendaten zu protokollieren.
+  min_questions: 3
+- id: ki-ops-04
+  topic: betrieb
+  level: L4
+  can_do: Plant den Betrieb für einen Kunden mit Störungsablauf, Wiederherstellungszielen, Meldepflichten, Zuständigkeiten und Kosten.
+  min_questions: 2
