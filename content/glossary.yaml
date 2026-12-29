@@ -644,3 +644,66 @@
   aliases: [PAT, Fine-grained Token, GitHub-Token]
   definition: Zeichenfolge, mit der ein Programm im Namen einer Person bei GitHub anfragt. Fine-grained Tokens gelten nur für ausgewählte Repos und einzeln erlaubte Berechtigungen.
   lesson: git-github/github-token
+- term: Authentifizierung
+  aliases: [Authentication, AuthN]
+  definition: "Die Prüfung, wer jemand ist, zum Beispiel mit Passwort oder Passkey."
+  lesson: login/wer-bist-du#zwei-fragen-die-oft-verwechselt-werden
+- term: Autorisierung
+  aliases: [Authorization, AuthZ]
+  definition: "Die Prüfung, was eine angemeldete Person darf. Sie gehört zu jeder einzelnen Anfrage."
+  lesson: login/wer-bist-du#zwei-fragen-die-oft-verwechselt-werden
+- term: OAuth
+  aliases: [OAuth 2.0]
+  definition: "Standard, mit dem eine App begrenzten Zugriff auf Daten bei einem anderen Dienst erhält, ohne dessen Passwort zu kennen."
+  lesson: login/wer-bist-du#anmelden-mit-google-oder-microsoft
+- term: OpenID Connect
+  aliases: [OIDC]
+  definition: "Aufsatz auf OAuth 2.0 für die Anmeldung: Ein ID Token sagt verlässlich, wer sich angemeldet hat."
+  lesson: login/wer-bist-du#anmelden-mit-google-oder-microsoft
+- term: SSO
+  aliases: [Single Sign-on, Single Sign-On]
+  definition: "Einmal mit einem zentralen Konto anmelden und damit mehrere Anwendungen nutzen."
+  lesson: login/login-beraten#sso-fuer-firmenkunden
+- term: Passkey
+  aliases: [Passkeys]
+  definition: "Anmeldung mit einem Schlüsselpaar statt Passwort, an die Domain gebunden und darum phishing-resistent."
+  lesson: login/wer-bist-du#passkeys
+- term: MFA
+  aliases: [Mehr-Faktor-Anmeldung, Zwei-Faktor-Anmeldung, 2FA]
+  definition: "Anmeldung mit mindestens zwei verschiedenen Arten von Nachweis (wissen, haben, sein)."
+  lesson: login/wer-bist-du#mehr-faktor-anmeldung-mfa
+- term: Session
+  aliases: [Sitzung im Login]
+  definition: "Die Zeit, in der eine Person angemeldet ist; meist getragen von Access und Refresh Token oder einem Cookie."
+  lesson: login/sessions-und-tokens#was-nach-dem-login-passiert
+- term: Refresh Token
+  definition: "Einmal verwendbarer Schein, mit dem die App ein neues Access Token holt, ohne dass man sich neu anmeldet."
+  lesson: login/sessions-und-tokens#was-nach-dem-login-passiert
+- term: CSRF
+  aliases: [Cross-Site Request Forgery]
+  definition: "Angriff, bei dem eine fremde Seite im Browser eines angemeldeten Nutzers eine Anfrage auslöst, die das Cookie automatisch mitschickt."
+  lesson: login/sessions-und-tokens#wo-der-ausweis-liegt
+- term: CORS
+  aliases: [Cross-Origin Resource Sharing]
+  definition: "Browser-Regel dafür, welche fremden Herkünfte eine Serverantwort lesen dürfen. Keine Zugriffskontrolle für den Server."
+  lesson: login/sessions-und-tokens#cors-oft-falsch-verstanden
+- term: PKCE
+  aliases: [Proof Key for Code Exchange]
+  definition: "Zusatz zum OAuth-Code-Flow: Der Code lässt sich nur mit einem Geheimnis einlösen, das die startende App erzeugt hat."
+  lesson: login/sessions-und-tokens#anmeldung-ueber-weiterleitung-pkce-und-ruecksprung
+- term: Mandantenfähigkeit
+  aliases: [mandantenfähig, Multi-Tenancy]
+  definition: "Eine Anwendung bedient mehrere Kunden aus einer gemeinsamen Installation, ohne dass sie gegenseitig ihre Daten sehen."
+  lesson: login/zugriffsrechte-bauen#rollen-und-mandanten
+- term: Secret Key
+  aliases: [service_role]
+  definition: "Geheimer Server-Schlüssel von Supabase (sb_secret_…). Er umgeht Row Level Security und gehört nie in den Browser."
+  lesson: cloud-hosting/supabase-und-firebase
+- term: Monatlich aktive Nutzer
+  aliases: [MAU]
+  definition: "Anzahl verschiedener Personen, die sich in einem Monat anmelden oder ihre Session erneuern; übliche Abrechnungsgrösse bei Login-Diensten."
+  lesson: login/login-beraten#die-anbieter
+- term: Hash
+  aliases: [Passwort-Hash]
+  definition: "Aus einem Wert berechneter Fingerabdruck, der sich nicht zurückrechnen lässt. Passwörter werden nur so gespeichert, mit langsamen Verfahren wie Argon2id oder bcrypt."
+  lesson: login/wer-bist-du#passwoerter-die-regeln-haben-sich-geaendert

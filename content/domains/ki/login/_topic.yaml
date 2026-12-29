@@ -1,0 +1,14 @@
+id: login
+title: Login und Zugriffsrechte
+icon: 🔐
+volatility: hoch
+prerequisites:
+- datenbanken
+- cloud-hosting
+summary: Wie Anmeldung, Sessions, Tokens und Zugriffsrechte funktionieren, wie du sie sicher baust und welche Login-Lösung zu welchem Projekt passt.
+goals:
+  L1: Unterscheidet Authentifizierung und Autorisierung und erklärt Passwort, E-Mail-Link, Anmeldung über Google oder Microsoft, Passkey und Mehr-Faktor-Anmeldung mit ihren Stärken und Schwächen.
+  L2: 'Richtet Anmeldung und Sessions sicher ein: erklärt Access- und Refresh-Token, wählt den Speicherort, ordnet XSS, CSRF und CORS richtig ein und konfiguriert Rücksprung-Adressen und Mailversand.'
+  L3: Baut Zugriffsrechte mit Row Level Security für Rollen und Mandanten, vermeidet typische Umgehungen und prüft die Regeln mit zwei Konten und Tests.
+  L4: Empfiehlt eine Login-Lösung nach SSO-Bedarf, Kosten pro Nutzer, Datenstandort, revDSG und Ausstiegsfähigkeit.
+sources: Offizielle Dokumentation von Supabase, Microsoft, Auth0, Clerk, Keycloak, PostgreSQL, OWASP, NIST, FIDO, Fedlex und EDÖB (geprüft 29.12.2026)
