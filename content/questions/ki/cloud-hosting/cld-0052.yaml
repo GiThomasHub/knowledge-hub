@@ -1,0 +1,24 @@
+id: cld-0052
+topic: cloud-hosting
+competencies:
+- ki-cld-14
+level: L3
+type: scenario
+situation: Ein Chat für Patientengruppen sendet über Kanäle wie raum:17 ohne die Einstellung private. Den öffentlichen
+  Schlüssel enthält jede ausgelieferte App.
+question: Was ist zu tun?
+options:
+- Private Kanäle einsetzen und mit RLS regeln, wer zuhören darf
+- Die Kanalnamen länger und zufälliger wählen und sie öffentlich lassen
+- Alle Nachrichten an alle senden und im Browser nach Raum filtern
+- Die Nachrichten gesammelt nur noch alle zehn Sekunden verschicken
+answer:
+- 0
+explanation: In einem öffentlichen Kanal kann mithören, wer den Namen kennt oder errät. Nötig sind private Kanäle
+  mit Regeln auf realtime.messages. Ein schwer erratbarer Name ist kein Geheimnis, Filtern im Browser kommt zu spät,
+  und seltener senden ändert die Berechtigung nicht.
+source: cloud-hosting/echtzeit#supabase-realtime
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

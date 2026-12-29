@@ -1,0 +1,23 @@
+id: dsg-0001
+topic: datenschutz
+competencies:
+- ki-dsg-01
+level: L1
+type: single
+question: Eine Tabelle enthält nur Kundennummern und Bestellungen. Die Zuordnung zu den Namen liegt in einer zweiten
+  Tabelle. Was gilt für die erste Tabelle?
+options:
+- Sie ist anonym, weil darin an keiner Stelle ein Name vorkommt
+- Sie fällt nicht unter das Gesetz, weil sie nur Käufe erfasst
+- Sie enthält Personendaten, weil die Zuordnung möglich bleibt
+- Sie zählt erst dazu, wenn beide Tabellen zusammengelegt werden
+answer:
+- 2
+explanation: Die Angaben lassen sich über die zweite Tabelle einer Person zuordnen. Sie sind pseudonym und bleiben
+  Personendaten. Anonym wären sie erst, wenn niemand sie mit vernünftigem Aufwand mehr zuordnen könnte. Ob Namen
+  in derselben Tabelle stehen oder wo die Tabellen liegen, ändert daran nichts.
+source: datenschutz/was-datenschutz-verlangt#was-geschuetzt-ist
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

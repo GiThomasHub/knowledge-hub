@@ -1,0 +1,23 @@
+id: skl-0006
+topic: skalierung
+competencies:
+- ki-skl-02
+level: L2
+type: multi
+question: Welche Aussagen zum Caching stimmen?
+options:
+- private erlaubt dem CDN, die Antwort für alle abzulegen
+- no-cache erlaubt das Speichern, verlangt aber eine Nachfrage
+- Cloudflare speichert HTML und JSON ohne eigene Regel
+- s-maxage gilt für gemeinsame Caches wie ein CDN
+answer:
+- 1
+- 3
+explanation: no-cache erlaubt das Speichern, verlangt aber vor jeder Nutzung eine Nachfrage. s-maxage gilt nur für
+  gemeinsame Caches. private verbietet gerade das Speichern im CDN, und Cloudflare speichert HTML und JSON ohne
+  eigene Regel nicht.
+source: skalierung/caching-und-cdn#cache-control-die-anweisung-an-alle-speicher
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

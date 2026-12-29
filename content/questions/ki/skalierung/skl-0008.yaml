@@ -1,0 +1,24 @@
+id: skl-0008
+topic: skalierung
+competencies:
+- ki-skl-03
+level: L3
+type: scenario
+situation: 'Seit eine Lesekopie im Einsatz ist, melden Nutzende: «Ich speichere mein Profil, und danach steht wieder
+  der alte Name da. Nach dem Neuladen stimmt es.»'
+question: Welche Änderung behebt die Ursache?
+options:
+- Eine zweite Lesekopie anlegen, damit sich die Abfragen besser verteilen
+- Die Antwort fünf Minuten im CDN speichern, damit sie stabil bleibt
+- Auf der Tabelle einen zusätzlichen Index für die Profilabfrage anlegen
+- Eigene, eben gespeicherte Daten vom Hauptserver statt von der Kopie lesen
+answer:
+- 3
+explanation: Die Lesekopie wird asynchron nachgeführt und hinkt leicht hinterher. Eben geschriebene eigene Daten
+  liest man darum vom Hauptserver. Mehr Kopien, ein längerer Cache oder ein Index ändern die Verzögerung der Nachführung
+  nicht.
+source: skalierung/datenbank-und-backend-skalieren#stufe-4-lesekopien
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

@@ -1,0 +1,24 @@
+id: dsg-0012
+topic: datenschutz
+competencies:
+- ki-dsg-04
+level: L4
+type: scenario
+situation: 'Ein Geschäftsführer sagt: «Datenschutz ist ein Firmenrisiko. Mich persönlich kann nach Schweizer Recht
+  nichts treffen, oder?»'
+question: Welche Antwort ist richtig?
+options:
+- Nein, Bussen nach DSG zahlt in jedem Fall nur die Firma aus ihrer Kasse
+- Nein, mit einem Dienstleister geht die ganze Verantwortung an diesen über
+- Ja, schon jede leichte Unachtsamkeit wird mit mehreren Millionen bestraft
+- Ja, bei vorsätzlichen Verstössen kann die Busse dich persönlich treffen
+answer:
+- 3
+explanation: Die Schweizer Strafbestimmungen treffen in erster Linie die verantwortliche natürliche Person und setzen
+  Vorsatz voraus. Das unterscheidet sie von der DSGVO mit Bussen gegen Unternehmen. Eine Versicherung oder die Vergabe
+  an einen Dienstleister hebt die eigene Verantwortung nicht auf.
+source: datenschutz/datenschutz-beraten#die-praktischen-unterschiede
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

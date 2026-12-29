@@ -1,0 +1,23 @@
+id: cld-0043
+topic: cloud-hosting
+competencies:
+- ki-cld-11
+level: L2
+type: multi
+question: Welche HTTP-Methoden sind idempotent, wirken also bei Wiederholung wie einmal?
+options:
+- POST
+- PUT
+- GET
+- DELETE
+answer:
+- 1
+- 2
+- 3
+explanation: 'PUT, GET und DELETE sind idempotent. POST ist es nicht: Ein zweites Senden kann einen zweiten Eintrag
+  anlegen, darum braucht ein Wiederholen Schutz vor Doppelten.'
+source: cloud-hosting/api-und-rest#die-methoden
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

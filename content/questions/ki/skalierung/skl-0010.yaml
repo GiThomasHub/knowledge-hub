@@ -1,0 +1,24 @@
+id: skl-0010
+topic: skalierung
+competencies:
+- ki-skl-04
+level: L4
+type: scenario
+situation: Die Kursanmeldung eines Sportvereins öffnet um 20.00 Uhr. Erwartet werden 900 Personen innert 10 Minuten
+  mit je 15 Anfragen. Der Spitzenfaktor wird mit 3 angenommen.
+question: Auf welche Spitzenlast legst du den Test aus?
+options:
+- Rund 2 Anfragen pro Sekunde, gleichmässig über den Abend
+- Rund 900 Anfragen pro Sekunde, eine für jede Person
+- Rund 70 Anfragen pro Sekunde, mit Spitzenfaktor gerechnet
+- Rund 13’500 Anfragen pro Sekunde, als Summe aller Aufrufe
+answer:
+- 2
+explanation: 900 Personen × 15 Anfragen = 13’500 Anfragen in 600 Sekunden, also 22,5 pro Sekunde im Durchschnitt.
+  Mit Spitzenfaktor 3 sind das rund 70 pro Sekunde. 2 pro Sekunde entspräche der Verteilung auf zwei Stunden, 900
+  verwechselt Personen mit Anfragen pro Sekunde, und 13’500 ist die Gesamtzahl.
+source: skalierung/kapazitaet-und-lasttests#last-abschaetzen
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

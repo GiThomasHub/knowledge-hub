@@ -1,0 +1,23 @@
+id: dsg-0008
+topic: datenschutz
+competencies:
+- ki-dsg-03
+level: L3
+type: single
+question: Ein Löschkonzept sieht vor, bei gekündigten Konten nur das Feld geloescht_am zu setzen. Die Daten bleiben
+  unbegrenzt. Wie beurteilst du das?
+options:
+- Genügend, weil die Einträge in der Oberfläche nicht mehr erscheinen
+- Genügend, sofern die Festplatte des Anbieters verschlüsselt ist
+- 'Ungenügend: Nach kurzer Frist braucht es echtes Löschen oder Anonymisieren'
+- Ungenügend, solange auf dem Feld geloescht_am noch kein Index angelegt ist
+answer:
+- 2
+explanation: Das Feld blendet die Daten aus, entfernt sie aber nicht. Als Papierkorb mit kurzer Frist ist das in
+  Ordnung, wenn danach wirklich gelöscht oder anonymisiert wird. Weder Sichtbarkeit noch Verschlüsselung ersetzen
+  das Löschen, und ein Index ändert nur die Geschwindigkeit.
+source: datenschutz/datenschutz-ins-system#das-loeschkonzept
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

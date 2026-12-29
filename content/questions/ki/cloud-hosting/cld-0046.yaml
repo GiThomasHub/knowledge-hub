@@ -1,0 +1,19 @@
+id: cld-0046
+topic: cloud-hosting
+competencies:
+- ki-cld-12
+level: L3
+type: true_false
+question: Eine GraphQL-Antwort mit Statuscode 200 kann trotzdem melden, dass etwas fehlgeschlagen ist.
+options:
+- Richtig
+- Falsch
+answer:
+- 0
+explanation: Richtig. GraphQL meldet Fehler häufig im Feld errors der Antwort, während der HTTP-Status 200 bleibt.
+  Eine Überwachung, die nur Statuscodes zählt, übersieht solche Fehler.
+source: cloud-hosting/rest-graphql-rpc#vergleich
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

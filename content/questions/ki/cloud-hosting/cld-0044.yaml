@@ -1,0 +1,23 @@
+id: cld-0044
+topic: cloud-hosting
+competencies:
+- ki-cld-11
+level: L2
+type: single
+question: Eine Tabelle hat 1500 Einträge. Deine Abfrage mit supabase-js liefert ohne Fehler nur 1000. Was ist die
+  richtige Lösung?
+options:
+- Seitenweise laden, mit order und range
+- Dieselbe Abfrage nach kurzer Zeit nochmals senden
+- Auf der Tabelle einen Index für alle Spalten anlegen
+- Im Browser den Secret Key statt des Publishable Key verwenden
+answer:
+- 0
+explanation: Supabase begrenzt die Zeilen pro Anfrage in der Voreinstellung auf 1000, ohne Fehler zu melden. Richtig
+  ist seitenweises Laden mit fester Sortierung. Wiederholen liefert dieselbe Grenze, ein Index ändert die Obergrenze
+  nicht, und der Secret Key im Browser wäre eine schwere Sicherheitslücke.
+source: cloud-hosting/api-und-rest#seitenweise-laden
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

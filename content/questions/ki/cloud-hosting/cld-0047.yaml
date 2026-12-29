@@ -1,0 +1,23 @@
+id: cld-0047
+topic: cloud-hosting
+competencies:
+- ki-cld-12
+level: L3
+type: multi
+question: Welche Massnahmen gehören zum Absichern einer GraphQL-Schnittstelle?
+options:
+- Tiefe und Kosten von Abfragen begrenzen
+- Nur HTTPS einschalten und sonst allen vertrauen
+- Rechte für jedes Objekt und Feld prüfen
+- Den Endpunkt unter einem schwer erratbaren Pfad anbieten
+answer:
+- 0
+- 2
+explanation: Weil der Aufrufer die Abfrage selbst zusammenstellt, braucht es Grenzen für Tiefe und Kosten sowie
+  Rechteprüfungen je Objekt und Feld. Transportverschlüsselung ist nötig, genügt aber nicht, und ein ungewöhnlicher
+  Pfad ist kein Schutz.
+source: cloud-hosting/rest-graphql-rpc#graphql-absichern
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

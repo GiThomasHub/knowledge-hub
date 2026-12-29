@@ -1,0 +1,22 @@
+id: skl-0004
+topic: skalierung
+competencies:
+- ki-skl-02
+level: L2
+type: single
+question: Die Datei app.4f9c2a.js bekommt bei jeder Änderung einen neuen Namen. Welche Kopfzeile passt?
+options:
+- 'Cache-Control: no-store'
+- 'Cache-Control: private, no-cache'
+- 'Cache-Control: public, max-age=31536000, immutable'
+- 'Cache-Control: private, max-age=0, must-revalidate, no-store'
+answer:
+- 2
+explanation: Unter diesem Namen ändert sich der Inhalt nie, darum darf er sehr lange und auch gemeinsam gespeichert
+  werden. no-store verschenkt den Nutzen, no-cache erzwingt jedes Mal eine Nachfrage, und private schliesst das
+  CDN ohne Grund aus.
+source: skalierung/caching-und-cdn#zwei-muster-die-fast-alles-abdecken
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

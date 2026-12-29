@@ -1,0 +1,23 @@
+id: dsg-0009
+topic: datenschutz
+competencies:
+- ki-dsg-03
+level: L3
+type: multi
+question: Welche Vorhaben sprechen klar für eine Datenschutz-Folgenabschätzung vor dem Bau?
+options:
+- Ein Newsletter eines Quartierladens an 50 Adressen
+- Eine Plattform mit Diagnosen vieler Patientinnen
+- Die Beitragsbuchhaltung eines kleinen Turnvereins
+- Eine Kameraauswertung über einen ganzen Bahnhofplatz
+answer:
+- 1
+- 3
+explanation: Eine Folgenabschätzung ist bei möglicherweise hohem Risiko nötig, etwa bei umfangreicher Bearbeitung
+  besonders schützenswerter Daten oder systematischer Überwachung öffentlicher Bereiche. Ein kleiner Newsletter
+  und die Beitragsbuchhaltung eines Vereins sind in der Regel kein solcher Fall.
+source: datenschutz/datenschutz-ins-system#folgenabschaetzung-wann-vorher-pruefen
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

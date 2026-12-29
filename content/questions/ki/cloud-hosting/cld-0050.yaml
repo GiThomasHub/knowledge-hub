@@ -1,0 +1,24 @@
+id: cld-0050
+topic: cloud-hosting
+competencies:
+- ki-cld-13
+level: L2
+type: multi
+question: Welche Regeln gehören zu einem sicheren Datei-Upload?
+options:
+- Nur die Dateiendung kontrollieren
+- Erlaubte Dateitypen als Liste festlegen
+- Die maximale Grösse begrenzen
+- Einen neuen Dateinamen erzeugen
+answer:
+- 1
+- 2
+- 3
+explanation: Erlaubte Typen als Liste, eine Grössengrenze und ein neu erzeugter Dateiname verringern Missbrauch.
+  Nur die Endung zu kontrollieren genügt nicht, denn sie lässt sich beliebig ändern – der Inhalt muss mitgeprüft
+  werden.
+source: cloud-hosting/dateien-und-storage#uploads-pruefen
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

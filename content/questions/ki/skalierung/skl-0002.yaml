@@ -1,0 +1,19 @@
+id: skl-0002
+topic: skalierung
+competencies:
+- ki-skl-01
+level: L1
+type: true_false
+question: 'Ein p95 von 800 Millisekunden heisst: 95 von 100 Anfragen dauern höchstens 800 Millisekunden.'
+options:
+- Richtig
+- Falsch
+answer:
+- 0
+explanation: Richtig. Das 95. Perzentil zeigt, was die grosse Mehrheit erlebt, und wird von einzelnen Ausreissern
+  weniger verzerrt als der Durchschnitt. Die übrigen 5 von 100 dauern länger.
+source: skalierung/warum-eine-app-langsam-wird#messen-vor-aendern
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

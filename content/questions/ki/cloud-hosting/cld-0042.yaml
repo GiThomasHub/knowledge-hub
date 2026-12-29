@@ -1,0 +1,21 @@
+id: cld-0042
+topic: cloud-hosting
+competencies:
+- ki-cld-11
+level: L2
+type: single
+question: Eine angemeldete Person erhält auf eine Anfrage den Statuscode 403. Was bedeutet das?
+options:
+- Das Anmeldetoken fehlt oder ist bereits abgelaufen
+- Die angefragte Adresse gibt es auf dem Server nicht
+- In kurzer Zeit kamen zu viele Anfragen von dieser Person
+- Sie ist angemeldet, darf diese Aktion aber nicht ausführen
+answer:
+- 3
+explanation: '403 heisst: Der Server weiss, wer fragt, erlaubt die Aktion aber nicht. Ein fehlendes oder abgelaufenes
+  Token führt zu 401, eine unbekannte Adresse zu 404 und zu viele Anfragen zu 429.'
+source: cloud-hosting/api-und-rest#statuscodes
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

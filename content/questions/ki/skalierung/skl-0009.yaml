@@ -1,0 +1,23 @@
+id: skl-0009
+topic: skalierung
+competencies:
+- ki-skl-03
+level: L3
+type: single
+question: Viele Edge Functions greifen direkt auf Postgres zu und erschöpfen die Verbindungen. Welcher Weg passt
+  bei Supabase?
+options:
+- Pooler im Transaction-Modus auf Port 6543, ohne Prepared Statements
+- Direkte Verbindung auf Port 5432, je Aufruf neu geöffnet und geschlossen
+- Pooler im Session-Modus auf Port 5432, je Funktion dauerhaft offen
+- Eine Lesekopie anlegen und alle Schreibzugriffe dorthin umleiten
+answer:
+- 0
+explanation: Der Transaction-Modus des Poolers ist für viele kurzlebige Verbindungen gedacht; Prepared Statements
+  muss man dort abschalten. Die direkte Verbindung und der Session-Modus halten je Aufrufer eine Verbindung länger
+  belegt, und eine Lesekopie löst das Verbindungsproblem beim Schreiben nicht.
+source: skalierung/datenbank-und-backend-skalieren#stufe-2-verbindungen-buendeln
+status: draft
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session
