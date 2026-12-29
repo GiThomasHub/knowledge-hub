@@ -28,11 +28,11 @@ Du brauchst drei Blickwinkel: **von aussen** (antwortet die App?), **von innen**
 
 ## Drei Blickwinkel
 
-| Blickwinkel | Frage | Werkzeug (Beispiel) | Gratisgrenze (Stand 29.12.2026) |
-|---|---|---|---|
-| **von aussen** | Erreichbar? | UptimeRobot | 50 Prüfungen, alle 5 Minuten |
-| **Fehler** | Was stürzt ab, wie oft? | Sentry | 5’000 Fehler im Monat, **ein** Benutzer |
-| **Protokoll** | Was geschah um 14:02? | Logs im Supabase-Dashboard | Aufbewahrung **1 Tag** (Pro: 7) |
+| Blickwinkel | Werkzeug (Beispiel) | Gratis (Stand 29.12.2026) |
+|---|---|---|
+| **von aussen:** erreichbar? | UptimeRobot | 50 Prüfungen, alle 5 Minuten |
+| **Fehler:** was stürzt ab, wie oft? | Sentry | 5’000 Fehler im Monat, **ein** Benutzer |
+| **Protokoll:** was geschah um 14:02? | Logs bei Supabase | **1 Tag** aufbewahrt (Pro: 7) |
 
 UptimeRobot nennt den Gratisplan auf der Preisseite auch für kommerzielle Projekte geeignet. Solche Bedingungen ändern sich, darum vor dem Einsatz für Kunden nachlesen. Bei Sentry wählst du beim Anlegen, ob die Daten in den **USA oder der EU** liegen; später lässt sich das nicht ändern.
 
