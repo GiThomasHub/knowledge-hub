@@ -75,8 +75,8 @@ Während der Wiederherstellung ist das Projekt **nicht erreichbar**, je grösser
 
 | Zugesagt | Erlaubter Ausfall pro Monat (730 Stunden) |
 |---|---|
-| 99 % | rund 7.3 Stunden |
-| 99,5 % | rund 3.7 Stunden |
+| 99 % | rund 7,3 Stunden |
+| 99,5 % | rund 3,7 Stunden |
 | 99,9 % | rund 44 Minuten |
 
 Der Rest bis 100 % heisst **Fehlerbudget**: So viel darf schiefgehen. Ist es aufgebraucht, wird stabilisiert statt neu gebaut.
