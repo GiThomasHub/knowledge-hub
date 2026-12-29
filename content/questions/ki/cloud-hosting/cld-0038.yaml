@@ -19,7 +19,7 @@ explanation: 'Echte Kundendaten brauchen Backups und dürfen nicht pausieren, al
   die Grenze über alle Organisationen zählt; ein gemeinsames Gratisprojekt koppelt Konten, Schlüssel und Ausfälle
   aller Kunden; abwechselndes Pausieren legt Kunden-Apps still.'
 source: cloud-hosting/backend-anbieter#was-kosten-3-oder-6-projekte
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

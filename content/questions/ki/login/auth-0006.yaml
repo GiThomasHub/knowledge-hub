@@ -9,7 +9,7 @@ situation: Bei einem Firmenkunden mit Microsoft 365 melden mehrere Personen, das
 question: Was erklärt das am besten, und was hilft?
 options:
 - Die Firma sperrt Cookies; die App sollte die Tokens im localStorage ablegen
-- Ein Mail-Filter öffnet den Link vorab; statt dessen einen Code senden
+- Ein Mail-Filter öffnet den Link vorab; stattdessen einen Code senden
 - Der Refresh Token ist verbraucht; die Session-Dauer sollte verlängert werden
 - Das Passwort ist zu kurz; die Mindestlänge sollte angehoben werden
 answer:
@@ -18,7 +18,7 @@ explanation: Sicherheitsfilter wie Safe Links öffnen Links in Mails und verbrau
   schafft ein Code zum Abtippen oder eine Zwischenseite mit Knopf. Cookies, Refresh Token oder eine längere Passwortregel
   haben mit einem schon verbrauchten Link nichts zu tun.
 source: login/sessions-und-tokens#e-mails-der-haeufigste-stolperstein
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

@@ -17,7 +17,7 @@ explanation: Zwei Faktoren müssen aus verschiedenen Arten stammen (wissen, habe
   und Sicherheitsschlüssel plus PIN verbinden Wissen und Besitz. Sicherheitsfrage oder zweites Passwort sind nochmals
   Wissen und damit kein zweiter Faktor.
 source: login/wer-bist-du#mehr-faktor-anmeldung-mfa
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

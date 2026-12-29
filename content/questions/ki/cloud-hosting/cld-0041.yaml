@@ -19,7 +19,7 @@ explanation: Tabellen und SQL von PostgreSQL lassen sich per Dump anderswo einsp
   in eine andere Datenbank, ein Datenexport allein macht den Code nicht portabel, und ein Umzug ganz ohne Anpassung
   lässt sich nicht zusagen.
 source: cloud-hosting/backend-anbieter#ausstieg-zuerst-denken
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

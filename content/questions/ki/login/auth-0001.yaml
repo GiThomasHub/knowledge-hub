@@ -17,7 +17,7 @@ explanation: Die App weiss, wer Lea ist, prüft aber nicht, ob sie diese Rechnun
   und gehört zu jeder Anfrage. Ein stärkerer Login, eine kürzere Anmeldedauer oder Verschlüsselung der Verbindung
   ändern nichts daran, dass eine angemeldete Person fremde Datensätze abrufen kann (IDOR).
 source: login/wer-bist-du#zwei-fragen-die-oft-verwechselt-werden
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

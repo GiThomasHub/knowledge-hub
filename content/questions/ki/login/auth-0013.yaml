@@ -4,8 +4,8 @@ competencies:
 - ki-auth-04
 level: L4
 type: scenario
-situation: Du baust eine SaaS für 8 kleine Firmenkunden mit je 20 Nutzern. Alle verlangen die Anmeldung mit ihrem
-  Firmenkonto (Microsoft Entra ID).
+situation: Du baust eine SaaS für 8 kleine Firmenkunden mit je 20 monatlich aktiven Nutzern. Alle verlangen die
+  Anmeldung mit ihrem Firmenkonto (Microsoft Entra ID).
 question: Welche Empfehlung ist nach Kosten am besten begründet?
 options:
 - Clerk Pro, weil bei Abrechnung pro Verbindung nur die erste etwas kostet
@@ -19,7 +19,7 @@ explanation: 'Bei vielen kleinen Firmenkunden ist eine Abrechnung pro SSO-Nutzer
   USD 550. Der Gratisplan von Auth0 enthält nur eine Firmenverbindung. Eigene Passwörter erfüllen die SSO-Forderung
   nicht. Voraussetzung: Supabase bindet Firmenkonten per SAML an, was Entra ID unterstützt.'
 source: login/login-beraten#rechenbeispiele-in-chf
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

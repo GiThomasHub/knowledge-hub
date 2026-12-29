@@ -8,7 +8,7 @@ question: Was trifft auf ein übliches Access Token im JWT-Format zu?
 options:
 - Sein Inhalt ist verschlüsselt und nur für den Server lesbar
 - Sein Inhalt ist für alle lesbar, die das Token besitzen
-- Es gilt nach dem Abmelden noch bis zu seinem Ablauf
+- Eine reine Signaturprüfung akzeptiert es auch nach dem Abmelden
 - Es wird mit dem Abmelden sofort überall wertlos
 answer:
 - 1
@@ -17,7 +17,7 @@ explanation: 'Ein übliches JWT ist signiert, nicht verschlüsselt: Jeder mit de
   Server es allein anhand der Signatur prüfen, bleibt es nach dem Abmelden bis zum Ablauf gültig. Die Signatur verhindert
   unbemerkte Änderungen, versteckt aber nichts.'
 source: login/sessions-und-tokens#was-in-einem-jwt-steht
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

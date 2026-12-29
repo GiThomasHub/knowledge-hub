@@ -19,7 +19,7 @@ explanation: Die Funktion läuft mit den Rechten ihres Besitzers. Darum gehört 
   mit leerem search_path und ausgeschriebenen Tabellennamen, und sie muss auf auth.uid() einschränken. user_metadata
   kann die Person selbst ändern, und ein Ausführungsrecht für anonyme Anfragen öffnet die Funktion unnötig.
 source: login/zugriffsrechte-bauen#rollen-und-mandanten
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

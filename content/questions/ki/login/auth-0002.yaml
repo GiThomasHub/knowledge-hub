@@ -16,7 +16,7 @@ explanation: Der Passkey ist an die Domain des Dienstes gebunden und funktionier
   Er ist kein Code per SMS und kein langes Passwort, und der Fingerabdruck entsperrt nur das Gerät – er wird nicht
   an den Dienst geschickt.
 source: login/wer-bist-du#passkeys
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

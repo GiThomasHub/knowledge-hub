@@ -18,7 +18,7 @@ explanation: Eine Rolle im JWT wird erst beim nächsten erneuerten Token aktuali
   in der Mitgliedschaftstabelle nach, wirkt der Entzug sofort; eine kürzere Token-Laufzeit verkleinert das Fenster.
   Indexe, with check oder das Verlegen der Prüfung in die Oberfläche lösen das nicht.
 source: login/zugriffsrechte-bauen#die-typischen-umgehungen
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

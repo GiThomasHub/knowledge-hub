@@ -17,7 +17,7 @@ explanation: Ein update, das die using-Bedingung ausschliesst, trifft 0 Zeilen u
   Fehlermeldung beweist also weder, dass die Policy wirkt, noch dass sie versagt. Erst die Kontrolle der Zielzeile
   (oder returning) zeigt, ob etwas geändert wurde.
 source: login/zugriffsrechte-bauen#beweisen-statt-glauben
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

@@ -18,7 +18,7 @@ explanation: Eine View läuft standardmässig mit den Rechten ihres Erstellers u
   ab PostgreSQL 15 behebt security_invoker = true das. Eine insert-Policy oder with check ändern nichts am Lesen,
   und der Secret Key würde Row Level Security gerade ausschalten.
 source: login/zugriffsrechte-bauen#die-typischen-umgehungen
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

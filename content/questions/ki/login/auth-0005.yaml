@@ -18,7 +18,7 @@ explanation: Die Site URL steht bei Supabase anfangs auf http://localhost:3000 u
   CORS betrifft Anfragen des Browsers an einen Server, nicht die Adresse in einer Mail; ein Zwischenspeicher oder
   ein abgelaufenes Access Token erzeugen keine localhost-Adresse.
 source: login/sessions-und-tokens#anmeldung-ueber-weiterleitung-pkce-und-ruecksprung
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

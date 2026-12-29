@@ -7,7 +7,7 @@ type: multi
 question: Welche Vorhaben sprechen klar für einen Bezahlplan?
 options:
 - Ein Lernprojekt, das du nur ab und zu am Wochenende öffnest
-- Eine Kunden-App mit Personendaten, die tägliche Backups braucht
+- Eine Kunden-App mit Personendaten, bei der nichts verloren gehen darf
 - Ein Prototyp mit erfundenen Daten, den du bald wieder löschst
 - Eine Buchungsseite, die auch nach ruhigen Wochen sofort antworten muss
 answer:
@@ -17,7 +17,7 @@ explanation: 'Bezahlen lohnt sich, sobald Datenverlust oder Ausfall jemandem sch
   brauchen automatische Backups, und eine Buchungsseite darf nach ruhigen Wochen nicht pausiert sein. Ein Lernprojekt
   und ein kurzlebiger Prototyp mit erfundenen Daten kommen mit dem Gratisplan aus.'
 source: cloud-hosting/backend-anbieter#wann-sich-bezahlen-lohnt
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

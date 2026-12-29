@@ -9,12 +9,13 @@ situation: Ein Treuhandbüro in St. Gallen mit 12 Mitarbeitenden (Microsoft 365)
 question: Erarbeite eine Login-Empfehlung mit Begründung, Datenschutz, Kosten und Ausstieg.
 model_answer: 'Mitarbeitende: Anmeldung über Entra ID (eine App-Registrierung für den eigenen Mandanten), MFA über
   die bestehende Richtlinie, Austritt sperrt auch das Portal. Kundschaft: Login des Backends (z. B. Supabase Auth,
-  Region Zürich) mit E-Mail-Code oder Passkey plus zweitem Faktor; eigener SMTP-Versand mit SPF, DKIM, DMARC. Zugriff:
-  Jede Person sieht nur ihr eigenes Dossier (Row Level Security und eigene Policies für Dateien), Test mit zwei
-  Konten. Datenschutz: Vertrag zur Auftragsbearbeitung, Datenort und Zugriffe aus dem Ausland prüfen, Berufs- und
-  Geschäftsgeheimnisse rechtlich klären, Information und Löschfristen. Kosten: Bei 312 Konten genügt mengenmässig
-  ein kleiner Plan; wegen Backups und ohne Pausieren Bezahlplan (Supabase Pro ab USD 25, rund CHF 22 pro Monat)
-  plus Mailversand. Ausstieg: Nutzer-IDs behalten, Export der Passwort-Hashes prüfen, Dump regelmässig einspielen.'
+  Region Zürich) mit E-Mail-Code oder Passwort plus zweitem Faktor (TOTP); Passkey zusätzlich anbieten, bei Supabase
+  noch experimentell; eigener SMTP-Versand mit SPF, DKIM, DMARC. Zugriff: Jede Person sieht nur ihr eigenes Dossier
+  (Row Level Security und eigene Policies für Dateien), Test mit zwei Konten. Datenschutz: Vertrag zur Auftragsbearbeitung,
+  Datenort und Zugriffe aus dem Ausland prüfen, Berufs- und Geschäftsgeheimnisse rechtlich klären, Information und
+  Löschfristen. Kosten: Bei 312 Konten genügt mengenmässig ein kleiner Plan; wegen Backups und ohne Pausieren Bezahlplan
+  (Supabase Pro ab USD 25, rund CHF 22 pro Monat) plus Mailversand. Ausstieg: Nutzer-IDs behalten, Export der Passwort-Hashes
+  prüfen, den Dump testweise einspielen.'
 rubric:
 - Trennt Mitarbeitende (Entra ID) und Kundschaft und begründet das
 - Verlangt MFA und plant Wiederherstellung und Mailversand
@@ -26,7 +27,7 @@ explanation: 'Eine gute Antwort trennt die zwei Kundschaften: Mitarbeitende meld
   und Mailversand, regelt die Zugriffsrechte in der Datenbank, prüft Vertrag und Datenort nach revDSG, nennt Kosten
   in CHF und hält fest, wie die Konten beim Wechsel mitgehen.'
 source: login/login-beraten#drei-kundschaften-drei-antworten
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

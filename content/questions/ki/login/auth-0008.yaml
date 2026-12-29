@@ -14,7 +14,7 @@ explanation: 'Falsch. CORS ist eine Regel, die der Browser durchsetzt: Sie besti
   Antwort lesen dürfen. Ein Skript oder curl ist davon nicht betroffen. Wer was darf, muss der Server bzw. die Datenbank
   prüfen.'
 source: login/sessions-und-tokens#cors-oft-falsch-verstanden
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

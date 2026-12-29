@@ -17,7 +17,7 @@ explanation: 'Beide sind vor allem Datenbanken: Login und Zugriffsregeln baust o
   bzw. Verlauf sind begrenzt. Sie verstehen SQL (SQLite), verlangen keinen eigenen Server und sind nicht auf private
   Projekte beschränkt.'
 source: cloud-hosting/backend-anbieter#was-kosten-3-oder-6-projekte
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session
