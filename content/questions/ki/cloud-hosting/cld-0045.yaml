@@ -1,0 +1,24 @@
+id: cld-0045
+topic: cloud-hosting
+competencies:
+- ki-cld-12
+level: L3
+type: scenario
+situation: Ein Kurs hat 12 Plätze. Bei der Anmeldung muss geprüft, eingetragen und der Zähler erhöht werden. Beim
+  Start melden sich viele gleichzeitig an.
+question: Wie baust du die Anmeldung?
+options:
+- Der Browser liest den Zähler, prüft ihn und schreibt danach in drei Aufrufen
+- Eine GraphQL-Abfrage holt Kurs und Anmeldungen, der Browser entscheidet dann
+- Eine Datenbankfunktion prüft und trägt in einer Transaktion ein, Aufruf per RPC
+- Die App lässt zuerst alle Anmeldungen zu und entfernt Überzählige am nächsten Morgen
+answer:
+- 2
+explanation: Prüfen, eintragen und zählen müssen zusammen gelingen oder zusammen scheitern. Eine Datenbankfunktion
+  mit Transaktion, die die Kurszeile sperrt und per RPC aufgerufen wird, leistet das. Mehrere Aufrufe aus dem Browser
+  können abbrechen oder sich überholen, und GraphQL allein macht daraus keine Transaktion mit Regeln.
+source: cloud-hosting/rest-graphql-rpc#wann-rpc
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

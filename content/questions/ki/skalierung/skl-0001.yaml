@@ -1,0 +1,21 @@
+id: skl-0001
+topic: skalierung
+competencies:
+- ki-skl-01
+level: L1
+type: single
+question: Was bezeichnet die Latenz?
+options:
+- Die Anzahl Anfragen, die ein System pro Sekunde schafft
+- Die Anzahl Server, die nebeneinander für die App laufen
+- Die Menge an Daten, die in der Datenbank der App gerade gespeichert ist
+- Die Zeit, die eine einzelne Anfrage bis zur Antwort braucht
+answer:
+- 3
+explanation: Latenz ist die Wartezeit einer einzelnen Anfrage. Die Menge pro Zeit heisst Durchsatz. Die Anzahl Maschinen
+  und die Grösse der Datenbank können die Latenz beeinflussen, sind aber nicht die Latenz.
+source: skalierung/warum-eine-app-langsam-wird#der-weg-eines-klicks
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

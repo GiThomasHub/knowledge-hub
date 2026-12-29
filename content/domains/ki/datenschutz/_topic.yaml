@@ -1,0 +1,14 @@
+id: datenschutz
+title: Datenschutz im Alltag
+icon: 🔒
+volatility: mittel
+prerequisites:
+- datenbanken
+- login
+summary: 'Personendaten in eigenen Apps richtig behandeln: Grundsätze nach revDSG, Pflichten im Alltag, Datenschutz im System und Beratung inklusive DSGVO.'
+goals:
+  L1: Erklärt, was Personendaten sind, wer verantwortlich ist und welche Grundsätze gelten.
+  L2: 'Erfüllt die Pflichten in einer eigenen App: Information, Verträge, Verzeichnis, Auskunft und Löschen.'
+  L3: 'Baut Datenschutz in Datenmodell und Betrieb ein: Datensparsamkeit, Löschkonzept, Protokoll und Folgenabschätzung.'
+  L4: Berät Kunden zu revDSG und DSGVO, Rollen, Meldewegen und Restrisiko.
+sources: DSG und DSV (Fedlex, datenrecht.ch), EDÖB, KMU-Portal des Bundes, DSGVO und EDSA-Leitlinien (geprüft 29.12.2026)

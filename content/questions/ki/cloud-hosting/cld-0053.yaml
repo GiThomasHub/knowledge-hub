@@ -1,0 +1,21 @@
+id: cld-0053
+topic: cloud-hosting
+competencies:
+- ki-cld-14
+level: L3
+type: single
+question: Ein Broadcast geht an 50 verbundene Geräte. Wie viele Nachrichten zählt Supabase dafür?
+options:
+- '1'
+- '50'
+- '51'
+- '100'
+answer:
+- 2
+explanation: 'Gezählt wird eine Nachricht für das Senden und je eine pro Gerät, das sie empfängt: 1 + 50 = 51. Darum
+  wächst der Verbrauch mit der Zahl der Zuhörenden, nicht nur mit der Zahl der Meldungen.'
+source: cloud-hosting/echtzeit#grenzen-und-kosten-stand-29-12-2026
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

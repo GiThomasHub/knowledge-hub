@@ -1,0 +1,28 @@
+id: skl-0011
+topic: skalierung
+competencies:
+- ki-skl-04
+level: L4
+type: case
+situation: 'Ein Veranstalter startet in drei Wochen den Ticketverkauf für ein Openair über eine App auf Supabase.
+  Er verlangt: «Garantiere mir, dass die Seite auf keinen Fall zusammenbricht.»'
+question: Wie antwortest du und wie gehst du vor?
+model_answer: 'Keine Garantie ohne Grenze geben. Erwartete Spitze aus Personen, Zeitfenster und Anfragen schätzen
+  und ein Ziel festlegen, etwa p95 und Fehlerquote. In einer Testumgebung mit realistischen Daten Lasttests fahren,
+  ohne echte Zahlungen oder E-Mails, und Bedingungen der Anbieter prüfen. Engpass messen und in der Reihenfolge
+  Abfragen, Pooler, Rechenstufe beheben; je Durchlauf eine Änderung. Gegen Überlast Rate Limits, Warteschlange für
+  Nebenarbeiten und zwischengespeicherte öffentliche Seiten. Überwachung und Ansprechperson für den Verkaufsstart,
+  Kosten der Reserve in CHF nennen. Ergebnis: getestete Grenze und Verhalten darüber schriftlich festhalten.'
+rubric:
+- Lehnt eine pauschale Garantie ab und nennt stattdessen eine getestete Grenze
+- Schätzt die Spitzenlast und legt Ziele vor dem Test fest
+- Testet nur in eigener Testumgebung ohne echte Zahlungen oder Mails
+- Behebt den gemessenen Engpass schrittweise
+- Plant Schutz, Überwachung und Kosten für den Verkaufsstart
+explanation: Eine gute Antwort ersetzt das pauschale Versprechen durch ein messbares Ziel, einen sicheren Test,
+  einen Schutz gegen Überlast und eine ehrlich benannte Grenze.
+source: skalierung/kapazitaet-und-lasttests#ergebnis-lesen
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

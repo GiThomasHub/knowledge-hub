@@ -1,0 +1,28 @@
+id: dsg-0011
+topic: datenschutz
+competencies:
+- ki-dsg-04
+level: L4
+type: case
+situation: 'Eine Beratungsstelle für Familien in Bern will Gesprächsnotizen in einer Cloud speichern und von einem
+  KI-Dienst zusammenfassen lassen. Die Leiterin fragt: «Ist das erlaubt, wenn der Anbieter Server in der EU hat?»'
+question: Wie begleitest du die Beratungsstelle? Beschreibe Vorgehen, Massnahmen und offene Punkte.
+model_answer: 'Zuerst klären, welche Daten anfallen (Gesundheit, Familie, allenfalls Sozialhilfe: besonders schützenswert)
+  und ob ein Berufsgeheimnis gilt. Der Serverstandort allein beantwortet die Frage nicht: Zu prüfen sind Verträge
+  zur Auftragsbearbeitung, Unterauftragnehmer, Zugriffe aus dem Ausland, Aufbewahrung und Training mit den Daten.
+  Vor dem Bau eine Folgenabschätzung prüfen. Massnahmen: Datensparsamkeit, möglichst ohne Namen an den KI-Dienst,
+  enge Zugriffsrechte, Löschfristen, Protokoll, Meldeweg. Ergebnis als drei Listen: umgesetzt, von der Leitung zu
+  entscheiden, rechtlich zu prüfen. Restrisiko offen benennen.'
+rubric:
+- Erkennt besonders schützenswerte Daten und ein mögliches Berufsgeheimnis
+- Stellt klar, dass der Serverstandort allein nicht genügt
+- Prüft Folgenabschätzung und Verträge vor dem Bau
+- Nennt konkrete Massnahmen wie Datensparsamkeit, Rechte und Löschfristen
+- Trennt Umsetzung, Entscheide und Rechtsfragen und benennt das Restrisiko
+explanation: Eine gute Antwort trennt, was technisch umgesetzt wird, was die Leitung entscheidet und was eine Rechtsfachperson
+  prüft, und verspricht keine pauschale Konformität.
+source: datenschutz/datenschutz-beraten#fallbeispiel
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

@@ -1,0 +1,22 @@
+id: skl-0003
+topic: skalierung
+competencies:
+- ki-skl-01
+level: L1
+type: single
+question: Eine Seite deiner App lädt langsam. Was tust du zuerst?
+options:
+- Mit F12 messen, welche Anfragen wie lange dauern
+- Beim Anbieter die nächstgrössere Rechenstufe buchen
+- Die App mit einem anderen Framework neu aufbauen
+- Für sämtliche Antworten einen langen Cache einstellen
+answer:
+- 0
+explanation: Ohne Messung ist jede Massnahme geraten. Die Netzwerkansicht des Browsers zeigt, welche Anfrage wie
+  gross ist und wie lange sie dauert. Ein grösseres Abo, ein neues Framework oder ein Cache auf Verdacht können
+  am Problem vorbeigehen oder neue Fehler schaffen.
+source: skalierung/warum-eine-app-langsam-wird#messen-vor-aendern
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

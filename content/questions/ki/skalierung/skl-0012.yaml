@@ -1,0 +1,24 @@
+id: skl-0012
+topic: skalierung
+competencies:
+- ki-skl-04
+level: L4
+type: scenario
+situation: Ein Kollege will heute gegen die produktive Buchungs-App einen Stresstest laufen lassen. Jede Testbuchung
+  verschickt eine Bestätigungsmail und belegt einen echten Platz.
+question: Was rätst du?
+options:
+- Den Test wie geplant fahren, aber nachts um drei Uhr starten
+- Zuerst eine Testumgebung mit Testdaten und ohne echten Mailversand aufbauen
+- Den Test wie geplant fahren und davor beim Anbieter die nächstgrössere Rechenstufe buchen
+- Die Zahl der virtuellen Benutzer halbieren und sonst nichts ändern
+answer:
+- 1
+explanation: Ein Lasttest gegen die Produktion kann echte Nutzende stören, Daten erzeugen, E-Mails auslösen und
+  Kosten verursachen. Er gehört in eine Testumgebung mit realistischen Daten und abgeschalteten Aussenwirkungen.
+  Weniger Last, eine Nachtzeit oder ein grösseres Abo beseitigen die Nebenwirkungen nicht.
+source: skalierung/kapazitaet-und-lasttests#testen-mit-k6
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

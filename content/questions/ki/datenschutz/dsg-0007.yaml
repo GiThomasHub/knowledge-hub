@@ -1,0 +1,24 @@
+id: dsg-0007
+topic: datenschutz
+competencies:
+- ki-dsg-03
+level: L3
+type: scenario
+situation: Ein Buchungsportal einer Physiotherapiepraxis hat ein Freitextfeld «Beschwerden». Alle Teammitglieder,
+  auch die Aushilfe am Empfang, sehen alle Einträge.
+question: Was änderst du zuerst?
+options:
+- Prüfen, ob das Feld nötig ist, und es sonst getrennt nur Fachpersonen zeigen
+- In der Datenschutzerklärung erwähnen, dass das ganze Team mitlesen kann
+- Die Übertragung des Formulars verschlüsseln und alles Weitere so belassen
+- Alle Einträge zehn Jahre lang aufbewahren, damit keine Angabe verloren gehen kann
+answer:
+- 0
+explanation: Gesundheitsangaben sind besonders schützenswert. Am wirksamsten ist, das Feld wegzulassen oder getrennt
+  zu speichern und nur Fachpersonen lesen zu lassen. Ein Satz in der Erklärung und die Transportverschlüsselung
+  schränken den Kreis der Lesenden nicht ein, und eine lange Frist verschärft das Problem.
+source: datenschutz/datenschutz-ins-system#vier-hebel-im-datenmodell
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

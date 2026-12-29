@@ -1,0 +1,21 @@
+id: skl-0007
+topic: skalierung
+competencies:
+- ki-skl-03
+level: L3
+type: order
+question: Eine Datenbank wird unter Last langsam. Bringe die Massnahmen in die sinnvolle Reihenfolge, die günstigste
+  zuerst.
+options:
+- Langsame Abfragen messen und mit Indizes verbessern
+- Verbindungen über einen Pooler bündeln
+- Eine grössere Rechenstufe buchen
+- Lesekopien für Berichte und Suchen einsetzen
+- Die Daten auf mehrere Datenbanken verteilen
+explanation: Zuerst die Abfragen reparieren, dann Verbindungen bündeln, dann eine grössere Rechenstufe, danach Lesekopien
+  und erst zuletzt das Aufteilen auf mehrere Datenbanken. Jede Stufe ist teurer und komplizierter als die vorherige.
+source: skalierung/datenbank-und-backend-skalieren#stufe-1-die-abfragen
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

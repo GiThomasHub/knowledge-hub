@@ -715,3 +715,59 @@
   aliases: [Betriebshandbuch]
   definition: "Kurze Anleitung für den Betrieb und den Ernstfall: Kontakte, Zugänge, häufige Fälle und Notbremsen."
   lesson: betrieb/stoerungen-und-betriebsvertrag#das-runbook-eine-seite-die-nachts-hilft
+- term: Personendaten
+  aliases: []
+  definition: "Alle Angaben, die sich auf eine bestimmte oder bestimmbare natürliche Person beziehen."
+  lesson: datenschutz/was-datenschutz-verlangt#was-geschuetzt-ist
+- term: DSGVO
+  aliases: [GDPR, Datenschutz-Grundverordnung]
+  definition: "Datenschutzrecht der EU; kann auch für Schweizer Firmen gelten, die Personen in der EU etwas anbieten oder deren Verhalten beobachten."
+  lesson: datenschutz/datenschutz-beraten#gilt-auch-die-dsgvo
+- term: Datenschutz-Folgenabschätzung
+  aliases: [DSFA]
+  definition: "Prüfung vor einem Vorhaben mit möglicherweise hohem Risiko: Bearbeitung, Risiken und Massnahmen."
+  lesson: datenschutz/datenschutz-ins-system#folgenabschaetzung-wann-vorher-pruefen
+- term: Cache
+  aliases: [Zwischenspeicher]
+  definition: "Hält eine Antwort bereit, damit sie nicht neu erzeugt oder geholt werden muss."
+  lesson: skalierung/caching-und-cdn#wo-ueberall-zwischengespeichert-wird
+- term: CDN
+  aliases: [Content Delivery Network]
+  definition: "Weltweit verteilter Zwischenspeicher, der Inhalte nahe bei den Nutzenden ausliefert."
+  lesson: skalierung/caching-und-cdn#wo-ueberall-zwischengespeichert-wird
+- term: N+1-Problem
+  aliases: [N+1]
+  definition: "Eine Abfrage für eine Liste und danach je Eintrag eine weitere, statt alles zusammen zu holen."
+  lesson: skalierung/datenbank-und-backend-skalieren#stufe-1-die-abfragen
+- term: Read Replica
+  aliases: [Lesekopie]
+  definition: "Laufend nachgeführte Kopie einer Datenbank, die nur liest und leicht hinterherhinkt."
+  lesson: skalierung/datenbank-und-backend-skalieren#stufe-4-lesekopien
+- term: Rate Limiting
+  aliases: [Ratenbegrenzung]
+  definition: "Begrenzung der Anfragen pro Person und Zeit; Überschreitung wird meist mit 429 beantwortet."
+  lesson: skalierung/kapazitaet-und-lasttests#schutz-statt-nur-groesse
+- term: API
+  aliases: [Programmierschnittstelle]
+  definition: "Die vereinbarte Art, wie ein Programm ein anderes etwas fragt oder es etwas tun lässt."
+  lesson: cloud-hosting/api-und-rest#anfrage-und-antwort
+- term: REST
+  aliases: []
+  definition: "Schnittstellenstil, bei dem jede Sache eine Adresse hat und HTTP-Methoden sagen, was geschehen soll."
+  lesson: cloud-hosting/api-und-rest#rest-dinge-haben-adressen
+- term: GraphQL
+  aliases: []
+  definition: "Abfragesprache für Schnittstellen: eine Adresse, der Aufrufer bestimmt die gewünschten Felder."
+  lesson: cloud-hosting/rest-graphql-rpc#dasselbe-dreimal
+- term: RPC
+  aliases: [Remote Procedure Call]
+  definition: "Aufruf einer benannten Funktion auf einem anderen System."
+  lesson: cloud-hosting/rest-graphql-rpc#wann-rpc
+- term: Objektspeicher
+  aliases: [Storage, Bucket]
+  definition: "Speicher für Dateien, die über Pfad und Zugriffsregeln angesprochen werden."
+  lesson: cloud-hosting/dateien-und-storage#warum-nicht-in-die-datenbank
+- term: WebSocket
+  aliases: [WebSockets]
+  definition: "Dauerhaft offene Verbindung, über die Browser und Server in beide Richtungen senden."
+  lesson: cloud-hosting/echtzeit#drei-techniken

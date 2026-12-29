@@ -1,0 +1,24 @@
+id: dsg-0010
+topic: datenschutz
+competencies:
+- ki-dsg-04
+level: L4
+type: scenario
+situation: Ein Schweizer Onlineshop mit Preisen auch in Euro und Lieferung nach Deutschland bemerkt am Freitagabend,
+  dass Kundendaten seit zwei Tagen ohne Anmeldung abrufbar waren.
+question: Was rätst du der Geschäftsleitung?
+options:
+- Nur das DSG beachten, weil die Firma ihren Sitz und Server in der Schweiz hat
+- Lücke schliessen, Fakten sichern und Meldepflichten nach DSG und DSGVO prüfen lassen
+- Die Lücke still schliessen und erst melden, wenn ein Schaden nachgewiesen ist
+- Zuerst allen Kundinnen schreiben und die rechtliche Prüfung im nächsten Quartal planen
+answer:
+- 1
+explanation: Der Shop richtet sich erkennbar auch an Personen in der EU, also kann die DSGVO zusätzlich gelten –
+  mit einer Meldefrist von in der Regel 72 Stunden. Nach DSG wird bei voraussichtlich hohem Risiko so rasch als
+  möglich gemeldet. Zuwarten verliert Zeit, und nur die Schweiz zu betrachten übersieht Pflichten.
+source: datenschutz/datenschutz-beraten#die-praktischen-unterschiede
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

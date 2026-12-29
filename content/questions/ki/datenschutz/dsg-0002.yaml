@@ -1,0 +1,22 @@
+id: dsg-0002
+topic: datenschutz
+competencies:
+- ki-dsg-01
+level: L1
+type: multi
+question: Welche Angaben gehören nach dem DSG zu den besonders schützenswerten Personendaten?
+options:
+- Eine Angabe zu einer Allergie
+- Die private Telefonnummer
+- Die Mitgliedschaft in einer Gewerkschaft
+- Der Betrag einer offenen Rechnung
+answer:
+- 0
+- 2
+explanation: Gesundheit und gewerkschaftliche Ansichten oder Tätigkeiten stehen in der gesetzlichen Liste. Telefonnummer
+  und Rechnungsbetrag sind gewöhnliche Personendaten – geschützt, aber nicht in dieser besonderen Kategorie.
+source: datenschutz/was-datenschutz-verlangt#was-geschuetzt-ist
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

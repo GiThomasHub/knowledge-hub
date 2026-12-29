@@ -1,0 +1,24 @@
+id: dsg-0006
+topic: datenschutz
+competencies:
+- ki-dsg-02
+level: L2
+type: multi
+question: Was muss eine Datenschutzerklärung mindestens nennen?
+options:
+- Den Zweck, für den die Daten bearbeitet werden
+- Die Namen aller Mitarbeitenden mit Datenzugriff
+- Den Verantwortlichen samt Kontaktangabe
+- Den Staat, wenn Daten ins Ausland gehen
+answer:
+- 0
+- 2
+- 3
+explanation: 'Verlangt sind die Angaben, die eine Person braucht, um ihre Rechte wahrzunehmen: Verantwortlicher
+  mit Kontakt, Zweck, Empfänger und bei Bekanntgabe ins Ausland der Staat. Eine Namensliste der Mitarbeitenden gehört
+  nicht dazu.'
+source: datenschutz/pflichten-in-der-app#1-informieren
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session

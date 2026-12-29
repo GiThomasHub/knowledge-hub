@@ -1,0 +1,22 @@
+id: cld-0051
+topic: cloud-hosting
+competencies:
+- ki-cld-14
+level: L3
+type: single
+question: Ein Lager-Dashboard darf bis zu einer Minute alt sein. Welche Lösung wählst du?
+options:
+- WebSockets mit eigenem Server, damit nichts verzögert wird
+- Broadcast in privaten Kanälen für jede Lagerbewegung
+- Den Server zehnmal pro Sekunde nach Neuem fragen
+- Die Werte alle 60 Sekunden neu abfragen
+answer:
+- 3
+explanation: 'Reicht eine Minute, genügt Nachfragen in diesem Abstand: keine dauerhafte Verbindung, keine Kanalrechte,
+  keine Behandlung von Abbrüchen. WebSockets und Broadcast funktionieren auch, bringen aber Aufwand ohne Nutzen.
+  Nachfragen mehrmals pro Sekunde erzeugt unnötige Last.'
+source: cloud-hosting/echtzeit#drei-techniken
+status: reviewed
+created: '2026-12-29'
+last_verified: '2026-12-29'
+author: claude-session
