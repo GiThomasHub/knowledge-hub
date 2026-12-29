@@ -17,7 +17,7 @@ explanation: Der Authorization-Header enthält den Ausweis der Person, ganze For
   sind heikle Personendaten. Zeitpunkt, Funktion, Ergebnis, interne Nutzer-ID und Fehlercode reichen für die Fehlersuche
   und sind vertretbar.
 source: betrieb/logs-ueberwachung-alarme#was-ins-log-gehoert-und-was-nie
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

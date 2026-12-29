@@ -7,16 +7,16 @@ type: single
 question: Warum gehört eine Kopie der Kundendaten nicht in die Testumgebung?
 options:
 - Die Datenbank im Test kann echte Daten technisch nicht speichern
-- Testdaten dürfen laut Anbieter nie grösser als ein Megabyte sein
+- Das Datenschutzgesetz verbietet jede Kopie ausserhalb der Produktion
 - Eine Kopie würde die Daten in der Produktion laufend überschreiben
 - Der Schutz ist oft schwächer und der Zweck der Daten ein anderer
 answer:
 - 3
 explanation: Die Testumgebung ist meist schlechter geschützt, und die Personen haben ihre Daten nicht zum Ausprobieren
-  gegeben. Technisch liessen sich die Daten speichern, eine feste Grössengrenze für Testdaten gibt es so nicht,
-  und eine Kopie überschreibt die Produktion nicht.
+  gegeben. Technisch liessen sich die Daten speichern, das Datenschutzgesetz kennt kein pauschales Kopierverbot,
+  sondern fragt nach Zweck, Verhältnismässigkeit und Sicherheit, und eine Kopie überschreibt die Produktion nicht.
 source: betrieb/was-betrieb-heisst#drei-umgebungen
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

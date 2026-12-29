@@ -18,7 +18,7 @@ explanation: Eine angewendete Migration wird nicht mehr ausgeführt, wenn man ih
   macht die Datenbank nicht rückgängig, und eine Handänderung im Dashboard lässt Repo und Produktion auseinanderlaufen.
   Richtig ist eine neue Migration.
 source: betrieb/umgebungen-und-deploys#wenn-es-schiefgeht
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

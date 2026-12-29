@@ -16,7 +16,7 @@ explanation: 'Betreiben beginnt nach dem Livegang: Die App soll erreichbar bleib
   sein. Das erstmalige Bereitstellen ist das Deployen, neue Funktionen sind Weiterentwicklung, und eine einmalige
   Kostenschätzung ist Planung.'
 source: betrieb/was-betrieb-heisst#vorher-und-nachher
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

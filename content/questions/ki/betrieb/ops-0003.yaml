@@ -14,7 +14,7 @@ answer:
 explanation: Falsch. Der Anbieter betreibt Plattform und Server. Zugriffsregeln, Schlüssel und die Frage, wer welche
   Daten sehen darf, bleiben nach dem Modell der geteilten Verantwortung bei dir.
 source: betrieb/was-betrieb-heisst#was-der-anbieter-uebernimmt-und-was-nicht
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

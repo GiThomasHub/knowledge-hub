@@ -9,7 +9,7 @@ situation: Ein Team erhält rund dreissig Warnmails pro Tag, meist zu einzelnen 
 question: Was änderst du?
 options:
 - Die Mails in einen Ordner filtern und am Monatsende lesen
-- Nur Alarme mit klarer Handlung behalten und nach Stufen zustellen
+- Nur Alarme mit Handlung behalten und nach Stufen zustellen
 - Die Überwachung abschalten, bis jemand Zeit für die Mails hat
 - Jede Meldung zusätzlich per SMS an alle im Team verschicken
 answer:
@@ -17,7 +17,7 @@ answer:
 explanation: Alarmmüdigkeit entsteht durch Meldungen ohne Handlung. Nur was eine Handlung verlangt, bleibt ein Alarm,
   und die Dringlichkeit bestimmt den Kanal. Sammeln, Abschalten oder noch mehr Kanäle verschärfen das Problem.
 source: betrieb/logs-ueberwachung-alarme#welcher-alarm-darf-wecken
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

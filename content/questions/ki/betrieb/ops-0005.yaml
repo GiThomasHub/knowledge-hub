@@ -16,9 +16,9 @@ answer:
 - 2
 explanation: Seit CLI-Version 3 zielen Datenbank-Befehle ohne --remote auf die lokale Datenbank. Darum sucht der
   Befehl im Lauf eine Datenbank auf 127.0.0.1. Ein fehlendes Passwort oder ein abgelaufener Token führen zu Anmeldefehlern,
-  nicht zu einem Wechsel des Ziels, und Docker Desktop läuft nicht auf dem GitHub-Runner.
+  nicht zu einem Wechsel des Ziels, und für den Zugriff auf ein Cloud-Projekt braucht es kein Docker Desktop.
 source: betrieb/umgebungen-und-deploys#ausliefern-mit-github-actions
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

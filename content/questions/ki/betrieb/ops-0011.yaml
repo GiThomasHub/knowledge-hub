@@ -17,7 +17,7 @@ explanation: Geplante Läufe können sich bei Last verspäten oder ausfallen, un
   nach 60 Tagen ohne Aktivität abgeschaltet. Die Überwachung schweigt dann unbemerkt. Adressen dürfen aufgerufen
   werden, der eigene PC ist nicht nötig, und Secrets werden nicht automatisch veröffentlicht.
 source: betrieb/logs-ueberwachung-alarme#ein-lebenszeichen-das-etwas-beweist
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

@@ -11,11 +11,11 @@ options:
 - Die bestehenden Werte in die neuen Spalten kopieren
 - Die App so umstellen, dass sie nur noch die neuen Spalten nutzt
 - Die alte Spalte in einem späteren Deploy löschen
-explanation: Zuerst ausbauen, damit alte und neue App funktionieren, dann die bestehenden Daten kopieren und die
-  App umstellen, erst zuletzt in einem späteren Deploy die alte Spalte entfernen. So gibt es zu jedem Zeitpunkt
-  einen Weg zurück.
+explanation: Zuerst ausbauen und in beide Spalten schreiben, sonst gehen Änderungen während des Kopierens verloren.
+  Dann die bestehenden Daten kopieren und die App umstellen, erst zuletzt in einem späteren Deploy die alte Spalte
+  entfernen. So funktioniert die laufende App zu jedem Zeitpunkt.
 source: betrieb/umgebungen-und-deploys#aenderungen-ohne-bruch-erst-dazu-dann-weg
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session

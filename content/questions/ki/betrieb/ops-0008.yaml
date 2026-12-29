@@ -18,7 +18,7 @@ explanation: Eine statische Seite antwortet auch ohne Datenbank. Erst eine Prüf
   bemerkt diesen Ausfall. Häufigere Prüfungen derselben Startseite, Logs per Mail oder längere Aufbewahrung hätten
   ihn nicht gemeldet.
 source: betrieb/logs-ueberwachung-alarme#ein-lebenszeichen-das-etwas-beweist
-status: draft
+status: reviewed
 created: '2026-12-29'
 last_verified: '2026-12-29'
 author: claude-session
