@@ -14,6 +14,7 @@ sources:
   - https://www.hostpoint.ch/webhosting/webhosting.html (Preis, geprüft 25.12.2026)
   - https://www.hetzner.com/cloud/cost-optimized/ (Preis und Verfügbarkeit, geprüft 25.12.2026)
   - https://supabase.com/pricing (Pro-Plan, Stand 01.12.2026)
+  - https://supabase.com/pricing.md (Compute je weiteres Projekt, geprüft 29.12.2026)
   - https://supabase.com/docs/guides/platform/regions
   - https://cloud.google.com/run/pricing
   - https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/
@@ -76,6 +77,8 @@ Beispiel: interne KI-App für 30 Mitarbeitende (Login, Datenbank, KI-Aufrufe üb
 | Cloud Run für die KI-Funktion | innerhalb des Gratiskontingents | 0 |
 | KI-API | nach Lektion [Kostenschätzung in CHF](#/l/modelle-kosten/kostenschaetzung-chf) | separat schätzen |
 | **Infrastruktur total** | | **ca. 21** |
+
+**Mehrere Projekte** (Stand 29.12.2026): Die USD 25 decken mit dem Compute-Guthaben **ein** Projekt der kleinsten Stufe «Micro». Jedes weitere Projekt in derselben Pro-Organisation kostet seine Rechenleistung dazu, bei Micro USD 10 pro Monat: zwei Projekte also USD 35, drei USD 45, ohne Mehrverbrauch und Steuern. Bei Kunden mit Test- und Produktionsumgebung gehört das in die Schätzung.
 
 Die Infrastruktur ist selten der grosse Posten. Teurer sind **KI-Aufrufe**, **Betriebszeit** (wer pflegt, wer reagiert) und **Fehler** ohne Kostenbremse.
 

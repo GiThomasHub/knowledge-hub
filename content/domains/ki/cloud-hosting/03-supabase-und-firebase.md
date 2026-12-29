@@ -15,6 +15,12 @@ sources:
   - https://firebase.google.com/docs/firestore/locations (europe-west6 Zürich)
   - https://firebase.google.com/docs/rules
   - Repo knowledge-hub, supabase/migrations/20261126000000_progress.sql und src/config.js
+  - https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically (GRANT für neue Tabellen)
+  - https://supabase.com/docs/guides/api/securing-your-api (GRANT und RLS, geprüft 29.12.2026)
+  - https://supabase.com/docs/guides/platform/billing-on-supabase (Gratisprojekte über alle Organisationen, geprüft 29.12.2026)
+  - https://supabase.com/docs/guides/platform/backups (keine automatischen Backups im Gratisplan, geprüft 29.12.2026)
+  - https://firebase.google.com/docs/functions/faq-and-troubleshooting (Cloud Functions brauchen Blaze, geprüft 29.12.2026)
+  - https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024 (Cloud Storage braucht Blaze, geprüft 29.12.2026)
 prompts: [mehr, beispiele, pruef-mich, finde-den-fehler, kundengespraech]
 prompt_context: "Backend-as-a-Service: Supabase (PostgreSQL, Auth, Storage, Edge Functions, Realtime, automatische REST-API, Row Level Security mit Policies und auth.uid(); Publishable Key sb_publishable_ darf öffentlich sein, Secret Key sb_secret_ umgeht RLS und gehört nur auf den Server; anon/service_role werden Anfang 2027 abgelöst; Gratisplan 500 MB, 2 aktive Projekte, Pause nach einer Woche Inaktivität; Region Zürich eu-central-2) vs. Firebase (Firestore als Dokument-Datenbank, Security Rules, Auth, Hosting, Cloud Functions; Spark ohne Kosten vs. Blaze nutzungsbasiert mit Rechnungskonto; Firestore Gratis 1 GiB, 50 000 Lese- und 20 000 Schreibvorgänge pro Tag; Standort europe-west6 Zürich); Lock-in, Vergleichstabelle"
 ---
@@ -30,8 +36,8 @@ prompt_context: "Backend-as-a-Service: Supabase (PostgreSQL, Auth, Storage, Edge
 | Datenbank | **PostgreSQL** (relational, SQL) | **Cloud Firestore** (Dokumente, NoSQL) |
 | Zugriffsschutz | **Row Level Security**-Policies in SQL | **Security Rules** in eigener Regelsprache |
 | Login | Supabase Auth (E-Mail-Link, Passwort, OAuth …) | Firebase Authentication |
-| Dateien | Storage (mit Policies) | Cloud Storage for Firebase |
-| Server-Code | Edge Functions | Cloud Functions for Firebase |
+| Dateien | Storage (mit Policies) | Cloud Storage for Firebase (nur mit Blaze-Plan) |
+| Server-Code | Edge Functions | Cloud Functions for Firebase (nur mit Blaze-Plan) |
 | Echtzeit | Realtime auf Tabellenänderungen | Echtzeit-Listener, Offline-Cache in den SDKs |
 | API | automatisch aus den Tabellen (REST, Client `supabase-js`) | SDKs für Web, iOS, Android |
 | Offenheit | Open Source, selbst hostbar | proprietär, Teil von Google Cloud |
@@ -56,7 +62,11 @@ create policy "progress_select_own" on public.progress
   for select using (auth.uid() = user_id);
 create policy "progress_update_own" on public.progress
   for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+grant select, update on table public.progress to authenticated;
 ```
+
+Die letzte Zeile ist neu nötig. **Stand 29.12.2026:** Neue Tabellen im Schema `public` sind für die API nicht mehr automatisch freigegeben: seit dem 30.05.2026 in neuen Projekten, ab dem 30.10.2026 auch in bestehenden. Ein **`GRANT`** legt fest, ob eine Rolle die Tabelle überhaupt ansprechen darf, die Policy, **welche Zeilen** sie sieht. Fehlt der `GRANT`, meldet die API «permission denied for table …» (Code `42501`). Bereits bestehende Tabellen behalten ihre Freigaben.
 
 :::falle Tabelle ohne RLS
 Eine Tabelle im öffentlichen Schema ohne aktivierte Row Level Security ist mit dem Publishable Key für **alle** lesbar und je nach Rechten auch schreibbar – der Schlüssel steht ja im Browser. Darum: RLS auf **jeder** Tabelle einschalten, Policies so eng wie möglich schreiben und mit einem zweiten Testkonto prüfen, ob es fremde Daten sieht.
@@ -66,13 +76,18 @@ Eine Tabelle im öffentlichen Schema ohne aktivierte Row Level Security ist mit 
 Ein versehentlich ins Frontend gebauter Secret Key ist ein Vollzugriff auf die Datenbank. Eine einfache Gegenprobe nach jedem Build: im Ausgabeordner nach `sb_secret` und `service_role` suchen (`grep -R "sb_secret" dist/`). Es darf nichts gefunden werden.
 :::
 
-**Gratisplan** (Stand 01.12.2026): 500 MB Datenbank, zwei aktive Projekte, und Projekte **pausieren nach einer Woche** geringer Aktivität. Für eine Demo, die selten aufgerufen wird, heisst das: Vor dem Termin prüfen, ob das Projekt läuft. **Region:** Supabase bietet unter anderem «Central Europe (Zurich)» (`eu-central-2`) an.
+**Gratisplan** (Stand 29.12.2026): 500 MB Datenbank, zwei aktive Projekte, und Projekte **pausieren nach einer Woche** geringer Aktivität. Für eine Demo, die selten aufgerufen wird, heisst das: Vor dem Termin prüfen, ob das Projekt läuft.
+
+Die Grenze von zwei Projekten zählt über **alle** Organisationen, in denen du Owner oder Admin bist; eine zweite Gratis-Organisation bringt also keinen zusätzlichen Platz. Pausierte Projekte zählen nicht mit. **Automatische Backups gibt es im Gratisplan nicht** – wie du selbst sicherst, steht in der Lektion [Index, Transaktion, Migration](#/l/datenbanken/index-transaktion-migration).
+
+**Region:** Supabase bietet unter anderem «Central Europe (Zurich)» (`eu-central-2`) an.
 
 Wie du eigenen Server-Code zu Supabase bringst, zeigt die Lektion [Edge Functions deployen](#/l/cloud-hosting/edge-functions-deployen).
 
 ## Firebase: Spark, Blaze und Security Rules
 
 - **Spark** ist der kostenlose Plan ohne Zahlungsangaben. **Blaze** ist nutzungsbasiert und verbindet das Projekt mit einem Google-Cloud-Rechnungskonto; erst damit stehen bezahlte Google-Cloud-Dienste und höhere Kontingente zur Verfügung.
+- **Stand 29.12.2026:** **Cloud Functions** und **Cloud Storage** setzen den Blaze-Plan voraus. Gratiskontingente gelten dort weiter, aber das Projekt braucht ein Rechnungskonto. Wer eine Firebase-App mit Server-Code oder Datei-Uploads plant, ist also nicht rein auf Spark unterwegs.
 - **Firestore** hat ein tägliches Gratiskontingent (Stand 01.12.2026): 1 GiB gespeicherte Daten, **50 000 Lese-** und **20 000 Schreibvorgänge pro Tag**. Darüber wird pro Vorgang abgerechnet – eine Abfrage, die tausend Dokumente liest, zählt tausendfach.
 - **Standort:** Firestore lässt sich unter anderem in **Zürich** (`europe-west6`) anlegen. Der Standort ist bei der Erstellung zu wählen.
 - **Security Rules** legen fest, wer welches Dokument lesen und schreiben darf. Regeln wie «alles erlaubt», wie sie für schnelle Tests verlockend sind, machen die Datenbank öffentlich.
@@ -99,8 +114,9 @@ Backend-as-a-Service ist ein Hotel. Der **Publishable Key** ist die Adresse des 
 - Sicherheit = **RLS-Policies** (Supabase) bzw. **Security Rules** (Firebase)
 - Supabase: **Publishable Key** öffentlich ok · **Secret Key** umgeht RLS → nur Server; `anon`/`service_role` werden **Anfang 2027** abgelöst
 - **RLS auf jeder Tabelle**, mit zweitem Testkonto prüfen; Build nach `sb_secret` durchsuchen
-- Supabase Gratis: 500 MB, 2 Projekte, **Pause nach 1 Woche**; Region **Zürich**
-- Firebase: **Spark** (gratis) vs. **Blaze** (nutzungsbasiert); Firestore gratis **1 GiB, 50 000 Lese-, 20 000 Schreibvorgänge/Tag**; Standort **europe-west6**
+- Neue Tabellen: **`GRANT`** (darf die Rolle ran?) **und Policy** (welche Zeilen?)
+- Supabase Gratis: 500 MB, 2 Projekte (über alle Organisationen), **Pause nach 1 Woche**, **keine Backups**; Region **Zürich**
+- Firebase: **Spark** (gratis) vs. **Blaze** (nutzungsbasiert, nötig für **Functions** und **Storage**); Firestore gratis **1 GiB, 50 000 Lese-, 20 000 Schreibvorgänge/Tag**; Standort **europe-west6**
 - Supabase = PostgreSQL, portabel · Firebase = Firestore, proprietär, stark bei Mobile/Offline
 :::
 

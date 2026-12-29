@@ -10,13 +10,14 @@ sources:
   - https://db-engines.com/en/ranking (Popularitätsrangliste, monatlich)
   - https://db-engines.com/en/article/NoSQL
   - https://redis.io/blog/what-is-valkey/
+  - https://cassandra.apache.org/doc/latest/cassandra/architecture/overview.html (Wide-Column, Partition Key, geprüft 29.12.2026)
   - Lektion ai-memory/rag-optimieren (Vektordatenbanken)
 prompts: [mehr, einfach, beispiele, pruef-mich, elevator-pitch]
-prompt_context: "Datenbank-Grundlagen: warum Datenbank statt Datei (gleichzeitige Zugriffe, Konsistenz, Abfragen, Rechte, Backup), DBMS, Schema; Arten: relational (PostgreSQL, MySQL, SQLite, SQL Server, Oracle), Dokument (MongoDB, Firestore), Key-Value (Redis, Valkey, DynamoDB), Graph (Neo4j), analytisch/spaltenorientiert (DuckDB, BigQuery, Snowflake, ClickHouse), Zeitreihen, Suche, Vektor (pgvector, Qdrant); SQL vs. NoSQL; OLTP vs. OLAP; DB-Engines misst Popularität, nicht Nutzung"
+prompt_context: "Datenbank-Grundlagen: warum Datenbank statt Datei (gleichzeitige Zugriffe, Konsistenz, Abfragen, Rechte, Backup), DBMS, Schema; Arten: relational (PostgreSQL, MySQL, SQLite, SQL Server, Oracle), Dokument (MongoDB, Firestore), Key-Value (Redis, Valkey, DynamoDB), Wide-Column (Cassandra, ScyllaDB), Graph (Neo4j), analytisch/spaltenorientiert (DuckDB, BigQuery, Snowflake, ClickHouse), Zeitreihen, Suche, Vektor (pgvector, Qdrant); SQL vs. NoSQL; OLTP vs. OLAP; DB-Engines misst Popularität, nicht Nutzung"
 ---
 
 :::tldr
-Eine **Datenbank** speichert Daten dauerhaft und so, dass **viele gleichzeitig** lesen und schreiben können, ohne sich gegenseitig zu stören, dass **Regeln** eingehalten werden (keine Rechnung ohne Kunde) und dass man **schnell** gezielt suchen kann. Es gibt nicht «die» Datenbank, sondern Familien: **relational** (Tabellen mit SQL), **Dokument**, **Key-Value**, **Graph**, **analytisch**, **Vektor**. Für die meisten Anwendungen ist eine relationale Datenbank – heute meist **PostgreSQL** – der sichere Start.
+Eine **Datenbank** speichert Daten dauerhaft und so, dass **viele gleichzeitig** lesen und schreiben können, ohne sich gegenseitig zu stören, dass **Regeln** eingehalten werden (keine Rechnung ohne Kunde) und dass man **schnell** gezielt suchen kann. Es gibt nicht «die» Datenbank, sondern Familien: **relational** (Tabellen mit SQL), **Dokument**, **Key-Value**, **Wide-Column**, **Graph**, **analytisch**, **Vektor**. Für die meisten Anwendungen ist eine relationale Datenbank – heute meist **PostgreSQL** – der sichere Start.
 :::
 
 ## Warum nicht einfach eine Datei?
@@ -45,6 +46,7 @@ Eine Datei ist eine **Schuhschachtel mit Belegen**: für dich allein praktisch. 
 | **Relational** | Tabellen mit Zeilen und Spalten, verknüpft über Schlüssel, Abfrage mit [[SQL]] | PostgreSQL, MySQL/MariaDB, SQLite, Microsoft SQL Server, Oracle | Geschäftsdaten mit klaren Beziehungen: Kunden, Rechnungen, Bestellungen |
 | **Dokument** | JSON-ähnliche Dokumente, flexibel aufgebaut | MongoDB, Google Firestore | Daten mit wechselnder Struktur, mobile Apps |
 | **Key-Value** | Schlüssel → Wert, extrem schnell, oft im Arbeitsspeicher | Redis, Valkey, Amazon DynamoDB | Cache, Sitzungen, Zähler, Warteschlangen |
+| **Wide-Column** | Zeilen, nach einem Partitionsschlüssel auf viele Server verteilt, mit flexibel erweiterbaren Spalten | Apache Cassandra, ScyllaDB | sehr hohe Schreiblast über viele Server; Abfragen werden vom Schlüssel her geplant |
 | **Graph** | Knoten und Kanten | Neo4j | Beziehungsnetze, Betrugserkennung, Wissensgraphen |
 | **Analytisch** (spaltenorientiert) | Spalten statt Zeilen gespeichert, für grosse Auswertungen | DuckDB, ClickHouse, BigQuery, Snowflake | Berichte, Summen über Millionen Zeilen |
 | **Zeitreihen** | Messwert + Zeitstempel | TimescaleDB, InfluxDB | Sensoren, Monitoring |
@@ -89,7 +91,7 @@ Der Browser spricht in der Regel **nicht direkt** mit der Datenbank, sondern üb
 
 :::spickzettel
 - Datenbank = dauerhaft, **gleichzeitig**, **regelkonform**, **schnell suchbar**, **mit Rechten**, **mit Backup**
-- Familien: **relational · Dokument · Key-Value · Graph · analytisch · Zeitreihen · Suche · Vektor**
+- Familien: **relational · Dokument · Key-Value · Wide-Column · Graph · analytisch · Zeitreihen · Suche · Vektor**
 - **SQL** = Sprache relationaler Datenbanken; **NoSQL** = «not only SQL», kein Fortschritt per se
 - **OLTP** (viele kleine Vorgänge) ≠ **OLAP** (grosse Auswertungen)
 - PostgreSQL kann auch JSON (`JSONB`) und Vektoren (**pgvector**)

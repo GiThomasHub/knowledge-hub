@@ -15,6 +15,9 @@ sources:
   - https://supabase.com/docs/guides/deployment/database-migrations
   - https://supabase.com/docs/guides/local-development/cli/migrating-to-v3 (db push braucht --remote, geprüft 28.12.2026)
   - Repo knowledge-hub, supabase/migrations/20261126000000_progress.sql (Praxisbeispiel)
+  - https://supabase.com/docs/guides/platform/backups (Backups je Plan, geprüft 29.12.2026)
+  - https://supabase.com/docs/guides/local-development/cli/migrating-to-v3 (--remote seit CLI Version 3, geprüft 29.12.2026)
+  - https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore (Sichern und Zurückspielen, geprüft 29.12.2026)
 prompts: [mehr, beispiele, pruef-mich, finde-den-fehler]
 prompt_context: "Index (B-Tree, Register im Buch, schneller lesen, langsamer schreiben, EXPLAIN), Transaktion mit BEGIN/COMMIT/ROLLBACK und ACID (Atomicity, Consistency, Isolation, Durability), Constraints (not null, unique, check, foreign key), Migrationen als versionierte SQL-Dateien im Repo (Supabase CLI, Alembic, Prisma, Flyway), nie von Hand in Produktion ändern; Backup, Point-in-Time-Recovery, pg_dump, 3-2-1-Regel, Wiederherstellung regelmässig testen"
 ---
@@ -90,6 +93,30 @@ Eine Spalte, die jemand von Hand in der Produktionsdatenbank angelegt hat, fehlt
 - **Point-in-Time-Recovery (PITR):** Der Anbieter speichert laufend das Änderungsprotokoll; du kannst auf eine bestimmte Minute zurückspringen – etwa auf die Zeit vor einem fehlerhaften `delete`.
 - **3-2-1-Regel:** drei Kopien, zwei verschiedene Speicher, eine davon ausser Haus.
 - Was im Preis enthalten ist, hängt vom Anbieter und Plan ab – vor dem Go-live nachsehen.
+
+### Beispiel Supabase (Windows)
+
+**Stand 29.12.2026:** Im Gratisplan gibt es **keine** automatischen Backups; Pro bewahrt tägliche Backups 7 Tage auf. Supabase empfiehlt Gratisprojekten, regelmässig selbst zu exportieren. In PowerShell, im Projektordner nach `supabase link`, mit laufendem Docker Desktop:
+
+```powershell
+npx supabase db dump -f rollen.sql --role-only --remote
+npx supabase db dump -f schema.sql --remote
+npx supabase db dump -f daten.sql --data-only --use-copy --remote
+```
+
+Ohne `--remote` sichert die CLI seit Version 3 die **lokale** Test-Datenbank. `daten.sql` enthält Personendaten: nicht ins Git-Repo, verschlüsselt ablegen. Dateien im Storage sind nicht Teil dieses Datenbank-Exports.
+
+Die Probe läuft gegen eine **lokale** Datenbank, nie gegen das echte Projekt. Dafür brauchst du `psql` (kommt mit PostgreSQL für Windows, z. B. unter `C:\Program Files\PostgreSQL\17\bin`) und einen leeren zweiten Ordner:
+
+```powershell
+npx supabase init
+npx supabase db start
+psql --single-transaction --variable ON_ERROR_STOP=1 `
+  --file ..\sicherung\rollen.sql --file ..\sicherung\schema.sql `
+  --command "SET session_replication_role = replica" `
+  --file ..\sicherung\daten.sql `
+  --dbname "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+```
 
 :::falle Das ungetestete Backup
 Viele merken erst im Ernstfall, dass das Backup unvollständig ist, zu alt oder sich nicht einspielen lässt. Ein Backup gilt erst, wenn die **Wiederherstellung geprobt** wurde: regelmässig in eine leere Testdatenbank zurückspielen und prüfen, ob die App damit läuft. Zwei Kennzahlen gehören dazu: Wie viel Datenverlust ist tragbar (**RPO**), und wie lange darf die Wiederherstellung dauern (**RTO**)?
