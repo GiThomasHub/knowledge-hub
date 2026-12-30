@@ -156,6 +156,11 @@
   level: L4
   can_do: Konzipiert ein Claude-Code-Setup für ein Team inklusive Governance, Plugins und Kostenkontrolle.
   min_questions: 2
+- id: ki-cc-08
+  topic: claude-code
+  level: L3
+  can_do: Arbeitet in Claude Code kostenbewusst – erklärt, was den Prompt-Cache verwirft, und wählt Modell, Aufwand und Aufräumbefehl passend.
+  min_questions: 3
 - id: ki-skp-01
   topic: skills-plugins
   level: L1
