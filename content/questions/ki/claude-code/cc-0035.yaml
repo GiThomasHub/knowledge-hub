@@ -12,9 +12,9 @@ model_answer: 'Zuerst Datenlage klären: Sonnet 5.6 und Opus 5.6 sind ab Zürich
   die Verarbeitung kann weltweit stattfinden. Opus 5.6 verlangt zudem eine Datenaufbewahrung mit möglicher Prüfung
   durch AWS, sofern Zero Data Retention nicht bestätigt ist. Bis Datenschutz und Vertrag das freigeben, die eu.-Profile
   von Sonnet 5.5 (Normalfall) und Opus 5.5 in den Managed Settings festlegen und die Modellauswahl mit availableModels
-  begrenzen. Personendaten in Testdaten und Logs zusätzlich vermeiden oder sperren. Kosten über AWS-Abrechnung plus
-  OpenTelemetry oder Claude apps gateway pro Person messen, mit einer Pilotgruppe eine Basislinie bilden und danach
-  Budgets setzen.'
+  begrenzen. Auch eu. verarbeitet ausserhalb der Schweiz und gehört geprüft. Personendaten in Testdaten und Logs
+  zusätzlich vermeiden oder sperren. Kosten über AWS-Abrechnung plus OpenTelemetry oder Claude apps gateway pro
+  Person messen, mit einer Pilotgruppe eine Basislinie bilden und danach Budgets setzen.'
 rubric:
 - Erkennt, dass 5.6 ab Zürich nur über global. läuft, und benennt die Bekanntgabe ins Ausland (revDSG)
 - Berücksichtigt die Datenaufbewahrung bei Opus 5.6
@@ -25,7 +25,7 @@ explanation: Die Empfehlung trennt Wunsch (neustes Modell) und Randbedingung (Ve
   nur auf Preis oder Modellstand schaut, übersieht, dass global. weltweit verarbeiten kann. Anthropic-Werkzeuge
   wie Spend-Report greifen bei Bedrock nicht.
 source: claude-code/team-setup#wo-die-daten-verarbeitet-werden
-status: draft
+status: reviewed
 created: '2026-12-30'
 last_verified: '2026-12-30'
 author: claude-session

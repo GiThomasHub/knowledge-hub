@@ -18,7 +18,7 @@ explanation: Auf Bedrock ist ohne Vorgabe ein Opus-Modell der Standard. Managed 
   für alle Rechner fest. Ein manueller Befehl wird vergessen, die CLAUDE.md ist nur Anleitung und steuert das Modell
   nicht, und Limits der Claude Console greifen bei Abrechnung über AWS nicht.
 source: claude-code/team-setup#sonderfall-amazon-bedrock
-status: draft
+status: reviewed
 created: '2026-12-30'
 last_verified: '2026-12-30'
 author: claude-session

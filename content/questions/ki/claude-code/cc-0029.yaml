@@ -13,7 +13,7 @@ answer:
 explanation: 'Falsch. Der Verlauf ist weg, aber die Startinhalte werden wieder mitgeschickt: Systemprompt, Memory,
   CLAUDE.md und Werkzeugnamen. Das sind schnell einige tausend Tokens – darum lohnt sich eine schlanke CLAUDE.md.'
 source: claude-code/kosten-und-cache#richtig-aufraeumen
-status: draft
+status: reviewed
 created: '2026-12-30'
 last_verified: '2026-12-30'
 author: claude-session

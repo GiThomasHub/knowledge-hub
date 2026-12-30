@@ -19,7 +19,7 @@ explanation: Modelle und Geschwindigkeitsstufen haben getrennte Caches, und `/co
   bearbeitete Datei ändert die früher gelesene Kopie im Gespräch nicht. Ein Subagent baut seinen eigenen Cache auf
   und hängt im Hauptgespräch nur Aufruf und Ergebnis an.
 source: claude-code/kosten-und-cache#was-den-cache-verwirft-und-was-nicht
-status: draft
+status: reviewed
 created: '2026-12-30'
 last_verified: '2026-12-30'
 author: claude-session
