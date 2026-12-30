@@ -1,0 +1,25 @@
+id: cc-0032
+topic: claude-code
+competencies:
+- ki-cc-08
+level: L3
+type: multi
+question: Welche Handlungen verwerfen den Prompt-Cache eines laufenden Gesprächs ganz oder teilweise?
+options:
+- Eine Quelldatei im Repo bearbeiten
+- Mit `/model` auf ein anderes Modell wechseln
+- Einen Subagenten für eine Recherche starten
+- Den Fast Mode zum ersten Mal einschalten
+- Den Verlauf mit `/compact` verdichten
+answer:
+- 1
+- 3
+- 4
+explanation: Modelle und Geschwindigkeitsstufen haben getrennte Caches, und `/compact` ersetzt den Verlauf. Eine
+  bearbeitete Datei ändert die früher gelesene Kopie im Gespräch nicht. Ein Subagent baut seinen eigenen Cache auf
+  und hängt im Hauptgespräch nur Aufruf und Ergebnis an.
+source: claude-code/kosten-und-cache#was-den-cache-verwirft-und-was-nicht
+status: reviewed
+created: '2026-12-30'
+last_verified: '2026-12-30'
+author: claude-session

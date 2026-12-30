@@ -1,0 +1,25 @@
+id: cc-0030
+topic: claude-code
+competencies:
+- ki-cc-08
+level: L3
+type: scenario
+situation: Du hast mit Opus lange an einem Fehler gearbeitet, der Kontext ist gross und der Cache warm. Zwischendurch
+  willst du kurz wissen, wie eine Git-Option heisst.
+question: Was ist für diese Nebenfrage am sparsamsten?
+options:
+- Auf Sonnet wechseln, fragen und danach zurück auf Opus
+- Zuerst `/compact` ausführen und dann im selben Gespräch fragen
+- Die Frage mit `/btw` stellen, ohne das Modell zu wechseln
+- Den Fast Mode einschalten, damit die Antwort schneller kommt
+answer:
+- 2
+explanation: '`/btw` ist für Nebenfragen gedacht, die nicht im Verlauf bleiben sollen, und braucht keinen Modellwechsel.
+  Sonnet hätte für dieses Gespräch keinen Cache und müsste alles neu einlesen. `/compact` löst eine eigene grosse
+  Anfrage aus und verändert den Verlauf, den du noch brauchst. Fast Mode kostet pro Token mehr und hat einen eigenen
+  Cache.'
+source: claude-code/kosten-und-cache#was-den-cache-verwirft-und-was-nicht
+status: reviewed
+created: '2026-12-30'
+last_verified: '2026-12-30'
+author: claude-session

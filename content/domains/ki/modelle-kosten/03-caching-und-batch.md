@@ -32,7 +32,7 @@ Wie es funktioniert, steht ausführlich in der Lektion [Kontext gestalten](#/l/p
 |---|---|---|
 | Cache schreiben, 5 Minuten | 1,25× | 5.00 USD/MTok |
 | Cache schreiben, 1 Stunde | 2× | 8.00 USD/MTok |
-| Cache lesen | 0,1× (Opus 5.5 und Sonnet 5.5: 0,05×; Fable 5.2: 0,025×) | 0.20 USD/MTok |
+| Cache lesen | 0,1× (Opus und Sonnet 5.5/5.6: 0,05×; Fable 5.2: 0,025×) | 0.20 USD/MTok |
 
 **Ab wann lohnt es sich?** Gerechnet in Vielfachen des Eingabepreises, mit Lesen zu 0,1×: Beim **5-Minuten-Cache** kosten Schreiben und ein Treffer 1,25 + 0,1 = **1,35×** statt 2× ohne Caching. Beim **1-Stunden-Cache** sind es 2 + 0,1 = **2,1×** statt 2× – erst der zweite Treffer bringt den Gewinn (2,2× statt 3×).
 
@@ -92,7 +92,7 @@ Bei einer Kostenprüfung fragst du zuerst nach den **Trefferquoten des Caches** 
 :::
 
 :::spickzettel
-- **Caching**: Schreiben **1,25×** (5 Min.) / **2×** (1 Std.), Lesen **0,1×** · **0,05×** (Opus/Sonnet 5.5) · **0,025×** (Fable 5.2)
+- **Caching**: Schreiben **1,25×** (5 Min.) / **2×** (1 Std.), Lesen **0,1×** · **0,05×** (Opus/Sonnet 5.5 und 5.6) · **0,025×** (Fable 5.2)
 - Lohnt ab **1 Wiederverwendung** (5 Min.) bzw. **2** (1 Std.); Anfang muss **identisch** sein
 - **Mindestlänge** pro Modell (aktuelle Modelle: 512 Tokens), darunter still kein Caching
 - Prüfen: **`cache_creation_input_tokens`** / **`cache_read_input_tokens`**
