@@ -145,7 +145,7 @@ Die ID vor dem Modellnamen ist ein [[Inferenzprofil]]: Sie bestimmt, in welchen 
 
 Claude Code kann auch aus einer EU-Region auf `global.` ausweichen, etwa wenn jemand ein neueres Modell über seinen Namen wählt. Darum die Profile ausdrücklich festlegen und die Auswahl begrenzen.
 
-Das neuste Modell ist also nicht automatisch das passende: Wer Personendaten im Kontext hat, muss vor `global.` die Bekanntgabe ins Ausland nach revDSG klären. Zusätzlich verlangt **Opus 5.6** eine Datenaufbewahrung, bei der AWS Eingaben und Antworten prüfen kann, sofern für das Konto keine [[Zero Data Retention]] bestätigt ist. Ob das zulässig ist, entscheiden Datenschutz und Vertrag, nicht die Entwicklung.
+Das neuste Modell ist also nicht automatisch das passende: Auch `eu.` verarbeitet ausserhalb der Schweiz, `global.` auch ausserhalb Europas. Wer Personendaten im Kontext hat, muss die Bekanntgabe ins Ausland nach revDSG vorher klären. Zusätzlich verlangt **Opus 5.6** eine Datenaufbewahrung, bei der AWS Eingaben und Antworten prüfen kann, sofern für das Konto keine [[Zero Data Retention]] bestätigt ist. Ob das zulässig ist, entscheiden Datenschutz und Vertrag, nicht die Entwicklung.
 
 ## Rollout in Etappen
 

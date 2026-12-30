@@ -37,7 +37,7 @@ Der Cache vergleicht den **Anfang** der Anfrage. Ändert sich weit vorne etwas, 
 Stell dir einen Berater vor, der vor jeder Antwort das ganze Dossier liest. Liegt es noch aufgeschlagen mit seinen Markierungen da, überfliegt er es in Sekunden – das ist der Cache-Treffer. Tauschst du den Berater (Modell) oder geht er zu lange weg (Haltbarkeit abgelaufen), liest der Nächste wieder alles von vorne, und du bezahlst die volle Lesezeit.
 :::
 
-**Rechenbeispiel** (150'000 Tokens Kontext, Annahme 1 USD = 0.86 CHF, ohne Ausgabe):
+**Rechenbeispiel** (150'000 Tokens Kontext, 5-Minuten-Cache, Annahme 1 USD = 0.86 CHF, ohne Ausgabe):
 
 | Modell | aus dem Cache lesen | neu schreiben |
 |---|---|---|
