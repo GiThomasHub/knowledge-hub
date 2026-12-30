@@ -1,0 +1,24 @@
+id: cc-0031
+topic: claude-code
+competencies:
+- ki-cc-08
+level: L3
+type: scenario
+situation: Du nutzt Claude Code mit API-Key und Standardeinstellungen. Der Kontext ist zu 70 % voll, ein Teilschritt
+  ist gerade abgeschlossen und du gehst jetzt 45 Minuten in die Mittagspause. Danach geht es am selben Thema weiter.
+question: Wann verdichtest du am günstigsten?
+options:
+- Jetzt vor der Pause, solange der Cache noch warm ist
+- Nach der Pause, damit die Zusammenfassung frisch ist
+- Gar nicht, weil der Cache über die Pause erhalten bleibt
+- Nach der Pause mit einem günstigeren Modell per `/model`
+answer:
+- 0
+explanation: Mit API-Key hält der Cache standardmässig fünf Minuten. Vor der Pause liest die Verdichtungsanfrage
+  den Verlauf aus dem Cache; danach würde sie ihn ohne Rabatt neu verarbeiten. Ein Modellwechsel hätte ebenfalls
+  keinen Cache und müsste den ganzen Verlauf voll einlesen.
+source: claude-code/kosten-und-cache#richtig-aufraeumen
+status: draft
+created: '2026-12-30'
+last_verified: '2026-12-30'
+author: claude-session

@@ -1,0 +1,31 @@
+id: cc-0035
+topic: claude-code
+competencies:
+- ki-cc-07
+level: L4
+type: case
+situation: Eine Versicherung in Zürich will Claude Code über Amazon Bedrock in eu-central-2 einführen. In Testdaten
+  und Logs können Personendaten vorkommen. Die Entwicklung wünscht sich «immer das neuste Modell». Budgetiert wird
+  pro Person und Monat. Stand 30.12.2026.
+question: Welches Vorgehen empfiehlst du?
+model_answer: 'Zuerst Datenlage klären: Sonnet 5.6 und Opus 5.6 sind ab Zürich nur über global.-Profile verfügbar,
+  die Verarbeitung kann weltweit stattfinden. Opus 5.6 verlangt zudem eine Datenaufbewahrung mit möglicher Prüfung
+  durch AWS, sofern Zero Data Retention nicht bestätigt ist. Bis Datenschutz und Vertrag das freigeben, die eu.-Profile
+  von Sonnet 5.5 (Normalfall) und Opus 5.5 in den Managed Settings festlegen und die Modellauswahl mit availableModels
+  begrenzen. Personendaten in Testdaten und Logs zusätzlich vermeiden oder sperren. Kosten über AWS-Abrechnung plus
+  OpenTelemetry oder Claude apps gateway pro Person messen, mit einer Pilotgruppe eine Basislinie bilden und danach
+  Budgets setzen.'
+rubric:
+- Erkennt, dass 5.6 ab Zürich nur über global. läuft, und benennt die Bekanntgabe ins Ausland (revDSG)
+- Berücksichtigt die Datenaufbewahrung bei Opus 5.6
+- Legt EU-Profile zentral in Managed Settings fest und begrenzt die Modellauswahl
+- Nennt eine Kostenmessung pro Person, die bei Bedrock funktioniert
+- Schlägt einen Pilot mit Basislinie vor und weist die Freigabe Datenschutz und Vertrag zu
+explanation: Die Empfehlung trennt Wunsch (neustes Modell) und Randbedingung (Verarbeitungsort, Aufbewahrung). Wer
+  nur auf Preis oder Modellstand schaut, übersieht, dass global. weltweit verarbeiten kann. Anthropic-Werkzeuge
+  wie Spend-Report greifen bei Bedrock nicht.
+source: claude-code/team-setup#wo-die-daten-verarbeitet-werden
+status: draft
+created: '2026-12-30'
+last_verified: '2026-12-30'
+author: claude-session

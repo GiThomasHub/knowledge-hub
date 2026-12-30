@@ -1,0 +1,22 @@
+id: cc-0028
+topic: claude-code
+competencies:
+- ki-cc-08
+level: L2
+type: single
+question: Du arbeitest seit einer Stunde in einer Session. Welche Handlung lässt den Prompt-Cache intakt?
+options:
+- Mit `/model` von Opus auf Sonnet wechseln
+- Die CLAUDE.md im Projekt ändern und weiterarbeiten
+- Den Verlauf mit `/compact` zusammenfassen
+- Den Fast Mode einschalten
+answer:
+- 1
+explanation: Die CLAUDE.md wird beim Start gelesen und im Speicher gehalten; eine Änderung lässt den gecachten Anfang
+  unberührt, wirkt aber erst nach `/clear`, `/compact` oder Neustart. Jedes Modell hat einen eigenen Cache, der
+  Fast Mode ebenfalls, und `/compact` ersetzt den Verlauf durch eine neue, kürzere Fassung.
+source: claude-code/kosten-und-cache#was-den-cache-verwirft-und-was-nicht
+status: draft
+created: '2026-12-30'
+last_verified: '2026-12-30'
+author: claude-session

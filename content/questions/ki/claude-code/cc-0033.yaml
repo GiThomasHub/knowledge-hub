@@ -1,0 +1,21 @@
+id: cc-0033
+topic: claude-code
+competencies:
+- ki-cc-08
+level: L3
+type: true_false
+question: Wer Claude Code über Amazon Bedrock nutzt, hat ohne eigene Einstellung beim Hauptgespräch fünf Minuten
+  Cache-Haltbarkeit und kann eine Stunde anfordern, deren Schreiben mehr kostet (Stand 30.12.2026).
+options:
+- Wahr
+- Falsch
+answer:
+- 0
+explanation: 'Wahr. Mit API-Key oder Cloud-Anbieter sind fünf Minuten der Standard; `promptCacheTtl: "1h"` oder
+  `ENABLE_PROMPT_CACHING_1H=1` fordern eine Stunde an. Das Schreiben kostet dann das Doppelte des Eingabepreises
+  statt das 1,25-fache. Ob die Stunde verfügbar ist, hängt auf Bedrock vom Modell ab.'
+source: claude-code/kosten-und-cache#wie-lange-der-cache-haelt
+status: draft
+created: '2026-12-30'
+last_verified: '2026-12-30'
+author: claude-session

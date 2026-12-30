@@ -1,0 +1,24 @@
+id: cc-0034
+topic: claude-code
+competencies:
+- ki-cc-07
+level: L4
+type: scenario
+situation: Ein Team nutzt Claude Code über Amazon Bedrock, ohne Modellvorgaben. Die AWS-Rechnung ist deutlich höher
+  als geplant, obwohl die meisten Aufgaben Routine sind. Sonnet soll der Normalfall werden, für alle Rechner gleich.
+question: Welche Massnahme passt am besten?
+options:
+- Alle bitten, vor jeder Session `/model sonnet` einzugeben
+- Ein Ausgabenlimit in der Claude Console pro Workspace setzen
+- In der Team-CLAUDE.md festhalten, dass Sonnet zu verwenden ist
+- Ein Sonnet-Profil als Modell in den Managed Settings festlegen
+answer:
+- 3
+explanation: Auf Bedrock ist ohne Vorgabe ein Opus-Modell der Standard. Managed Settings legen das Modell zentral
+  für alle Rechner fest. Ein manueller Befehl wird vergessen, die CLAUDE.md ist nur Anleitung und steuert das Modell
+  nicht, und Limits der Claude Console greifen bei Abrechnung über AWS nicht.
+source: claude-code/team-setup#sonderfall-amazon-bedrock
+status: draft
+created: '2026-12-30'
+last_verified: '2026-12-30'
+author: claude-session
