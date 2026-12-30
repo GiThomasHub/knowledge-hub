@@ -14,7 +14,7 @@ answer:
 explanation: 'Wahr. Mit API-Key sind fünf Minuten der Standard; `promptCacheTtl: "1h"` oder `ENABLE_PROMPT_CACHING_1H=1`
   fordern eine Stunde an. Das Schreiben kostet dann das Doppelte des Eingabepreises statt das 1,25-fache.'
 source: claude-code/kosten-und-cache#wie-lange-der-cache-haelt
-status: draft
+status: reviewed
 created: '2026-12-30'
 last_verified: '2026-12-30'
 author: claude-session
