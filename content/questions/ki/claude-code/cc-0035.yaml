@@ -4,9 +4,9 @@ competencies:
 - ki-cc-07
 level: L4
 type: case
-situation: Eine Versicherung in Zürich will Claude Code über Amazon Bedrock in eu-central-2 einführen. In Testdaten
-  und Logs können Personendaten vorkommen. Die Entwicklung wünscht sich «immer das neuste Modell». Budgetiert wird
-  pro Person und Monat. Stand 30.12.2026.
+situation: Ein Softwarehaus in Bern, das Anwendungen für Gemeinden entwickelt, will Claude Code über Amazon Bedrock
+  in eu-central-2 einführen. In Testdaten und Logs können Personendaten vorkommen. Die Entwicklung wünscht sich
+  «immer das neuste Modell». Budgetiert wird pro Person und Monat. Stand 30.12.2026.
 question: Welches Vorgehen empfiehlst du?
 model_answer: 'Zuerst Datenlage klären: Sonnet 5.6 und Opus 5.6 sind ab Zürich nur über global.-Profile verfügbar,
   die Verarbeitung kann weltweit stattfinden. Opus 5.6 verlangt zudem eine Datenaufbewahrung mit möglicher Prüfung

@@ -81,7 +81,7 @@ Die VS-Code-Erweiterung schätzt im Eingabefeld, wie viele Minuten der Cache noc
 ## Richtig aufräumen
 
 ```mermaid
-flowchart TD
+flowchart LR
   A{Was ist los?} -->|neues Thema| C["/clear"]
   A -->|gleiches Thema, viel Ballast| K["/compact mit Fokus"]
   A -->|Irrweg| R["/rewind"]
@@ -110,7 +110,7 @@ Vor dem Mittag bei 70 % Kontext aufhören und danach `/compact` tippen heisst: D
 | Subagents mit `model: haiku` für einfache Recherche | eigener, günstiger Kontext |
 | Agent Teams sparsam einsetzen | im Plan-Modus rund **7×** so viele Tokens |
 
-Auch im Hintergrund fallen kleine Kosten an, etwa für Session-Zusammenfassungen und Prompt-Vorschläge. Die Vorschläge lassen sich in `/config` oder mit `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false` abstellen.
+Auch im Hintergrund fallen kleine Kosten an, etwa für Session-Zusammenfassungen und Prompt-Vorschläge. Die Vorschläge lassen sich in `/config` abstellen.
 
 **Fast Mode** (`/fast`) ist ein Tempo-Schalter, kein Sparschalter: Er kostet pro Token mehr und ist auf Amazon Bedrock gar nicht verfügbar.
 
