@@ -771,14 +771,3 @@
   aliases: [WebSockets]
   definition: "Dauerhaft offene Verbindung, über die Browser und Server in beide Richtungen senden."
   lesson: cloud-hosting/echtzeit#drei-techniken
-- term: Inferenzprofil
-  aliases: [Inference Profile]
-  definition: "Auf Amazon Bedrock die ID, die festlegt, über welche Regionen eine Anfrage verteilt werden darf, etwa eu. oder global."
-  lesson: claude-code/team-setup#sonderfall-amazon-bedrock
-- term: LLM-Gateway
-  definition: "Eigene Zwischenstation vor dem Modell, die Anfragen weiterleitet, protokolliert und Limits durchsetzen kann."
-  lesson: claude-code/team-setup#sonderfall-amazon-bedrock
-- term: Zero Data Retention
-  aliases: [ZDR]
-  definition: "Vereinbarung, nach der Eingaben und Antworten beim Anbieter nicht gespeichert werden."
-  lesson: claude-code/team-setup#wo-die-daten-verarbeitet-werden

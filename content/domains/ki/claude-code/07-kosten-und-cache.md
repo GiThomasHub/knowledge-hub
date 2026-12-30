@@ -55,7 +55,7 @@ Stell dir einen Berater vor, der vor jeder Antwort das ganze Dossier liest. Lieg
 | `/compact` und automatische Verdichtung | `/rewind` auf einen früheren Stand |
 | Update von Claude Code (nächste neue Session) | [[Subagent]] starten |
 
-Beim Aufwand kommt es aufs Modell an: Ab Opus 5.5, Sonnet 5.5, Haiku 5.5 und Fable 5.1 bleibt der Cache mit API-Key oder Abo standardmässig erhalten. Auf Bedrock, Googles Agent Platform oder über das Claude apps gateway braucht es dafür Claude Code ab v2.1.347.
+Beim Aufwand kommt es aufs Modell an: Ab Opus 5.5, Sonnet 5.5, Haiku 5.5 und Fable 5.1 bleibt der Cache mit API-Key oder Abo standardmässig erhalten.
 
 Eine geänderte CLAUDE.md bricht den Cache nicht – sie **wirkt** aber auch erst nach `/clear`, `/compact` oder Neustart.
 
@@ -70,9 +70,9 @@ Jeder Treffer setzt die Uhr zurück. Die Standard-Haltbarkeit hängt davon ab, w
 | Anmeldung | Hauptgespräch | Subagents und übrige Anfragen |
 |---|---|---|
 | Abo, innerhalb des Kontingents | 1 Stunde | 5 Minuten |
-| API-Key, Bedrock oder andere Cloud, Zusatzverbrauch | **5 Minuten** | 5 Minuten |
+| API-Key oder Zusatzverbrauch | **5 Minuten** | 5 Minuten |
 
-Mit API-Key oder Cloud kannst du eine Stunde verlangen: Setting `promptCacheTtl: "1h"` (für Subagents `subagentPromptCacheTtl`, beides ab v2.1.242) oder `ENABLE_PROMPT_CACHING_1H=1` für beides. Das Schreiben kostet dann **2×** statt 1,25×. Es lohnt sich, wenn zwischen deinen Nachrichten oft mehr als fünf Minuten vergehen, nicht bei pausenlosem Arbeiten.
+Mit API-Key kannst du eine Stunde verlangen: Setting `promptCacheTtl: "1h"` (für Subagents `subagentPromptCacheTtl`, beides ab v2.1.242) oder `ENABLE_PROMPT_CACHING_1H=1` für beides. Das Schreiben kostet dann **2×** statt 1,25×. Es lohnt sich, wenn zwischen deinen Nachrichten oft mehr als fünf Minuten vergehen, nicht bei pausenlosem Arbeiten.
 
 :::gem Die Cache-Uhr in VS Code
 Die VS-Code-Erweiterung schätzt im Eingabefeld, wie viele Minuten der Cache noch warm ist. Läuft sie ständig ab, während du liest oder testest, ist die Stunden-Haltbarkeit einen Versuch wert.
@@ -94,7 +94,7 @@ flowchart LR
 - **`/rewind`** schneidet auf einen früheren Stand zurück, der meist noch im Cache liegt.
 
 :::falle Die Pause vor dem Verdichten
-Vor dem Mittag bei 70 % Kontext aufhören und danach `/compact` tippen heisst: Der Cache ist mit API-Key oder Bedrock längst abgelaufen. Verdichte **vor** der Pause, am Ende eines Teilschritts – oder starte danach mit `/clear` und einer kurzen Übergabenotiz in einer Datei.
+Vor dem Mittag bei 70 % Kontext aufhören und danach `/compact` tippen heisst: Der Cache ist mit API-Key längst abgelaufen. Verdichte **vor** der Pause, am Ende eines Teilschritts – oder starte danach mit `/clear` und einer kurzen Übergabenotiz in einer Datei.
 :::
 
 ## Die weiteren Hebel
@@ -112,7 +112,7 @@ Vor dem Mittag bei 70 % Kontext aufhören und danach `/compact` tippen heisst: D
 
 Auch im Hintergrund fallen kleine Kosten an, etwa für Session-Zusammenfassungen und Prompt-Vorschläge. Die Vorschläge lassen sich in `/config` abstellen.
 
-**Fast Mode** (`/fast`) ist ein Tempo-Schalter, kein Sparschalter: Er kostet pro Token mehr und ist auf Amazon Bedrock gar nicht verfügbar.
+**Fast Mode** (`/fast`) ist ein Tempo-Schalter, kein Sparschalter: Er kostet pro Token mehr.
 
 In Skripten setzt `claude -p` mit `--max-budget-usd` und `--max-turns` Grenzen. Das Budget wird zwischen den Antworten geprüft und kann leicht überschritten werden.
 
@@ -130,7 +130,7 @@ In Skripten setzt `claude -p` mit `--max-budget-usd` und `--max-turns` Grenzen. 
 - Jede Anfrage enthält **alles**; Lesen aus dem Cache kostet einen Bruchteil
 - Bricht den Cache: **Modell, Fast Mode, Werkzeugliste, Compaction**, je nach Modell der Aufwand
 - Bricht ihn nicht: Dateien, **CLAUDE.md**, Berechtigungsmodus, Skills, `/rewind`, Subagents
-- Haltbarkeit: Abo **1 h** · API-Key und Bedrock **5 min** (1 h wählbar, Schreiben 2×)
+- Haltbarkeit: Abo **1 h** · API-Key **5 min** (1 h wählbar, Schreiben 2×)
 - `/clear` neues Thema · `/compact` vor der Pause · `/rewind` Irrweg · `/btw` Nebenfrage
 - Messen: **`/usage`** (`Prompt cache (main)`) und `/context`
 :::

@@ -12,16 +12,8 @@ sources:
   - https://code.claude.com/docs/en/best-practices (Abschnitte Install plugins, Set up hooks)
   - Claude Folders.docx (Teil C6 – Plugins, Teil D – Kosten steuern, Teil E – Synthese)
   - Skill cc-project-structure und Skill ai-security-privacy (Profile, Managed Settings)
-  - https://code.claude.com/docs/en/amazon-bedrock (abgerufen 30.12.2026)
-  - https://code.claude.com/docs/en/claude-apps-gateway-spend-limits (abgerufen 30.12.2026)
-  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html (abgerufen 30.12.2026)
-  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html (abgerufen 30.12.2026)
-  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html (abgerufen 30.12.2026)
-  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.html (abgerufen 30.12.2026)
-  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html (abgerufen 30.12.2026)
-  - https://www.fedlex.admin.ch/eli/cc/2022/491/de (DSG Art. 16, Bekanntgabe ins Ausland)
 prompts: [mehr, beispiele, kundengespraech, pruef-mich, was-ist-neu]
-prompt_context: "Claude Code Team-Setup: Bausteine (CLAUDE.md, Rules, Skills, Subagenten, Hooks, MCP, Plugins) mit klarer Verantwortung, Managed Settings (managed-settings.json, MDM, Server-managed, disableBypassPermissionsMode, allowManagedPermissionRulesOnly, /status Setting sources), Plugins und Marketplaces, Kosten (/usage, Spend-Report, Workspace-Limits, Kontext und Modellwahl), Rollout mit Pilotgruppe, Agenten nur Draft-PRs, Amazon Bedrock (Modell festlegen, Ausgaben pro Person, Inferenzprofile ab Zürich)"
+prompt_context: "Claude Code Team-Setup: Bausteine (CLAUDE.md, Rules, Skills, Subagenten, Hooks, MCP, Plugins) mit klarer Verantwortung, Managed Settings (managed-settings.json, MDM, Server-managed, disableBypassPermissionsMode, allowManagedPermissionRulesOnly, /status Setting sources), Plugins und Marketplaces, Kosten (/usage, Spend-Report, Workspace-Limits, Kontext und Modellwahl), Rollout mit Pilotgruppe, Agenten nur Draft-PRs"
 ---
 
 :::tldr
@@ -114,39 +106,6 @@ Claude Code wird nach Token-Verbrauch abgerechnet, und **die Kosten wachsen mit 
 Schätzungen für ein ganzes Team sind unzuverlässig, weil der Verbrauch stark von Codebasis, Modellwahl und Arbeitsweise abhängt. Die Doku empfiehlt deshalb eine **kleine Pilotgruppe**, deren Verbrauch eine Basislinie liefert – erst danach wird breit ausgerollt und budgetiert.
 :::
 
-## Sonderfall Amazon Bedrock
-
-Läuft Claude Code über Bedrock, wird über das AWS-Konto abgerechnet. Spend-Report und Ausgabenlimits von Anthropic greifen dann nicht. Die Gesamtausgaben steuerst du in der Abrechnung von AWS; für Zahlen und Limits **pro Person** braucht es OpenTelemetry, das selbst betriebene **Claude apps gateway** (Ausgabenlimits pro Tag, Woche oder Monat) oder ein anderes [[LLM-Gateway]].
-
-:::falle Ohne festgelegtes Modell zahlst du Opus
-Auf Bedrock ist ohne Vorgabe ein **Opus-Modell** der Standard. Wer Sonnet als Normalfall will, legt das Modell selbst fest – zentral in den Managed Settings, nicht in jedem Terminal. Welche Modelle wählbar sind, begrenzt `availableModels`, die höchste Aufwandsstufe `maxEffortLevel`. Unter Linux und WSL liegt die Datei in `/etc/claude-code/managed-settings.json`.
-:::
-
-```json
-{
-  "env": {
-    "CLAUDE_CODE_USE_BEDROCK": "1",
-    "AWS_REGION": "eu-central-2",
-    "ANTHROPIC_MODEL": "eu.anthropic.claude-sonnet-5-5",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "eu.anthropic.claude-sonnet-5-5",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "eu.anthropic.claude-opus-5-5"
-  }
-}
-```
-
-### Wo die Daten verarbeitet werden
-
-Die ID vor dem Modellnamen ist ein [[Inferenzprofil]]: Sie bestimmt, in welchen Regionen die Anfrage verarbeitet werden darf. Von der Region **Zürich** aus gilt laut den AWS-Modellseiten (Stand 30.12.2026):
-
-| Modell | verfügbar als |
-|---|---|
-| Sonnet 5.6, Opus 5.6 | **nur `global.`** – Verarbeitung weltweit möglich |
-| Sonnet 5.5, Opus 5.5, Haiku 5.5 | `eu.` (Zürich und EU-Regionen) oder `global.` |
-
-Claude Code kann auch aus einer EU-Region auf `global.` ausweichen, etwa wenn jemand ein neueres Modell über seinen Namen wählt. Darum die Profile ausdrücklich festlegen und die Auswahl begrenzen.
-
-Das neuste Modell ist also nicht automatisch das passende: Auch `eu.` verarbeitet ausserhalb der Schweiz, `global.` auch ausserhalb Europas. Wer Personendaten im Kontext hat, muss die Bekanntgabe ins Ausland nach revDSG vorher klären. Zusätzlich verlangt **Opus 5.6** eine Datenaufbewahrung, bei der AWS Eingaben und Antworten prüfen kann, sofern für das Konto keine [[Zero Data Retention]] bestätigt ist. Ob das zulässig ist, entscheiden Datenschutz und Vertrag, nicht die Entwicklung.
-
 ## Rollout in Etappen
 
 1. **Pilot (2–4 Wochen):** 3–5 Personen, Team-CLAUDE.md, Basis-Permissions, Verbrauch messen, Stolpersteine sammeln.
@@ -166,7 +125,6 @@ Die Geschäftsleitung fragt nach Nutzen, Risiko und Kosten – in dieser Reihenf
 - Sicherheit gehört in **Managed Settings**, nicht in die Team-CLAUDE.md
 - **Plugins** verteilen versioniert; fremde Plugins sind Code → prüfen, Marketplaces freigeben
 - Kosten wachsen mit dem **Kontext**; messen mit **`/usage`**, Spend-Report, Workspace-Limits
-- Bedrock: **Modell festlegen** (sonst Opus), Limits über AWS, OpenTelemetry oder Gateway, ab Zürich **5.6 nur `global.`**
 - Rollout: **Pilot → Standard → Governance → Automatisierung → Pflege**
 :::
 
