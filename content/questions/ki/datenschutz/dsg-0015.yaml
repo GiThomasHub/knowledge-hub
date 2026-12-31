@@ -5,7 +5,7 @@ competencies:
 level: L3
 type: scenario
 situation: Eine Agentur baut für einen Physiotherapie-Betrieb eine Buchungs-App. Die Daten liegen bei einem Backend-Anbieter, dessen Support aus den USA zugreifen kann. Ein Vertrag mit dem Anbieter wurde nie unterzeichnet.
-question: Welche Lücke muss die Agentur zuerst schliessen?
+question: Welche Lücke muss die Agentur schliessen?
 options:
 - Einen Auftragsbearbeitungsvertrag mit dem Anbieter und die Prüfung der Garantien für das Ausland
 - Eine neue Datenschutzerklärung, denn Verträge sind nur für Grossunternehmen nötig
@@ -15,7 +15,7 @@ answer:
 - 0
 explanation: Wer Daten im Auftrag bearbeitet, braucht eine vertragliche Grundlage, meist einen Auftragsbearbeitungsvertrag; bei Zugriff aus dem Ausland zusätzlich angemessenen Schutz oder Garantien. Die Erklärung allein ersetzt keinen Vertrag, das Ausland ist nicht grundsätzlich verboten, und das Verzeichnis ersetzt den Vertrag nicht.
 source: datenschutz/pflichten-in-der-app#2-vertraege-und-ausland
-status: draft
+status: reviewed
 created: '2026-12-31'
 last_verified: '2026-12-31'
 author: claude-weekly

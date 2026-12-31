@@ -12,9 +12,9 @@ options:
 - Nur das Gespräch wird neu verarbeitet, der Projektkontext bleibt unberührt
 answer:
 - 0
-explanation: Der Systemprompt mit den Werkzeugdefinitionen steht am Anfang der Anfrage; ändert er sich, ist alles Folgende neu zu verarbeiten (Projektkontext und Gespräch). Teilweises Weiterverwenden ist nicht möglich, weil der Cache vom Anfang her vergleicht.
+explanation: Der Systemprompt mit den Werkzeugdefinitionen steht ganz am Anfang der Anfrage. Der Cache vergleicht vom Anfang her; ändert sich dort etwas, muss alles Folgende (Projektkontext und Gespräch) neu verarbeitet werden. Nur die letzte Nachricht oder nur das Gespräch neu zu verarbeiten, wäre nur bei einer Änderung am Ende möglich.
 source: claude-code/kosten-und-cache#wofuer-du-bezahlst
-status: draft
+status: reviewed
 created: '2026-12-31'
 last_verified: '2026-12-31'
 author: claude-weekly

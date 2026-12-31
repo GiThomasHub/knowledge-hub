@@ -8,13 +8,13 @@ question: In `/usage` fällt auf, dass Zug für Zug sehr viele `cache_creation_i
 options:
 - Das Modell denkt zu lange, deshalb sollte der Aufwand sofort gesenkt werden
 - Die Kostenanzeige ist verbindlich, daher muss die Rechnung des Anbieters nicht geprüft werden
-- Die Session ist zu kurz, und ein längeres Gespräch füllt den Cache automatisch
+- Die Cache-Haltbarkeit steht auf eine Stunde, und das verursacht jeden Zug ein Neuschreiben
 - Im Anfang der Anfrage ändert sich ständig etwas, daher wird der Cache immer wieder neu geschrieben
 answer:
 - 3
-explanation: Viel Neuschreiben Zug für Zug bedeutet, dass sich vorne in der Anfrage laufend etwas ändert, etwa Modell, Werkzeugliste oder Fast Mode. Denk-Tokens sind Ausgabe und erscheinen nicht hier. Die Kostenanzeige ist nur eine lokale Schätzung, verbindlich ist die Rechnung. Die Länge der Session ist nicht die Ursache.
+explanation: Viel Neuschreiben Zug für Zug bedeutet, dass sich vorne in der Anfrage laufend etwas ändert, etwa Modell, Werkzeugliste oder Fast Mode. Denk-Tokens sind Ausgabe und erscheinen nicht hier. Eine Stunde Haltbarkeit macht nur das einzelne Schreiben teurer (2×), löst es aber nicht bei jedem Zug aus. Die Länge der Session ist nicht die Ursache.
 source: claude-code/kosten-und-cache#nachmessen-statt-schaetzen
-status: draft
+status: reviewed
 created: '2026-12-31'
 last_verified: '2026-12-31'
 author: claude-weekly

@@ -17,7 +17,7 @@ answer:
 - 3
 explanation: Der Cache prüft den Anfang der Anfrage; ändert sich vorne etwas, wird alles Folgende neu verarbeitet. Lesen kostet bei Sonnet und Opus 5.5/5.6 das 0,05-fache, Schreiben bei 5 Minuten das 1,25-fache. Die Reihenfolge ist entscheidend, und Haiku liest mit 0,1× etwas teurer.
 source: claude-code/kosten-und-cache#wofuer-du-bezahlst
-status: draft
+status: reviewed
 created: '2026-12-31'
 last_verified: '2026-12-31'
 author: claude-weekly

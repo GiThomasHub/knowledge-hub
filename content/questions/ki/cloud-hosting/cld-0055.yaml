@@ -12,7 +12,7 @@ answer:
 - 1
 explanation: Falsch. Eine einzelne signierte Adresse lässt sich nicht widerrufen; wer sie hat, kommt bis zum Ablauf auch ohne Anmeldung an die Datei. Deshalb die Gültigkeit kurz halten (etwa 60 Sekunden) und solche Adressen nicht in Logs oder Mails mit langer Frist schreiben.
 source: cloud-hosting/dateien-und-storage#signierte-adressen
-status: draft
+status: reviewed
 created: '2026-12-31'
 last_verified: '2026-12-31'
 author: claude-weekly

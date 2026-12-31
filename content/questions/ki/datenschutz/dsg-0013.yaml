@@ -14,7 +14,7 @@ answer:
 - 1
 explanation: Unternehmen mit weniger als 250 Mitarbeitenden sind befreit, ausser sie bearbeiten in grossem Umfang besonders schützenswerte Daten oder betreiben Profiling mit hohem Risiko. Als Pflicht für alle ist es falsch, ebenso die Beschränkung auf Behörden oder eine Schwelle von 1000 Konten. Als Arbeitsgrundlage lohnt sich die Tabelle trotzdem.
 source: datenschutz/pflichten-in-der-app#3-verzeichnis-der-bearbeitungen
-status: draft
+status: reviewed
 created: '2026-12-31'
 last_verified: '2026-12-31'
 author: claude-weekly
