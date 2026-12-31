@@ -1,0 +1,21 @@
+id: cc-0035
+topic: claude-code
+competencies:
+- ki-cc-08
+level: L3
+type: scenario
+situation: Eine Teamleiterin will die Claude-Code-Kosten ihres Teams von rund CHF 900 pro Monat senken. Ein Teammitglied schlägt vor, für jede Aufgabe Agent Teams zu starten und den Fast Mode dauerhaft zu nutzen.
+question: Wie berätst du die Teamleiterin?
+options:
+- Agent Teams für alle Aufgaben, weil parallele Arbeit die Gesamtkosten senkt
+- Agent Teams sparsam einsetzen und für einfache Recherche Subagents mit günstigem Modell wählen
+- Fast Mode einschalten, weil er pro Token günstiger ist und so die Kosten senkt
+- Alle MCP-Server aktivieren, damit Claude weniger Dateien selbst lesen muss
+answer:
+- 1
+explanation: Agent Teams brauchen im Plan-Modus rund 7× so viele Tokens, daher sparsam; einfache Recherche gehört in Subagents mit eigenem, günstigem Modell (etwa Haiku). Fast Mode ist ein Tempo-Schalter und kostet pro Token mehr. Zusätzliche MCP-Server vergrössern den Werkzeugballast.
+source: claude-code/kosten-und-cache#die-weiteren-hebel
+status: draft
+created: '2026-12-31'
+last_verified: '2026-12-31'
+author: claude-weekly

@@ -1,0 +1,21 @@
+id: cld-0056
+topic: cloud-hosting
+competencies:
+- ki-cld-13
+level: L3
+type: scenario
+situation: Ein Verein stellt Schulungsvideos für 2000 Mitglieder bereit. Gespeichert sind nur 40 GB, aber jedes Video wird pro Monat hunderte Male abgespielt.
+question: Welche Zahl entscheidet hier am stärksten über die Monatskosten, und was folgt daraus?
+options:
+- Die Grösse der Datenbank, deshalb lohnt sich vor allem eine kleinere Datenbankstufe
+- Der belegte Speicher, deshalb ist der Preis je GB das einzige Auswahlkriterium
+- Die Dateigrösse pro Upload, deshalb kosten kleinere Videos viel weniger Datenverkehr
+- Der Datenverkehr nach aussen, deshalb lohnt sich ein Anbieter ohne Gebühr dafür, etwa R2
+answer:
+- 3
+explanation: 'Bei viel Auslieferung, etwa Videos, zählt der Datenverkehr mehr als der Speicher: Supabase Pro rechnet über 250 GB hinaus USD 0.09 je GB, Cloudflare R2 verlangt dafür nichts (Stand 29.12.2026), dafür Gebühren für Zugriffe über die Gratismenge. Datenbankgrösse und Speicherpreis allein verfehlen den Kostentreiber; die Dateigrösse wirkt nur indirekt.'
+source: cloud-hosting/dateien-und-storage#kosten-stand-29-12-2026
+status: draft
+created: '2026-12-31'
+last_verified: '2026-12-31'
+author: claude-weekly

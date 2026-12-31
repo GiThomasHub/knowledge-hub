@@ -1,0 +1,18 @@
+id: cld-0055
+topic: cloud-hosting
+competencies:
+- ki-cld-13
+level: L2
+type: true_false
+question: Eine einzelne signierte Adresse für eine Datei im privaten Bucket lässt sich jederzeit gezielt widerrufen, bevor ihre Gültigkeit abläuft (Stand 29.12.2026).
+options:
+- Wahr
+- Falsch
+answer:
+- 1
+explanation: Falsch. Eine einzelne signierte Adresse lässt sich nicht widerrufen; wer sie hat, kommt bis zum Ablauf auch ohne Anmeldung an die Datei. Deshalb die Gültigkeit kurz halten (etwa 60 Sekunden) und solche Adressen nicht in Logs oder Mails mit langer Frist schreiben.
+source: cloud-hosting/dateien-und-storage#signierte-adressen
+status: draft
+created: '2026-12-31'
+last_verified: '2026-12-31'
+author: claude-weekly

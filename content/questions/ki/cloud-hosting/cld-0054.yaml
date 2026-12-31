@@ -1,0 +1,20 @@
+id: cld-0054
+topic: cloud-hosting
+competencies:
+- ki-cld-13
+level: L2
+type: single
+question: Eine App soll Kundenverträge als PDF speichern. Warum gehören die Dateien in einen Objektspeicher und nicht in die Datenbank?
+options:
+- Weil Datenbanken PDF-Dateien aus Sicherheitsgründen grundsätzlich nicht speichern dürfen
+- Weil der Objektspeicher jede Datei automatisch verschlüsselt und die Datenbank nicht
+- Weil grosse Dateien die Datenbank aufblähen, verteuern und Backups verlangsamen
+- Weil der Objektspeicher Dateien nach 30 Tagen von selbst löscht und so Platz spart
+answer:
+- 2
+explanation: Grosse Dateien machen die Datenbank teuer und die Backups langsam; ein Objektspeicher ist dafür gebaut und günstiger. In die Datenbank gehören Name, Grösse, Besitzer und Pfad. Dass Datenbanken PDFs nicht speichern dürften, stimmt nicht, sie können es technisch, nur ungünstig. Verschlüsselung und automatisches Löschen sind keine Eigenschaft, die den Ausschlag gibt.
+source: cloud-hosting/dateien-und-storage#warum-nicht-in-die-datenbank
+status: draft
+created: '2026-12-31'
+last_verified: '2026-12-31'
+author: claude-weekly
