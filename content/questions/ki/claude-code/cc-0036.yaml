@@ -1,0 +1,20 @@
+id: cc-0036
+topic: claude-code
+competencies:
+- ki-cc-08
+level: L3
+type: single
+question: In `/usage` fällt auf, dass Zug für Zug sehr viele `cache_creation_input_tokens` anfallen. Was bedeutet das?
+options:
+- Das Modell denkt zu lange, deshalb sollte der Aufwand sofort gesenkt werden
+- Die Kostenanzeige ist verbindlich, daher muss die Rechnung des Anbieters nicht geprüft werden
+- Die Cache-Haltbarkeit steht auf eine Stunde, und das verursacht jeden Zug ein Neuschreiben
+- Im Anfang der Anfrage ändert sich ständig etwas, daher wird der Cache immer wieder neu geschrieben
+answer:
+- 3
+explanation: Viel Neuschreiben Zug für Zug bedeutet, dass sich vorne in der Anfrage laufend etwas ändert, etwa Modell, Werkzeugliste oder Fast Mode. Denk-Tokens sind Ausgabe und erscheinen nicht hier. Eine Stunde Haltbarkeit macht nur das einzelne Schreiben teurer (2×), löst es aber nicht bei jedem Zug aus. Die Länge der Session ist nicht die Ursache.
+source: claude-code/kosten-und-cache#nachmessen-statt-schaetzen
+status: reviewed
+created: '2026-12-31'
+last_verified: '2026-12-31'
+author: claude-weekly

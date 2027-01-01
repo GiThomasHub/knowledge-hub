@@ -1,0 +1,20 @@
+id: cc-0037
+topic: claude-code
+competencies:
+- ki-cc-08
+level: L3
+type: single
+question: Du änderst mitten im Gespräch eine Werkzeugdefinition, die direkt im Systemprompt steht, etwa durch einen MCP-Server ohne Tool Search. Was passiert mit dem Cache?
+options:
+- Der Systemprompt steht ganz vorne, daher muss alles danach neu verarbeitet werden
+- Nur die letzte Nachricht wird neu verarbeitet, der Rest bleibt im Cache
+- Nichts, weil Werkzeuge nie Teil der zwischengespeicherten Anfrage sind
+- Nur das Gespräch wird neu verarbeitet, der Projektkontext bleibt unberührt
+answer:
+- 0
+explanation: Der Systemprompt mit den Werkzeugdefinitionen steht ganz am Anfang der Anfrage. Der Cache vergleicht vom Anfang her; ändert sich dort etwas, muss alles Folgende (Projektkontext und Gespräch) neu verarbeitet werden. Nur die letzte Nachricht oder nur das Gespräch neu zu verarbeiten, wäre nur bei einer Änderung am Ende möglich.
+source: claude-code/kosten-und-cache#wofuer-du-bezahlst
+status: reviewed
+created: '2026-12-31'
+last_verified: '2026-12-31'
+author: claude-weekly

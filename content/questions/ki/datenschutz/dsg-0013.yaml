@@ -1,0 +1,20 @@
+id: dsg-0013
+topic: datenschutz
+competencies:
+- ki-dsg-02
+level: L2
+type: single
+question: Eine Schreinerei mit 12 Angestellten betreibt eine Terminbuchungs-App mit Namen und E-Mail-Adressen. Muss sie nach revDSG ein Verzeichnis der Bearbeitungstätigkeiten führen?
+options:
+- Ja, jede App mit Kundendaten braucht eines, unabhängig von der Grösse
+- Nein, die Ausnahme für Betriebe unter 250 Mitarbeitenden greift hier
+- Nein, ein Verzeichnis ist nur für Behörden und nicht für Private Pflicht
+- Ja, aber erst ab einer App mit mehr als 1000 Konten
+answer:
+- 1
+explanation: Unternehmen mit weniger als 250 Mitarbeitenden sind befreit, ausser sie bearbeiten in grossem Umfang besonders schützenswerte Daten oder betreiben Profiling mit hohem Risiko. Als Pflicht für alle ist es falsch, ebenso die Beschränkung auf Behörden oder eine Schwelle von 1000 Konten. Als Arbeitsgrundlage lohnt sich die Tabelle trotzdem.
+source: datenschutz/pflichten-in-der-app#3-verzeichnis-der-bearbeitungen
+status: reviewed
+created: '2026-12-31'
+last_verified: '2026-12-31'
+author: claude-weekly
